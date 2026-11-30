@@ -561,7 +561,7 @@ display: none;
 <section id="p1" class="page active">
   <div class="banner" id="banner1">هلا وسهلا بيك، مساكم الله بالخير 🤚 - صفحة العملاء والمبيعات</div>
   <div class="stats">
-    <div class="stat"><span id="st1Title">إجمالي المبيعات</span><br><b id="sTotal">0 ريال</b></div>
+    <div class="stat"><span id="st1Title">إجمالي المبيعات (الكل)</span><br><b id="sTotal">0 ريال</b></div>
     <div class="stat"><span id="st2Title">المحصل كاش</span><br><b id="sCash">0 ريال</b></div>
     <div class="stat"><span id="st3Title">المحصل شبكة / تحويل</span><br><b id="sCard">0 ريال</b></div>
     <div class="stat"><span id="st4Title">عدد العملاء</span><br><b id="sCount">0</b></div>
@@ -661,15 +661,16 @@ display: none;
 <section id="p3" class="page">
   <div class="banner" id="banner3">صفحة التقارير - مبيعات الشهور والرسوم البيانية وتقارير الشهر المنفصل</div>  
   <div class="card no-print">
-    <h3 id="repCardTitle">استخراج تقارير شهر محدد (Excel أو طباعة)</h3>
+    <h3 id="repCardTitle">استخراج تقارير شهر محدد أو كافة المبيعات (Excel أو طباعة)</h3>
     <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
       <div style="flex:1; min-width:200px;">
         <label id="lblPickMonth">اختر الشهر والسنة المطلوبة:</label>
         <input type="month" id="reportMonthPicker" style="padding:10px; border-radius:10px; border:1px solid var(--border);">
       </div>
-      <div style="display:flex; gap:8px; margin-top:24px;">
+      <div style="display:flex; gap:8px; margin-top:24px; flex-wrap:wrap;">
         <button class="btn2" style="background:#059669; color:#fff; border:none;" onclick="exportSingleMonthExcel()" id="btnExcelMonth"><i class="fa-solid fa-file-excel"></i> إكسيل الشهر</button>
         <button class="btn2" style="background:var(--primary-dark); color:#fff; border:none;" onclick="printSingleMonth()" id="btnPrintMonth"><i class="fa-solid fa-print"></i> طباعة تقرير الشهر</button>
+        <button class="btn2" style="background:#0284c7; color:#fff; border:none;" onclick="printAllSalesReport()" id="btnPrintAll"><i class="fa-solid fa-print"></i> طباعة الكل (إجمالي النظام)</button>
       </div>
     </div>
   </div>  
@@ -1085,12 +1086,12 @@ const $ = id => document.getElementById(id);
 const translations = {
   ar: {
     nav1: "1. العملاء والمبيعات", nav2: "2. البحث", nav3: "3. التقارير الشهرية", nav4: "4. الصيانة الدورية", nav5: "5. الإعدادات والنسخ", nav6: "6. أرشيف صور العملاء", nav7: "7. مصروفات قسم SP3", nav8: "8. معاينة", nav9: "9. ارشادات القسم",
-    st1Title: "إجمالي المبيعات", st2Title: "المحصل كاش", st3Title: "المحصل شبكة / تحويل", st4Title: "عدد العملاء",
+    st1Title: "إجمالي المبيعات (الكل)", st2Title: "المحصل كاش", st3Title: "المحصل شبكة / تحويل", st4Title: "عدد العملاء",
     formTitle: "تسجيل عملية صيانة جديدة", lblName: "اسم العميل", lblPhone: "رقم الجوال",
     lblServ: "حدد الكمية والسعر لكل خدمة (يقبل الهللَات والكسور)", lblStatus: "حالة الخدمة", lblPay: "طريقة الدفع", lblCost: "إجمالي التكلفة (ريال - قابل للتعديل اليدوي)", lblDate: "التاريخ", btnSave: "حفظ البيانات",
     tableTitle: "سجل العملاء والمبيعات", thCode: "INQ", thClient: "العميل", thServ: "الخدمات والأعداد والأسعار والحالة", thAmount: "المبلغ", thAction: "إجراءات",
     banner2: "صفحة البحث الذكي", searchCardTitle: "البحث والفلترة الذكية", sthCode: "INQ", sthClient: "العميل", sthPhone: "الجوال", sthServ: "الخدمات والأعداد والأسعار", sthAmount: "المبلغ",
-    banner3: "صفحة التقارير - مبيعات الشهور والرسوم البيانية وتقارير الشهر المنفصل", repCardTitle: "استخراج تقارير شهر محدد (Excel أو طباعة)",
+    banner3: "صفحة التقارير - مبيعات الشهور والرسوم البيانية وتقارير الشهر المنفصل", repCardTitle: "استخراج تقارير شهر محدد أو كافة المبيعات (Excel أو طباعة)",
     lblPickMonth: "اختر الشهر والسنة المطلوبة:", btnExcelMonth: "إكسيل الشهر", btnPrintMonth: "طباعة تقرير الشهر",
     chartCardTitle: "الرسوم البيانية لمبيعات الشهور (أعمدة وخطوط ملونة)", btnBar: "عرض أعمدة", btnLine: "عرض خطوط",
     banner4: "صفحة الصيانة الدورية - العملاء اللي عدى عليهم 6 شهور أو أكثر", maintCardTitle: "تنبيهات الصيانة الدورية",
@@ -1176,6 +1177,17 @@ function getSharedSales() {
 function saveSharedSales(data) {
     localStorage.setItem('tc24_sales_master', JSON.stringify(data));
     localStorage.setItem('tc24_sales', JSON.stringify(data));
+}
+
+// دالة مساعدة لترتيب التواريخ بانتظام (من الأقدم للأحدث) دون المساس بالبيانات الأصلية
+function sortSalesByDateAsc(list) {
+    return [...list].sort((a, b) => {
+        let da = (a.date || '').trim();
+        let db = (b.date || '').trim();
+        if (da < db) return -1;
+        if (da > db) return 1;
+        return 0;
+    });
 }
 
 let salesData = getSharedSales();
@@ -2568,12 +2580,12 @@ function shareMedia(id){
 }
 
 function exportExcel(){
-  salesData = getSharedSales();
+  salesData = sortSalesByDateAsc(getSharedSales());
   if(!salesData.length){ alert('لا توجد بيانات للتصدير!'); return; }
   let csv = '\uFEFFكود العميل,اسم العميل,رقم الجوال,التاريخ,الخدمات والأعداد والأسعار,الحالة,طريقة الدفع,التكلفة\n';
   salesData.forEach(s=>{
     let servText = formatServicesText(s);
-    csv += '"INQ: '+s.code+'","'+s.client+'","'+(s.phone||'')+'","'+s.date+'","'+servText+'","'+(s.status||'مكتمل')+'","'+s.payMethod+'","'+s.cost+'"\n';
+    csv += '"INQ: '+s.code+'","'+s.client+'","'+(s.phone||'')+'","'+(s.date||'').trim()+'","'+servText+'","'+(s.status||'مكتمل')+'","'+s.payMethod+'","'+s.cost+'"\n';
   });
   let link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
@@ -2585,12 +2597,12 @@ function exportSingleMonthExcel(){
   salesData = getSharedSales();
   let m = $('reportMonthPicker').value;
   if(!m){ alert('الرجاء اختيار الشهر أولاً'); return; }
-  let filtered = salesData.filter(s => s.date && s.date.startsWith(m));
+  let filtered = sortSalesByDateAsc(salesData.filter(s => s.date && s.date.trim().startsWith(m)));
   if(!filtered.length){ alert('لا توجد بيانات مسجلة في هذا الشهر ('+m+')'); return; }
   let csv = '\uFEFFكود العميل,اسم العميل,رقم الجوال,التاريخ,الخدمات والأعداد والأسعار,الحالة,طريقة الدفع,التكلفة\n';
   filtered.forEach(s=>{
     let servText = formatServicesText(s);
-    csv += '"INQ: '+s.code+'","'+s.client+'","'+(s.phone||'')+'","'+s.date+'","'+servText+'","'+(s.status||'مكتمل')+'","'+s.payMethod+'","'+s.cost+'"\n';
+    csv += '"INQ: '+s.code+'","'+s.client+'","'+(s.phone||'')+'","'+(s.date||'').trim()+'","'+servText+'","'+(s.status||'مكتمل')+'","'+s.payMethod+'","'+s.cost+'"\n';
   });
   let link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
@@ -2602,28 +2614,93 @@ function printSingleMonth(){
   salesData = getSharedSales();
   let m = $('reportMonthPicker').value;
   if(!m){ alert('الرجاء اختيار الشهر أولاً'); return; }
-  let filtered = salesData.filter(s => s.date && s.date.startsWith(m));
+  let filtered = sortSalesByDateAsc(salesData.filter(s => s.date && s.date.trim().startsWith(m)));
   if(!filtered.length){ alert('لا توجد بيانات مسجلة في هذا الشهر ('+m+')'); return; }
-  let totalMonth = 0, rowsHtml = '';
+
+  let allSystemTotal = 0;
+  salesData.forEach(s => { allSystemTotal += (Number(s.cost) || 0); });
+
+  let totalMonth = 0, cashMonth = 0, cardMonth = 0, rowsHtml = '';
   filtered.forEach((s, idx)=>{
     let cost = Number(s.cost) || 0;
     totalMonth += cost;
+    if(s.payMethod === 'كاش / نقدي') cashMonth += cost; else cardMonth += cost;
     let servText = formatServicesText(s);
-    rowsHtml += '<tr><td>'+(idx+1)+'</td><td>INQ: '+s.code+'</td><td>'+s.client+'</td><td>'+s.date+'</td><td>'+servText+'</td><td>'+s.payMethod+'</td><td>'+cost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})+' ريال</td></tr>';
+    let cleanDate = (s.date || '').trim();
+    rowsHtml += '<tr>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+(idx+1)+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">INQ: '+s.code+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;">'+s.client+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;white-space:nowrap;">'+cleanDate+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;">'+servText+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+s.payMethod+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:left;font-weight:bold;">'+cost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})+' ريال</td>'
+      + '</tr>';
   });
-  let w = window.open('', '_blank', 'width=800,height=700');
+
+  let w = window.open('', '_blank', 'width=850,height=750');
   if(!w) return;
   w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير شهر ${m}</title></head>  
-    <body style="font-family:Tahoma;padding:30px;color:#1e293b;">  
-      <div style="max-width:700px;margin:auto;border:2px solid #0369a1;border-radius:12px;padding:25px;">  
+    <body style="font-family:Tahoma;padding:24px;color:#1e293b;">  
+      <div style="max-width:780px;margin:auto;border:2px solid #0369a1;border-radius:12px;padding:22px;">  
         <h2 style="text-align:center;color:#0369a1;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 - تقرير المبيعات الشهري</h2>  
-        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:20px;">عن شهر: ${m}</p>  
-        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">  
-          <thead><tr style="background:#e0f2fe;color:#0369a1;"><th style="padding:8px;border:1px solid #bae6fd;">#</th><th style="padding:8px;border:1px solid #bae6fd;">INQ</th><th style="padding:8px;border:1px solid #bae6fd;">العميل</th><th style="padding:8px;border:1px solid #bae6fd;">التاريخ</th><th style="padding:8px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:8px;border:1px solid #bae6fd;">الدفع</th><th style="padding:8px;border:1px solid #bae6fd;">المبلغ</th></tr></thead>  
+        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:16px;">عن شهر: ${m} (عدد العمليات: ${filtered.length} عملية)</p>  
+        <table style="width:100%;border-collapse:collapse;margin-bottom:18px;font-size:0.9rem;">  
+          <thead><tr style="background:#e0f2fe;color:#0369a1;"><th style="padding:8px;border:1px solid #bae6fd;">#</th><th style="padding:8px;border:1px solid #bae6fd;">INQ</th><th style="padding:8px;border:1px solid #bae6fd;">العميل</th><th style="padding:8px;border:1px solid #bae6fd;">التاريخ</th><th style="padding:8px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:8px;border:1px solid #bae6fd;">الدفع</th><th style="padding:8px;border:1px solid #bae6fd;text-align:left;">المبلغ</th></tr></thead>  
           <tbody>${rowsHtml}</tbody>  
         </table>  
-        <h3 style="text-align:left;background:#e0f2fe;padding:10px;border-radius:8px;color:#0369a1;">إجمالي مبيعات الشهر: ${totalMonth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
-        <div style="margin-top:40px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0369a1;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
+        <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:bold;color:#0369a1;">
+          <div>المحصل كاش (للشهر): ${cashMonth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
+          <div>المحصل شبكة / تحويل (للشهر): ${cardMonth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
+        </div>
+        <h3 style="text-align:left;background:#e0f2fe;padding:10px;border-radius:8px;color:#0369a1;margin-bottom:8px;">إجمالي مبيعات شهر (${m}): ${totalMonth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
+        <div style="text-align:left;font-size:0.9rem;color:#475569;font-weight:bold;">ملاحظة: الإجمالي التراكمي الكلي لجميع الشهور المسجلة بالنظام (${salesData.length} عملية) = ${allSystemTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
+        <div style="margin-top:30px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0369a1;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
+      </div>  
+    </body></html>`);  
+  w.document.close();  
+  w.focus();  
+  setTimeout(function(){ w.print(); w.close(); }, 400);  
+}
+
+function printAllSalesReport(){
+  salesData = getSharedSales();
+  if(!salesData.length){ alert('لا توجد بيانات مسجلة للطباعة'); return; }
+  let sortedAll = sortSalesByDateAsc(salesData);
+  let totalAll = 0, cashAll = 0, cardAll = 0, rowsHtml = '';
+  sortedAll.forEach((s, idx)=>{
+    let cost = Number(s.cost) || 0;
+    totalAll += cost;
+    if(s.payMethod === 'كاش / نقدي') cashAll += cost; else cardAll += cost;
+    let servText = formatServicesText(s);
+    let cleanDate = (s.date || '').trim();
+    rowsHtml += '<tr>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+(idx+1)+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">INQ: '+s.code+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;">'+s.client+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;white-space:nowrap;">'+cleanDate+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;">'+servText+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+s.payMethod+'</td>'
+      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:left;font-weight:bold;">'+cost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})+' ريال</td>'
+      + '</tr>';
+  });
+  let w = window.open('', '_blank', 'width=850,height=750');
+  if(!w) return;
+  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير المبيعات الكامل</title></head>  
+    <body style="font-family:Tahoma;padding:24px;color:#1e293b;">  
+      <div style="max-width:780px;margin:auto;border:2px solid #0369a1;border-radius:12px;padding:22px;">  
+        <h2 style="text-align:center;color:#0369a1;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 - السجل الشامل للمبيعات</h2>  
+        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:16px;">كافة العمليات المسجلة مرتبة بالتاريخ (العدد الإجمالي: ${sortedAll.length} عملية)</p>  
+        <table style="width:100%;border-collapse:collapse;margin-bottom:18px;font-size:0.9rem;">  
+          <thead><tr style="background:#e0f2fe;color:#0369a1;"><th style="padding:8px;border:1px solid #bae6fd;">#</th><th style="padding:8px;border:1px solid #bae6fd;">INQ</th><th style="padding:8px;border:1px solid #bae6fd;">العميل</th><th style="padding:8px;border:1px solid #bae6fd;">التاريخ</th><th style="padding:8px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:8px;border:1px solid #bae6fd;">الدفع</th><th style="padding:8px;border:1px solid #bae6fd;text-align:left;">المبلغ</th></tr></thead>  
+          <tbody>${rowsHtml}</tbody>  
+        </table>  
+        <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:bold;color:#0369a1;">
+          <div>إجمالي المحصل كاش: ${cashAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
+          <div>إجمالي المحصل شبكة / تحويل: ${cardAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
+        </div>
+        <h3 style="text-align:left;background:#e0f2fe;padding:10px;border-radius:8px;color:#0369a1;">إجمالي المبيعات الكلي: ${totalAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
+        <div style="margin-top:30px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0369a1;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
       </div>  
     </body></html>`);  
   w.document.close();  
@@ -2722,7 +2799,7 @@ function renderChart(type = 'bar'){
   let months = {};
   salesData.forEach(s=>{
     if(!s.date) return;
-    let month = s.date.substring(0,7);
+    let month = s.date.trim().substring(0,7);
     months[month] = (months[month] || 0) + (Number(s.cost) || 0);
   });
   let labels = Object.keys(months).sort();
