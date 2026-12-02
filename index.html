@@ -556,7 +556,7 @@ display: none;
         <input type="hidden" id="editIndex" value="-1">
         <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px;">
           <span style="background: var(--primary-light); color: var(--primary-dark); padding: 11px 16px; border-radius: 10px; font-weight: 800; border: 1px solid var(--border); font-size: 0.95rem;">INQ</span>
-          <input id="clientCode" required placeholder="أدخل رقم العميل..." style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+          <input type="tel" inputmode="numeric" id="clientCode" required placeholder="أدخل رقم INQ..." style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
         </div>
         <label id="lblName">اسم العميل</label><input id="clientName" required placeholder="أدخل اسم العميل...">
         <label id="lblPhone">رقم الجوال</label><input type="tel" inputmode="numeric" pattern="[0-9]*" id="clientPhone" required placeholder="أدخل رقم الجوال..." style="direction: ltr; text-align: right;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
@@ -1139,7 +1139,6 @@ function saveSharedSales(data) {
     localStorage.setItem('tc24_sales', JSON.stringify(data));
 }
 
-// دالة مساعدة لترتيب التواريخ بانتظام (من الأقدم للأحدث) دون المساس بالبيانات الأصلية
 function sortSalesByDateAsc(list) {
     return [...list].sort((a, b) => {
         let da = (a.date || '').trim();
