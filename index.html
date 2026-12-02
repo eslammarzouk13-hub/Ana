@@ -902,7 +902,7 @@ display: none;
 
 <!-- صفحة 8: معاينة -->
 <section id="p8" class="page">
-  <div class="banner">صفحة معاينة - تسجيل عد الدكت والاسبليت وغسيل الماكينة الخارجية وحساب التوتل وطباعة وإرسال واتساب</div>
+  <div class="banner">صفحة معاينة - وغسيل الماكينة الخارجية واتساب</div>
 
   <div class="grid">
     <div class="card no-print">
@@ -912,7 +912,7 @@ display: none;
 
         <div class="inq-row">
           <span class="inq-prefix">INQ</span>
-          <input type="text" id="inspInq" placeholder="" style="direction: ltr; text-align: right; flex: 1;">
+          <input type="tel" inputmode="numeric" id="inspInq" placeholder="" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
         </div>
 
         <label>نوع الموقع</label>
@@ -1859,6 +1859,7 @@ function renderInspection() {
 
 if ($('inspInq')) {
   $('inspInq').addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9]/g, '');
     inspectionState.inq = this.value.trim();
     saveInspectionState();
   });
@@ -1954,7 +1955,6 @@ function printInspectionSheet() {
   w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>معاينة (${currentType}) - ${inqDisplay}</title></head>
     <body style="font-family:Tahoma;padding:30px;color:#1e293b;">
       <div style="max-width:760px;margin:auto;border:2px solid #0369a1;border-radius:12px;padding:25px;">
-        <h2 style="text-align:center;color:#0369a1;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>
         <p style="text-align:center;font-weight:bold;color:#0369a1;font-size:1.05rem;margin-bottom:18px;">ورقة معاينة - ${currentType}</p>
         <div style="display:flex;justify-content:space-between;background:#e0f2fe;padding:10px 14px;border-radius:8px;color:#0369a1;font-weight:bold;margin-bottom:18px;">
           <div>${inqDisplay}</div>
