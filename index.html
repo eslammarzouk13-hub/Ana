@@ -527,11 +527,11 @@ display: none;
         <p>نظام الصيانة والمبيعات الموحد</p>
         <form id="loginForm" onsubmit="handleLogin(event)">
             <div class="input-group">
-                <input type="text" id="loginUser" placeholder="اسم المستخدم (admin أو كود الفني)" autocomplete="off">
+                <input type="text" id="loginUser" placeholder="" autocomplete="off">
                 <i class="fa-regular fa-user"></i>
             </div>
             <div class="input-group">
-                <input type="password" id="loginPass" placeholder="الرقم السري">
+                <input type="password" id="loginPass" placeholder="">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <button type="submit" class="login-btn-main">تسجيل الدخول</button>
@@ -603,7 +603,7 @@ display: none;
 
 <!-- صفحة 1 -->
 <section id="p1" class="page active">
-  <div class="banner" id="banner1">هلا وسهلا بيك، مساكم الله بالخير 🤚 - صفحة العملاء والمبيعات</div>
+  <div class="banner" id="banner1">العملاء والمبيعات</div>
   <div class="stats">
     <div class="stat"><span id="st1Title">إجمالي المبيعات (الكل)</span><br><b id="sTotal">0 ريال</b></div>
     <div class="stat"><span id="st2Title">المحصل كاش</span><br><b id="sCash">0 ريال</b></div>
@@ -612,44 +612,44 @@ display: none;
   </div>
   <div class="grid">
     <div class="card" id="formCardContainer">
-      <h3 id="formTitle">تسجيل عملية صيانة جديدة</h3>
+      <h3 id="formTitle">تسجيل عميل جديد</h3>
       <form id="serviceForm">
         <input type="hidden" id="editIndex" value="-1">
         <div style="display: flex; gap: 8px; align-items: center; margin-top: 12px;">
           <span style="background: var(--primary-light); color: var(--primary-dark); padding: 11px 16px; border-radius: 10px; font-weight: 800; border: 1px solid var(--border); font-size: 0.95rem;">INQ</span>
-          <input type="tel" inputmode="numeric" id="clientCode" required placeholder="أدخل رقم INQ..." style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+          <input type="tel" inputmode="numeric" id="clientCode" required placeholder="" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
         </div>
-        <label id="lblName">اسم العميل</label><input id="clientName" required placeholder="أدخل اسم العميل...">
-        <label id="lblPhone">رقم الجوال</label><input type="tel" inputmode="numeric" pattern="[0-9]*" id="clientPhone" required placeholder="أدخل رقم الجوال..." style="direction: ltr; text-align: right;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        <label id="lblName">اسم العميل</label><input id="clientName" required placeholder="">
+        <label id="lblPhone">رقم الجوال</label><input type="tel" inputmode="numeric" pattern="[0-9]*" id="clientPhone" required placeholder="" style="direction: ltr; text-align: right;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
           
-        <label id="lblServ">حدد الكمية والسعر لكل خدمة</label>
+        <label id="lblServ">تفاصيل الخدمة</label>
         <div class="services-grid">
           <div class="service-item">
             <label>الدكت (العدد / السعر)</label>
             <div class="service-inputs">
-              <input type="number" id="qtyDuct" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-              <input type="number" id="priceDuct" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+              <input type="number" id="qtyDuct" min="0" step="1" placeholder="" oninput="calcTotalCost()">
+              <input type="number" id="priceDuct" min="0" step="0.01" placeholder="" oninput="calcTotalCost()">
             </div>
           </div>
           <div class="service-item">
             <label>الاسبلت (العدد / السعر)</label>
             <div class="service-inputs">
-              <input type="number" id="qtySplit" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-              <input type="number" id="priceSplit" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+              <input type="number" id="qtySplit" min="0" step="1" placeholder="" oninput="calcTotalCost()">
+              <input type="number" id="priceSplit" min="0" step="0.01" placeholder="" oninput="calcTotalCost()">
             </div>
           </div>
           <div class="service-item">
             <label>الفلتر (العدد / السعر)</label>
             <div class="service-inputs">
-              <input type="number" id="qtyFilter" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-              <input type="number" id="priceFilter" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+              <input type="number" id="qtyFilter" min="0" step="1" placeholder="" oninput="calcTotalCost()">
+              <input type="number" id="priceFilter" min="0" step="0.01" placeholder="" oninput="calcTotalCost()">
             </div>
           </div>
           <div class="service-item">
             <label>الماكينة (العدد / السعر)</label>
             <div class="service-inputs">
-              <input type="number" id="qtyMachine" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-              <input type="number" id="priceMachine" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+              <input type="number" id="qtyMachine" min="0" step="1" placeholder="" oninput="calcTotalCost()">
+              <input type="number" id="priceMachine" min="0" step="0.01" placeholder="" oninput="calcTotalCost()">
             </div>
           </div>
         </div>
@@ -658,7 +658,7 @@ display: none;
         <select id="serviceStatus"><option id="optComplete">مكتمل</option><option id="optProgress">قيد التنفيذ</option><option id="optPending">معلق</option></select>
         <label id="lblPay">طريقة الدفع</label>
         <select id="payMethod"><option id="payCash">كاش / نقدي</option><option id="payCard">شبكة</option><option id="payTransfer">تحويل بنكي</option></select>
-        <label id="lblCost">إجمالي التكلفة (ريال - قابل للتعديل اليدوي أو الحساب التلقائي)</label><input type="number" id="serviceCost" step="0.01" required placeholder="0.00">
+        <label id="lblCost">إجمالي التكلفة</label><input type="number" id="serviceCost" step="0.01" required placeholder="">
         <label id="lblDate">التاريخ</label><input type="date" id="serviceDate" required>
         <button class="btn" type="submit" id="btnSave">حفظ البيانات</button>
       </form>
@@ -690,7 +690,7 @@ display: none;
   <div class="card">
     <h3 id="searchCardTitle">البحث والفلترة الذكية</h3>
     <div class="search">
-      <input id="searchInput" placeholder="ابحث بالاسم أو الكود أو الجوال..." oninput="filterData()">
+      <input id="searchInput" placeholder="" oninput="filterData()">
       <select id="filterStatus" onchange="filterData()"><option value="all" id="fAllStatus">جميع الحالات</option><option>مكتمل</option><option>قيد التنفيذ</option><option>معلق</option></select>
       <select id="filterPay" onchange="filterData()"><option value="all" id="fAllPay">جميع طرق الدفع</option><option>كاش / نقدي</option><option>شبكة</option><option>تحويل بنكي</option></select>
     </div>
@@ -766,10 +766,10 @@ display: none;
         <h3 id="empCardTitle">الموظفين</h3>
         <form id="empForm">
           <input type="hidden" id="editEmpIndex" value="-1">
-          <label id="lblEmpName">اسم الموظف / اسم الدخول (مثال: فني 1)</label><input id="empName" required placeholder="مثال: فني 1">
-          <label style="margin-top:8px;">الرقم السري الخاص بالموظف</label><input type="text" id="empPass" required placeholder="أدخل الرقم السري">
-          <label id="lblEmpRole">المسمى الوظيفي</label><input id="empRole" required placeholder="فني صيانة وتكييف">
-          <label id="lblEmpPhone">الجوال</label><input id="empPhone" placeholder="05xxxxxxxx">
+          <label id="lblEmpName">اسم الموظف / اسم الدخول</label><input id="empName" required placeholder="">
+          <label style="margin-top:8px;">الرقم السري الخاص بالموظف</label><input type="text" id="empPass" required placeholder="">
+          <label id="lblEmpRole">المسمى الوظيفي</label><input id="empRole" required placeholder="">
+          <label id="lblEmpPhone">الجوال</label><input id="empPhone" placeholder="">
           <button class="btn" type="submit" id="btnSaveEmp">حفظ الموظف الجديد</button>
         </form>
       </div>
@@ -814,7 +814,7 @@ display: none;
   <div class="card no-print" style="background:var(--primary-light); border:1px solid var(--border);">
     <h3 style="color:var(--primary-dark); margin-bottom:10px;"><i class="fa-solid fa-magnifying-glass"></i> البحث في فولدرات العملاء</h3>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <input type="text" id="mediaSearchInput" placeholder="ابحث برقم كود العميل أو اسم العميل..." oninput="renderMedia()" style="background:#fff; flex:1; min-width:220px;">
+      <input type="text" id="mediaSearchInput" placeholder="" oninput="renderMedia()" style="background:#fff; flex:1; min-width:220px;">
       <button class="btn2" onclick="document.getElementById('mediaSearchInput').value=''; renderMedia();" style="background:#fff; color:var(--primary-dark);">عرض الكل</button>
     </div>
   </div>  
@@ -829,13 +829,13 @@ display: none;
         </select>
 
         <label style="margin-top:10px;">كود العميل (للبحث والفلترة)</label>
-        <input type="text" id="mediaClientCode" required readonly style="background:#e2e8f0; font-weight:bold;" placeholder="سيتم تعبئة الكود تلقائياً...">
+        <input type="text" id="mediaClientCode" required readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
 
         <label style="margin-top:10px;">اختر الوسائط (صورة أو فيديو من الكاميرا أو الألبوم)</label>
         <input type="file" id="mediaFile" accept="image/*,video/*" style="padding:8px;">
 
-        <label style="margin-top:10px;">وصف الشغل / الصيانة (مثال: تنظيف مكيفات اسبلت وصيانة الدكت)</label>
-        <input type="text" id="mediaDesc" required placeholder="أدخل وصف الشغل...">
+        <label style="margin-top:10px;">وصف الشغل / الصيانة</label>
+        <input type="text" id="mediaDesc" required placeholder="">
 
         <button class="btn" type="submit" id="btnSaveMedia">حفظ في ملف العميل</button>
       </form>
@@ -882,8 +882,8 @@ display: none;
           <option value="غسيل سيارة">غسيل سيارة</option>
         </select>
 
-        <label>الوصف / ملاحظة (اختياري - مثل: غسيل سيارة أو أي ملاحظة)</label>
-        <input type="text" id="fuelDesc" placeholder="مثال: غسيل سيارة أو أي ملاحظة تريد تسجيلها...">
+        <label>الوصف / ملاحظة</label>
+        <input type="text" id="fuelDesc" placeholder="">
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;" class="no-print">
           <button type="button" class="quick-tag-btn" onclick="setFuelQuickNote('غسيل سيارة', 'غسيل سيارة')">
             <i class="fa-solid fa-soap"></i> غسيل سيارة
@@ -897,7 +897,7 @@ display: none;
         </div>
 
         <label>المبلغ (ريال)</label>
-        <input type="number" id="fuelAmount" step="0.01" min="0" required placeholder="0.00">
+        <input type="number" id="fuelAmount" step="0.01" min="0" required placeholder="">
         
         <button class="btn" type="submit" id="btnSaveFuel">حفظ مصاريف الوقود</button>
       </form>
@@ -942,13 +942,13 @@ display: none;
         <input type="date" id="expenseDate" required>
 
         <label>المبلغ</label>
-        <input type="number" id="expenseAmount" step="0.01" min="0" required placeholder="0.00" oninput="calcExpenseTotal()">
+        <input type="number" id="expenseAmount" step="0.01" min="0" required placeholder="" oninput="calcExpenseTotal()">
 
-        <label>الوصف (مثل: أدوات اشتريها للقسم...)</label>
-        <input type="text" id="expenseDesc" required placeholder="أدخل وصف الفاتورة والمشتريات...">
+        <label>الوصف</label>
+        <input type="text" id="expenseDesc" required placeholder="">
 
         <label>الإجمالي</label>
-        <input type="number" id="expenseTotal" step="0.01" readonly style="background:#e2e8f0; font-weight:bold;" placeholder="0.00">
+        <input type="number" id="expenseTotal" step="0.01" readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
 
         <button class="btn" type="submit" id="btnSaveExpense">حفظ الفاتورة</button>
       </form>
@@ -1009,15 +1009,15 @@ display: none;
         <div class="grid-3-insp">
           <div>
             <label id="inspDuctLabel">عدد الدكت</label>
-            <input type="number" id="inspDuct" min="0" step="1" value="0" placeholder="0" oninput="if(this.value < 0) this.value = 0;">
+            <input type="number" id="inspDuct" min="0" step="1" value="0" placeholder="" oninput="if(this.value < 0) this.value = 0;">
           </div>
           <div>
             <label id="inspSplitLabel">عدد الاسبليت</label>
-            <input type="number" id="inspSplit" min="0" step="1" value="0" placeholder="0" oninput="if(this.value < 0) this.value = 0;">
+            <input type="number" id="inspSplit" min="0" step="1" value="0" placeholder="" oninput="if(this.value < 0) this.value = 0;">
           </div>
           <div>
             <label id="inspOutdoorLabel">عدد غسيل ماكينة خارجية</label>
-            <input type="number" id="inspOutdoor" min="0" step="1" value="0" placeholder="0" oninput="if(this.value < 0) this.value = 0;">
+            <input type="number" id="inspOutdoor" min="0" step="1" value="0" placeholder="" oninput="if(this.value < 0) this.value = 0;">
           </div>
         </div>
 
@@ -1088,7 +1088,7 @@ display: none;
         <input type="hidden" id="editGuideId" value="">
 
         <label>عنوان / وصف الإرشاد أو الملف</label>
-        <input type="text" id="guideTitle" required placeholder="مثال: تعليمات سلامة تنظيف الدكت والاسبليت...">
+        <input type="text" id="guideTitle" required placeholder="">
 
         <label>اختر ملف PDF أو صورة أو فيديو (يمكن اختيار أكثر من ملف دفعة واحدة)</label>
         <input type="file" id="guideFiles" accept="application/pdf,image/*,video/*" multiple style="padding:8px;">
@@ -1151,8 +1151,8 @@ const translations = {
   ar: {
     nav1: "1. العملاء والمبيعات", nav2: "2. البحث", nav3: "3. التقارير الشهرية", nav4: "4. الصيانة الدورية", nav5: "5. الإعدادات والنسخ", nav6: "6. أرشيف صور العملاء", nav7: "7. مصروفات قسم SP3", nav8: "8. معاينة", nav9: "9. ارشادات القسم",
     st1Title: "إجمالي المبيعات (الكل)", st2Title: "المحصل كاش", st3Title: "المحصل شبكة / تحويل", st4Title: "عدد العملاء",
-    formTitle: "تسجيل عملية صيانة جديدة", lblName: "اسم العميل", lblPhone: "رقم الجوال",
-    lblServ: "حدد الكمية والسعر لكل خدمة", lblStatus: "حالة الخدمة", lblPay: "طريقة الدفع", lblCost: "إجمالي التكلفة (ريال - قابل للتعديل اليدوي)", lblDate: "التاريخ", btnSave: "حفظ البيانات",
+    formTitle: "تسجيل عميل جديد", lblName: "اسم العميل", lblPhone: "رقم الجوال",
+    lblServ: "تفاصيل الخدمة", lblStatus: "حالة الخدمة", lblPay: "طريقة الدفع", lblCost: "إجمالي التكلفة", lblDate: "التاريخ", btnSave: "حفظ البيانات",
     tableTitle: "سجل العملاء والمبيعات", thCode: "INQ", thClient: "العميل", thServ: "الخدمات والأعداد والأسعار والحالة", thAmount: "المبلغ", thAction: "إجراءات",
     banner2: "صفحة البحث الذكي", searchCardTitle: "البحث والفلترة الذكية", sthCode: "INQ", sthClient: "العميل", sthPhone: "الجوال", sthServ: "الخدمات والأعداد والأسعار", sthAmount: "المبلغ",
     banner3: "صفحة التقارير - مبيعات الشهور والرسوم البيانية وتقارير الشهر المنفصل", repCardTitle: "استخراج تقارير شهر محدد أو كافة المبيعات (Excel أو طباعة)",
@@ -1193,8 +1193,7 @@ function updateLiveClock() {
   
   let banner1 = document.getElementById('banner1');
   if(banner1) {
-    let greetingTime = (hours >= 4 && hours < 12) ? 'صباحكم الله بالخير' : 'مساكم الله بالخير';
-    banner1.innerHTML = `هلا وسهلا بيك، ${greetingTime} 🤚 - صفحة العملاء والمبيعات`;
+    banner1.innerHTML = 'العملاء والمبيعات';
   }
 }
 setInterval(updateLiveClock, 1000);
@@ -2337,7 +2336,7 @@ if($('serviceForm')) {
     if(idx > -1){
       salesData[idx] = obj;
       $('editIndex').value = "-1";
-      $('formTitle').innerText = 'تسجيل عملية صيانة جديدة';
+      $('formTitle').innerText = 'تسجيل عميل جديد';
     } else {
       salesData.unshift(obj);
     }
