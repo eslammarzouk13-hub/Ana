@@ -693,7 +693,7 @@ display: none;
         <option value="fr">Français (French)</option>
       </select>
       <div id="adminEmpSection">
-        <h3 id="empCardTitle">إضافة وإدارة الفنيين والموظفين (أكثر من 10 أفراد)</h3>
+        <h3 id="empCardTitle">الموظفين</h3>
         <form id="empForm">
           <input type="hidden" id="editEmpIndex" value="-1">
           <label id="lblEmpName">اسم الموظف / اسم الدخول (مثال: فني 1)</label><input id="empName" required placeholder="مثال: فني 1">
@@ -718,10 +718,7 @@ display: none;
     </div>
 
     <div class="card">
-      <h3 id="backupCardTitle">تصدير Excel المفصل والمزامنة</h3>
-      <button class="btn" type="button" onclick="syncDataNow()" style="background:#059669; margin-bottom:14px;">
-        <i class="fa-solid fa-sync"></i> تحديث ومزامنة البيانات الآن
-      </button>
+      <h3 id="backupCardTitle"></h3>
 
       <div style="background:#f0f9ff; border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;">
         <label style="margin-top:0; color:var(--primary-dark);">
@@ -736,9 +733,6 @@ display: none;
             <i class="fa-solid fa-table"></i> إكسيل الكل
           </button>
         </div>
-        <small style="display:block; color:var(--muted); margin-top:8px;">
-          التنسيق: التاريخ / INQ / اسم العميل / رقم جواله / دفع كام (ريال) + تفاصيل الخدمات وطريقة الدفع والحالة.
-        </small>
       </div>
     </div>
   </div>
@@ -1097,8 +1091,8 @@ const translations = {
     banner4: "صفحة الصيانة الدورية - العملاء اللي عدى عليهم 6 شهور أو أكثر", maintCardTitle: "تنبيهات الصيانة الدورية",
     mthCode: "INQ", mthClient: "العميل", mthPhone: "الجوال", mthDate: "آخر صيانة", mthServ: "الخدمات والأعداد",
     banner5: "صفحة الإعدادات - الفنيين وتصدير Excel والمزامنة", langSettingTitle: "🌐 تغيير لغة التطبيق / Language Settings", lblSelectLang: "اختر اللغة المفضلة:",
-    empCardTitle: "إضافة وإدارة الفنيين والموظفين (أكثر من 10 أفراد)", lblEmpName: "اسم الموظف / اسم الدخول", lblEmpRole: "المسمى الوظيفي", lblEmpPhone: "الجوال", btnSaveEmp: "حفظ الموظف",
-    ethName: "الاسم", ethRole: "الوظيفة", ethPhone: "الجوال", ethAction: "إجراءات", backupCardTitle: "تصدير Excel المفصل والمزامنة", btnExportAll: "إكسيل الكل"
+    empCardTitle: "الموظفين", lblEmpName: "اسم الموظف / اسم الدخول", lblEmpRole: "المسمى الوظيفي", lblEmpPhone: "الجوال", btnSaveEmp: "حفظ الموظف",
+    ethName: "الاسم", ethRole: "الوظيفة", ethPhone: "الجوال", ethAction: "إجراءات", backupCardTitle: "", btnExportAll: "إكسيل الكل"
   }
 };
 
