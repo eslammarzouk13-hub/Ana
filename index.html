@@ -680,7 +680,7 @@ display: none;
 
 <!-- صفحة 5 -->
 <section id="p5" class="page">
-  <div class="banner" id="banner5">صفحة الإعدادات - الفنيين والنسخ الاحتياطي والمزامنة</div>
+  <div class="banner" id="banner5">صفحة الإعدادات - الفنيين وتصدير Excel والمزامنة</div>
   <div class="grid">
     <div class="card">
       <h3 id="langSettingTitle">🌐 تغيير لغة التطبيق / Language Settings</h3>
@@ -717,12 +717,30 @@ display: none;
         <tbody id="empBody"></tbody>
       </table>
     </div>
-    <div class="card"><h3 id="backupCardTitle">النسخ الاحتياطي للبيانات والتزامن المشترك</h3>
-      <button class="btn" type="button" onclick="syncDataNow()" style="background:#059669; margin-bottom:10px;"><i class="fa-solid fa-sync"></i> تحديث ومزامنة البيانات الآن</button>
-      <button class="btn" type="button" onclick="exportExcel()" id="btnExportAll">تصدير كافة البيانات Excel</button>
-      <button class="btn" type="button" style="background:var(--accent-blue); margin-top:10px;" onclick="backupData()" id="btnBackupJson">تحميل نسخة احتياطية JSON</button>
-      <label id="lblRestore" style="margin-top:12px;">استعادة نسخة احتياطية:</label>
-      <input type="file" accept=".json" onchange="restoreData(event)">
+
+    <div class="card">
+      <h3 id="backupCardTitle">تصدير Excel المفصل والمزامنة</h3>
+      <button class="btn" type="button" onclick="syncDataNow()" style="background:#059669; margin-bottom:14px;">
+        <i class="fa-solid fa-sync"></i> تحديث ومزامنة البيانات الآن
+      </button>
+
+      <div style="background:#f0f9ff; border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;">
+        <label style="margin-top:0; color:var(--primary-dark);">
+          <i class="fa-solid fa-calendar-days"></i> تصدير شيت Excel مفصل لشهر محدد (أو الكل):
+        </label>
+        <input type="month" id="settingsExcelMonth" style="margin-top:6px; background:#fff;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+          <button class="btn" type="button" style="background:#059669; margin-top:0;" onclick="exportDetailedExcelByMonth()">
+            <i class="fa-solid fa-file-excel"></i> إكسيل الشهر
+          </button>
+          <button class="btn" type="button" style="background:var(--primary-dark); margin-top:0;" onclick="exportDetailedExcelAll()" id="btnExportAll">
+            <i class="fa-solid fa-table"></i> إكسيل الكل
+          </button>
+        </div>
+        <small style="display:block; color:var(--muted); margin-top:8px;">
+          التنسيق: التاريخ / INQ / اسم العميل / رقم جواله / دفع كام (ريال) + تفاصيل الخدمات وطريقة الدفع والحالة.
+        </small>
+      </div>
     </div>
   </div>
 </section>
@@ -1079,9 +1097,9 @@ const translations = {
     chartCardTitle: "الرسوم البيانية لمبيعات الشهور (أعمدة وخطوط ملونة)", btnBar: "عرض أعمدة", btnLine: "عرض خطوط",
     banner4: "صفحة الصيانة الدورية - العملاء اللي عدى عليهم 6 شهور أو أكثر", maintCardTitle: "تنبيهات الصيانة الدورية",
     mthCode: "INQ", mthClient: "العميل", mthPhone: "الجوال", mthDate: "آخر صيانة", mthServ: "الخدمات والأعداد",
-    banner5: "صفحة الإعدادات - الفنيين والنسخ الاحتياطي", langSettingTitle: "🌐 تغيير لغة التطبيق / Language Settings", lblSelectLang: "اختر اللغة المفضلة:",
+    banner5: "صفحة الإعدادات - الفنيين وتصدير Excel والمزامنة", langSettingTitle: "🌐 تغيير لغة التطبيق / Language Settings", lblSelectLang: "اختر اللغة المفضلة:",
     empCardTitle: "إضافة وإدارة الفنيين والموظفين (أكثر من 10 أفراد)", lblEmpName: "اسم الموظف / اسم الدخول", lblEmpRole: "المسمى الوظيفي", lblEmpPhone: "الجوال", btnSaveEmp: "حفظ الموظف",
-    ethName: "الاسم", ethRole: "الوظيفة", ethPhone: "الجوال", ethAction: "إجراءات", backupCardTitle: "النسخ الاحتياطي للبيانات والتزامن", btnExportAll: "تصدير كافة البيانات Excel", btnBackupJson: "تحميل نسخة احتياطية JSON", lblRestore: "استعادة نسخة احتياطية:"
+    ethName: "الاسم", ethRole: "الوظيفة", ethPhone: "الجوال", ethAction: "إجراءات", backupCardTitle: "تصدير Excel المفصل والمزامنة", btnExportAll: "إكسيل الكل"
   }
 };
 
@@ -1326,6 +1344,7 @@ if($('expenseReportMonth')) $('expenseReportMonth').value = new Date().toISOStri
 
 let currentYearMonth = new Date().toISOString().slice(0,7);
 if($('reportMonthPicker')) $('reportMonthPicker').value = currentYearMonth;
+if($('settingsExcelMonth')) $('settingsExcelMonth').value = currentYearMonth;
 
 function goPage(id, btn){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
@@ -1335,7 +1354,12 @@ function goPage(id, btn){
   if(id==='p3') renderChart('bar');
   if(id==='p2') filterData();
   if(id==='p4') renderMaint();
-  if(id==='p5') renderEmps();
+  if(id==='p5') {
+    renderEmps();
+    if($('settingsExcelMonth') && !$('settingsExcelMonth').value) {
+      $('settingsExcelMonth').value = new Date().toISOString().slice(0,7);
+    }
+  }
   if(id==='p6') { renderMedia(); populateClientDropdown(); }
   if(id==='p7') { renderFuel(); renderExpenses(); updateExpenseStats(); }
   if(id==='p8') { renderInspection(); }
@@ -2538,35 +2562,149 @@ function shareMedia(id){
   };
 }
 
-function exportExcel(){
-  salesData = sortSalesByDateAsc(getSharedSales());
-  if(!salesData.length){ alert('لا توجد بيانات للتصدير!'); return; }
-  let csv = '\uFEFFكود العميل,اسم العميل,رقم الجوال,التاريخ,الخدمات والأعداد والأسعار,الحالة,طريقة الدفع,التكلفة\n';
-  salesData.forEach(s=>{
-    let servText = formatServicesText(s);
-    csv += '"INQ: '+s.code+'","'+s.client+'","'+(s.phone||'')+'","'+(s.date||'').trim()+'","'+servText+'","'+(s.status||'مكتمل')+'","'+s.payMethod+'","'+s.cost+'"\n';
+function escapeExcelCell(val) {
+  return String(val === undefined || val === null ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function generateStyledExcelSheet(rowsList, reportTitle, fileName) {
+  let sorted = sortSalesByDateAsc(rowsList);
+  let totalPaid = 0;
+  let cashPaid = 0;
+  let nonCashPaid = 0;
+  let trHtml = '';
+
+  sorted.forEach((s, idx) => {
+    let amt = Number(s.cost) || 0;
+    totalPaid += amt;
+    if (s.payMethod === 'كاش / نقدي') cashPaid += amt;
+    else nonCashPaid += amt;
+
+    let cleanDate = escapeExcelCell((s.date || '').trim() || '-');
+    let cleanInq = escapeExcelCell('INQ: ' + (s.code || ''));
+    let cleanClient = escapeExcelCell(s.client || '-');
+    let cleanPhone = escapeExcelCell(s.phone || '-');
+    let cleanServ = escapeExcelCell(formatServicesText(s));
+    let cleanPay = escapeExcelCell(s.payMethod || '-');
+    let cleanStatus = escapeExcelCell(s.status || 'مكتمل');
+    let rowBg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+
+    trHtml += `<tr style="background:${rowBg};">
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:center;font-weight:bold;">${idx + 1}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:center;mso-number-format:'\\@';">${cleanDate}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:center;font-weight:bold;color:#0369a1;mso-number-format:'\\@';">${cleanInq}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:right;font-weight:bold;">${cleanClient}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:center;mso-number-format:'\\@';">${cleanPhone}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:right;font-weight:bold;color:#047857;">${amt.toFixed(2)}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:right;">${cleanServ}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:center;">${cleanPay}</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;text-align:center;">${cleanStatus}</td>
+    </tr>`;
   });
-  let link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
-  link.download = 'TECHNICAL_24_All_Customers.csv';
+
+  const excelHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+    xmlns:x="urn:schemas-microsoft-com:office:excel"
+    xmlns="http://www.w3.org/TR/REC-html40" dir="rtl">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>
+    <x:Name>تقرير المبيعات</x:Name>
+    <x:WorksheetOptions><x:DisplayRightToLeft/></x:WorksheetOptions>
+    </x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+  </head>
+  <body style="font-family:Tahoma,Arial,sans-serif;direction:rtl;">
+    <table style="border-collapse:collapse;width:100%;">
+      <tr>
+        <td colspan="9" style="background:#0369a1;color:#ffffff;font-size:15pt;font-weight:bold;text-align:center;padding:12px;border:1px solid #0369a1;">
+          TECHNICAL_24 _قسم المكيف SP3 — ${escapeExcelCell(reportTitle)}
+        </td>
+      </tr>
+      <tr>
+        <td colspan="9" style="background:#e0f2fe;color:#0369a1;font-size:10pt;font-weight:bold;text-align:center;padding:7px;border:1px solid #bae6fd;">
+          عدد العمليات: ${sorted.length} | إجمالي المدفوع: ${totalPaid.toFixed(2)} ريال | كاش: ${cashPaid.toFixed(2)} ريال | شبكة/تحويل: ${nonCashPaid.toFixed(2)} ريال
+        </td>
+      </tr>
+      <tr style="background:#0284c7;color:#ffffff;font-weight:bold;font-size:11pt;">
+        <th style="border:1px solid #0369a1;padding:9px;text-align:center;">#</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:center;">التاريخ</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:center;">INQ</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:right;">اسم العميل</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:center;">رقم جواله</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:right;">دفع كام (ريال)</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:right;">الخدمات والأعداد والأسعار</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:center;">طريقة الدفع</th>
+        <th style="border:1px solid #0369a1;padding:9px;text-align:center;">الحالة</th>
+      </tr>
+      ${trHtml}
+      <tr style="background:#dcfce7;font-weight:bold;font-size:11pt;color:#14532d;">
+        <td colspan="5" style="border:1px solid #86efac;padding:10px;text-align:right;">الإجمالي الكلي المدفوع (ريال سعودي)</td>
+        <td style="border:1px solid #86efac;padding:10px;text-align:right;font-size:12pt;">${totalPaid.toFixed(2)}</td>
+        <td colspan="3" style="border:1px solid #86efac;padding:10px;text-align:center;">تم التصدير بواسطة: ESLAM MARZOUK</td>
+      </tr>
+    </table>
+  </body></html>`;
+
+  const blob = new Blob(['\uFEFF' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
   link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2500);
+}
+
+function exportDetailedExcelAll() {
+  salesData = getSharedSales();
+  if (!salesData.length) {
+    alert('لا توجد بيانات للتصدير!');
+    return;
+  }
+  generateStyledExcelSheet(
+    salesData,
+    'تقرير مفصل لكافة المبيعات والعملاء',
+    'TECHNICAL_24_Detailed_All_Sales.xls'
+  );
+}
+
+function exportDetailedExcelByMonth() {
+  salesData = getSharedSales();
+  let m = $('settingsExcelMonth') ? $('settingsExcelMonth').value : '';
+  if (!m) {
+    alert('الرجاء اختيار الشهر أولاً من حقل الشهر!');
+    return;
+  }
+  let filtered = salesData.filter(s => s.date && s.date.trim().startsWith(m));
+  if (!filtered.length) {
+    alert('لا توجد بيانات مسجلة في هذا الشهر (' + m + ')');
+    return;
+  }
+  generateStyledExcelSheet(
+    filtered,
+    'تقرير مفصل لمبيعات شهر ' + m,
+    'TECHNICAL_24_Detailed_' + m + '.xls'
+  );
+}
+
+function exportExcel(){
+  exportDetailedExcelAll();
 }
 
 function exportSingleMonthExcel(){
   salesData = getSharedSales();
   let m = $('reportMonthPicker').value;
   if(!m){ alert('الرجاء اختيار الشهر أولاً'); return; }
-  let filtered = sortSalesByDateAsc(salesData.filter(s => s.date && s.date.trim().startsWith(m)));
+  let filtered = salesData.filter(s => s.date && s.date.trim().startsWith(m));
   if(!filtered.length){ alert('لا توجد بيانات مسجلة في هذا الشهر ('+m+')'); return; }
-  let csv = '\uFEFFكود العميل,اسم العميل,رقم الجوال,التاريخ,الخدمات والأعداد والأسعار,الحالة,طريقة الدفع,التكلفة\n';
-  filtered.forEach(s=>{
-    let servText = formatServicesText(s);
-    csv += '"INQ: '+s.code+'","'+s.client+'","'+(s.phone||'')+'","'+(s.date||'').trim()+'","'+servText+'","'+(s.status||'مكتمل')+'","'+s.payMethod+'","'+s.cost+'"\n';
-  });
-  let link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'}));
-  link.download = 'TECHNICAL_24_Report_'+m+'.csv';
-  link.click();
+  generateStyledExcelSheet(
+    filtered,
+    'تقرير مفصل لمبيعات شهر ' + m,
+    'TECHNICAL_24_Detailed_' + m + '.xls'
+  );
 }
 
 function printSingleMonth(){
@@ -2661,48 +2799,6 @@ function printAllSalesReport(){
   w.document.close();  
   w.focus();  
   setTimeout(function(){ w.print(); w.close(); }, 400);  
-}
-
-function backupData(){
-  salesData = getSharedSales();
-  let json = JSON.stringify({ sales: salesData, emps: empData, fuel: fuelData, expenses: expenseData, inspection: inspectionState }, null, 2);
-  let blob = new Blob([json], {type:'application/json;charset=utf-8'});
-  let link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = 'TECHNICAL_24_Backup_' + new Date().toISOString().slice(0,10) + '.json';
-  link.click();
-  link.remove();
-}
-
-function restoreData(event){
-  let file = event.target.files[0];
-  if(!file) return;
-  let reader = new FileReader();
-  reader.onload = function(){
-    try{
-      let parsed = JSON.parse(reader.result);
-      if(Array.isArray(parsed)){
-        salesData = parsed;
-        saveSharedSales(salesData);
-        renderSales();
-        alert('تم استعادة البيانات بنجاح!');
-      } else if(parsed && typeof parsed === 'object') {
-        if(parsed.sales) { salesData = parsed.sales; saveSharedSales(salesData); }
-        if(parsed.emps) empData = parsed.emps;
-        if(parsed.fuel) { fuelData = parsed.fuel; saveFuelData(); }
-        if(parsed.expenses) { expenseData = parsed.expenses; saveExpenseData(); }
-        if(parsed.inspection && Array.isArray(parsed.inspection.items)) { inspectionState = parsed.inspection; saveInspectionState(); }
-        renderSales();
-        renderEmps();
-        renderFuel();
-        renderExpenses();
-        renderInspection();
-        updateExpenseStats();
-        alert('تم استعادة البيانات والموظفين والمصروفات بنجاح!');
-      } else { alert('ملف غير صالح!'); }
-    }catch(err){ alert('ملف غير صالح!'); }
-  };
-  reader.readAsText(file);
 }
 
 function printInvoice(i){
