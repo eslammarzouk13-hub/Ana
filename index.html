@@ -41,6 +41,47 @@ border-bottom: 3px solid var(--accent-blue);
 overflow: hidden;
 }
 
+/* رسومات خفيفة لأعمال المكيف والاسبليت داخل البنر */
+.banner-ac-graphics {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ac-motif {
+  position: absolute;
+  opacity: 0.26;
+  filter: drop-shadow(0 2px 4px rgba(3, 105, 161, 0.15));
+}
+.ac-motif-split-left {
+  top: 56px;
+  left: 22px;
+  width: 118px;
+  height: auto;
+}
+.ac-motif-airflow-top {
+  top: 12px;
+  left: 44%;
+  width: 96px;
+  height: auto;
+  opacity: 0.22;
+}
+.ac-motif-outdoor-bottom {
+  bottom: 10px;
+  left: 26%;
+  width: 78px;
+  height: auto;
+  opacity: 0.24;
+}
+.ac-motif-flake-right {
+  top: 66px;
+  right: 26px;
+  width: 58px;
+  height: auto;
+  opacity: 0.25;
+}
+
 .banner-car-logo {
 position: absolute;
 bottom: 8px;
@@ -82,31 +123,6 @@ gap: 10px;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-/* زر فتح القائمة الجانبية الأنيق */
-.sidebar-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: var(--primary-dark);
-  color: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  border-radius: 14px;
-  padding: 10px 16px;
-  font-size: 0.95rem;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(3, 105, 161, 0.35);
-  transition: all 0.22s ease;
-}
-.sidebar-toggle-btn:hover {
-  background: var(--accent-blue);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.42);
-}
-.sidebar-toggle-btn i {
-  font-size: 1.15rem;
 }
 
 .header-center-title {
@@ -375,11 +391,11 @@ html[dir="ltr"] .nav-btn {
 #nav2::before { content: "\f002"; } /* البحث */
 #nav3::before { content: "\f201"; } /* التقارير الشهرية */
 #nav4::before { content: "\f0ad"; } /* الصيانة الدورية */
-#nav5::before { content: "\f013"; } /* الإعدادات والنسخ */
+#nav5::before { content: "\f02d"; } /* ارشادات القسم */
 #nav6::before { content: "\f03e"; } /* أرشيف صور العملاء */
 #nav7::before { content: "\f53d"; } /* مصروفات قسم SP3 */
 #nav8::before { content: "\f46c"; } /* معاينة */
-#nav9::before { content: "\f02d"; } /* ارشادات القسم */
+#nav9::before { content: "\f013"; } /* الإعدادات والنسخ */
 
 .nav-btn:hover {
   background: var(--primary-light);
@@ -580,7 +596,7 @@ tbody tr:hover{background:#f8fafc;}
 .insp-actions-bar button{flex:1;min-width:160px;margin-top:0}
 @media print{header,nav,.topbar-breadcrumb,.sidebar-backdrop,.no-print{display:none!important}}
 
-/* تنسيقات صفحة 9: إرشادات القسم */
+/* تنسيقات صفحة إرشادات القسم */
 .guide-showcase-banner {
   display: flex;
   align-items: center;
@@ -833,12 +849,48 @@ display: none;
 <!-- المحتوى الأصلي للتطبيق -->
 <div id="appContainer" style="display: block;">
 <header>
+  <!-- رسومات خفيفة لأعمال المكيف والاسبليت -->
+  <div class="banner-ac-graphics" aria-hidden="true">
+    <!-- رسم وحدة مكيف سبليت مع موجات تبريد -->
+    <svg class="ac-motif ac-motif-split-left" viewBox="0 0 140 85" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="8" width="120" height="34" rx="8" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+      <line x1="20" y1="34" x2="120" y2="34" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="114" cy="18" r="3" fill="#0ea5e9"/>
+      <path d="M28 48 Q24 58 28 68" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M52 48 Q48 60 52 74" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M76 48 Q72 58 76 68" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M100 48 Q96 60 100 74" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+
+    <!-- رسم موجات هواء وتبريد -->
+    <svg class="ac-motif ac-motif-airflow-top" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 14 H76 A10 10 0 1 0 66 4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M18 26 H94 A9 9 0 1 1 85 35" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+
+    <!-- رسم ماكينة مكيف خارجية بمروحة -->
+    <svg class="ac-motif ac-motif-outdoor-bottom" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="6" width="74" height="48" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="2.2"/>
+      <circle cx="34" cy="30" r="15" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+      <circle cx="34" cy="30" r="4" fill="#0369a1"/>
+      <line x1="56" y1="16" x2="74" y2="16" stroke="#64748b" stroke-width="2"/>
+      <line x1="56" y1="24" x2="74" y2="24" stroke="#64748b" stroke-width="2"/>
+      <line x1="56" y1="32" x2="74" y2="32" stroke="#64748b" stroke-width="2"/>
+      <line x1="56" y1="40" x2="74" y2="40" stroke="#64748b" stroke-width="2"/>
+    </svg>
+
+    <!-- رسم ندفة ثلج خفيفة -->
+    <svg class="ac-motif ac-motif-flake-right" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <line x1="32" y1="6" x2="32" y2="58" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="6" y1="32" x2="58" y2="32" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="14" y1="14" x2="50" y2="50" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="50" y1="14" x2="14" y2="50" stroke="#e0f2fe" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="6" fill="#ffffff"/>
+    </svg>
+  </div>
+
   <div class="header-top-row">
     <div class="header-right-cluster">
-      <button type="button" class="sidebar-toggle-btn no-print" onclick="toggleSidebar()" aria-label="فتح القائمة الجانبية">
-        <i class="fa-solid fa-bars"></i>
-        <span>القائمة</span>
-      </button>
       <div class="online-status-badge">
         <div>دخول : ESLAM MARZOUK <span style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; background:#0284c7; color:#fff; border-radius:50%; font-size:10px; margin-right:4px;" title="حساب موثق">✓</span></div>
         <div style="font-size:0.75rem; color:#ffffff; font-weight:bold; text-shadow:0 1px 3px rgba(0,0,0,0.6);">مشرف القسم</div>
@@ -922,11 +974,11 @@ display: none;
     <button class="nav-btn" onclick="goPage('p2',this)" id="nav2">2. البحث</button>
     <button class="nav-btn" onclick="goPage('p3',this)" id="nav3">3. التقارير الشهرية</button>
     <button class="nav-btn" onclick="goPage('p4',this)" id="nav4">4. الصيانة الدورية</button>
-    <button class="nav-btn" onclick="goPage('p5',this)" id="nav5">5. الإعدادات والنسخ</button>
+    <button class="nav-btn" onclick="goPage('p9',this)" id="nav5">5. ارشادات القسم</button>
     <button class="nav-btn" onclick="goPage('p6',this)" id="nav6">6. أرشيف صور العملاء</button>
     <button class="nav-btn" onclick="goPage('p7',this)" id="nav7">7. مصروفات قسم SP3</button>
     <button class="nav-btn" onclick="goPage('p8',this)" id="nav8">8. معاينة</button>
-    <button class="nav-btn" onclick="goPage('p9',this)" id="nav9">9. ارشادات القسم</button>
+    <button class="nav-btn" onclick="goPage('p5',this)" id="nav9">9. الإعدادات والنسخ</button>
   </div>
 
   <div class="sidebar-drawer-footer">
@@ -1081,7 +1133,7 @@ display: none;
   </div>
 </section>
 
-<!-- صفحة 5 -->
+<!-- قسم الإعدادات والنسخ (مرتب في رقم 9) -->
 <section id="p5" class="page">
   <div class="banner" id="banner5">صفحة الإعدادات - الفنيين وتصدير Excel والمزامنة</div>
   <div class="grid">
@@ -1445,7 +1497,7 @@ display: none;
   </div>
 </section>
 
-<!-- صفحة 9: ارشادات القسم -->
+<!-- قسم ارشادات القسم (مرتب في رقم 5) -->
 <section id="p9" class="page">
   <div class="banner">📋 ارشادات القسم - إضافة ملفات PDF وصور وفيديوهات وتحديد فردي أو جماعي وإرسال واتساب</div>
 
@@ -1544,7 +1596,7 @@ document.addEventListener('keydown', function(e) {
 
 const translations = {
   ar: {
-    nav1: "1. العملاء والمبيعات", nav2: "2. البحث", nav3: "3. التقارير الشهرية", nav4: "4. الصيانة الدورية", nav5: "5. الإعدادات والنسخ", nav6: "6. أرشيف صور العملاء", nav7: "7. مصروفات قسم SP3", nav8: "8. معاينة", nav9: "9. ارشادات القسم",
+    nav1: "1. العملاء والمبيعات", nav2: "2. البحث", nav3: "3. التقارير الشهرية", nav4: "4. الصيانة الدورية", nav5: "5. ارشادات القسم", nav6: "6. أرشيف صور العملاء", nav7: "7. مصروفات قسم SP3", nav8: "8. معاينة", nav9: "9. الإعدادات والنسخ",
     st1Title: "إجمالي المبيعات (الكل)", st2Title: "المحصل كاش", st3Title: "المحصل شبكة / تحويل", st4Title: "عدد العملاء",
     formTitle: "تسجيل عميل جديد", lblName: "اسم العميل", lblPhone: "رقم الجوال",
     lblServ: "تفاصيل الخدمة", lblStatus: "حالة الخدمة", lblPay: "طريقة الدفع", lblCost: "إجمالي التكلفة", lblDate: "التاريخ", btnSave: "حفظ البيانات",
@@ -1871,7 +1923,7 @@ function onFuelTypeChange() {
   }
 }
 
-/* ==================== دوال صفحة 9: ارشادات القسم ==================== */
+/* ==================== دوال ارشادات القسم ==================== */
 let guideFilterType = 'all';
 let selectedGuideIds = new Set();
 
