@@ -282,9 +282,9 @@ th{background:var(--primary-light);color:var(--primary-dark)}
 .search input,.search select{flex:1;min-width:180px}
 .inq-row{display:flex;gap:8px;align-items:center;margin-top:12px}
 .inq-prefix{background:var(--primary-light);color:var(--primary-dark);padding:11px 16px;border-radius:10px;font-weight:800;border:1px solid var(--border);font-size:0.95rem}
-.grid-3-insp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.grid-3-insp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
 @media(max-width:600px){.grid-3-insp{grid-template-columns:1fr}}
-.insp-totals-box{background:var(--primary-light);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;text-align:center;font-weight:800;color:var(--primary-dark)}
+.insp-totals-box{background:var(--primary-light);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;text-align:center;font-weight:800;color:var(--primary-dark)}
 .insp-totals-box b{display:block;font-size:1.25rem;color:#0f172a}
 .insp-actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .insp-actions-bar button{flex:1;min-width:160px;margin-top:0}
@@ -1003,21 +1003,50 @@ display: none;
           <option value="مكاتب">مكاتب</option>
         </select>
 
+        <label>اختيار الدور</label>
+        <select id="inspFloorSelect">
+          <option value="">-- اختر الدور --</option>
+          <option value="الدور الارضي">الدور الارضي</option>
+          <option value="الدور العلوي">الدور العلوي</option>
+          <option value="الدور الثالث">الدور الثالث</option>
+          <option value="الدور الرابع">الدور الرابع</option>
+          <option value="الدور الخامس">الدور الخامس</option>
+        </select>
+
+        <label>اختيار الغرفة / القسم</label>
+        <select id="inspRoomSelect">
+          <option value="">-- اختر الغرفة / القسم --</option>
+          <option value="صاله">صاله</option>
+          <option value="مجلس">مجلس</option>
+          <option value="غرفه 1">غرفه 1</option>
+          <option value="غرفه 2">غرفه 2</option>
+          <option value="غرفه 3">غرفه 3</option>
+          <option value="غرفه 4">غرفه 4</option>
+          <option value="غرفه 5">غرفه 5</option>
+          <option value="غرفه 6">غرفه 6</option>
+          <option value="مطبخ">مطبخ</option>
+          <option value="حمام">حمام</option>
+        </select>
+
         <label id="inspNoteLabel">ملاحظة</label>
         <input type="text" id="inspNote" placeholder="">
 
         <div class="grid-3-insp">
           <div>
             <label id="inspDuctLabel">عدد الدكت</label>
-            <input type="number" id="inspDuct" min="0" step="1" value="0" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+            <input type="number" id="inspDuct" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
           </div>
           <div>
             <label id="inspSplitLabel">عدد الاسبليت</label>
-            <input type="number" id="inspSplit" min="0" step="1" value="0" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+            <input type="number" id="inspSplit" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
           </div>
           <div>
             <label id="inspOutdoorLabel">عدد غسيل ماكينة خارجية</label>
-            <input type="number" id="inspOutdoor" min="0" step="1" value="0" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+            <input type="number" id="inspOutdoor" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+          </div>
+          <div>
+            <label id="inspVentLabel">فتحة تهوية</label>
+            <input type="number" id="inspVent" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
           </div>
         </div>
 
@@ -1037,10 +1066,12 @@ display: none;
           <thead>
             <tr>
               <th>#</th>
+              <th>الدور / الغرفة</th>
               <th id="inspThNote">ملاحظة</th>
               <th id="inspThDuct">عدد الدكت</th>
               <th id="inspThSplit">عدد الاسبليت</th>
               <th id="inspThOutdoor">عدد غسيل ماكينة خارجية</th>
+              <th id="inspThVent">فتحة تهوية</th>
               <th class="no-print">إجراءات</th>
             </tr>
           </thead>
@@ -1060,6 +1091,10 @@ display: none;
         <div>
           <span id="inspTotOutdoorLabel">إجمالي غسيل ماكينة خارجية</span>
           <b id="inspTotalOutdoor">0</b>
+        </div>
+        <div>
+          <span id="inspTotVentLabel">إجمالي فتحة تهوية</span>
+          <b id="inspTotalVent">0</b>
         </div>
         <div>
           <span>التوتل الإجمالي للأعداد</span>
@@ -1789,25 +1824,31 @@ function switchInspFields() {
     if ($('inspDuctLabel')) $('inspDuctLabel').innerText = 'عدد مجري الدكت';
     if ($('inspSplitLabel')) $('inspSplitLabel').innerText = 'غسيل الاسبليت';
     if ($('inspOutdoorLabel')) $('inspOutdoorLabel').innerText = 'عدد غسيل ماكينة خارجية';
+    if ($('inspVentLabel')) $('inspVentLabel').innerText = 'فتحة تهوية';
     if ($('inspThNote')) $('inspThNote').innerText = 'وصف';
     if ($('inspThDuct')) $('inspThDuct').innerText = 'عدد مجري الدكت';
     if ($('inspThSplit')) $('inspThSplit').innerText = 'غسيل الاسبليت';
     if ($('inspThOutdoor')) $('inspThOutdoor').innerText = 'عدد غسيل ماكينة خارجية';
+    if ($('inspThVent')) $('inspThVent').innerText = 'فتحة تهوية';
     if ($('inspTotDuctLabel')) $('inspTotDuctLabel').innerText = 'إجمالي عدد مجري الدكت';
     if ($('inspTotSplitLabel')) $('inspTotSplitLabel').innerText = 'إجمالي غسيل الاسبليت';
     if ($('inspTotOutdoorLabel')) $('inspTotOutdoorLabel').innerText = 'إجمالي غسيل ماكينة خارجية';
+    if ($('inspTotVentLabel')) $('inspTotVentLabel').innerText = 'إجمالي فتحة تهوية';
   } else {
     if ($('inspNoteLabel')) $('inspNoteLabel').innerText = 'ملاحظة';
     if ($('inspDuctLabel')) $('inspDuctLabel').innerText = 'عدد الدكت';
     if ($('inspSplitLabel')) $('inspSplitLabel').innerText = 'عدد الاسبليت';
     if ($('inspOutdoorLabel')) $('inspOutdoorLabel').innerText = 'عدد غسيل ماكينة خارجية';
+    if ($('inspVentLabel')) $('inspVentLabel').innerText = 'فتحة تهوية';
     if ($('inspThNote')) $('inspThNote').innerText = 'ملاحظة';
     if ($('inspThDuct')) $('inspThDuct').innerText = 'عدد الدكت';
     if ($('inspThSplit')) $('inspThSplit').innerText = 'عدد الاسبليت';
     if ($('inspThOutdoor')) $('inspThOutdoor').innerText = 'عدد غسيل ماكينة خارجية';
+    if ($('inspThVent')) $('inspThVent').innerText = 'فتحة تهوية';
     if ($('inspTotDuctLabel')) $('inspTotDuctLabel').innerText = 'إجمالي عدد الدكت';
     if ($('inspTotSplitLabel')) $('inspTotSplitLabel').innerText = 'إجمالي عدد الاسبليت';
     if ($('inspTotOutdoorLabel')) $('inspTotOutdoorLabel').innerText = 'إجمالي غسيل ماكينة خارجية';
+    if ($('inspTotVentLabel')) $('inspTotVentLabel').innerText = 'إجمالي فتحة تهوية';
   }
 }
 
@@ -1815,29 +1856,45 @@ function resetInspForm() {
   if ($('editInspItemIndex')) $('editInspItemIndex').value = '-1';
   if ($('inspFormTitle')) $('inspFormTitle').innerText = 'تسجيل معاينة جديدة';
   if ($('btnAddInspItem')) $('btnAddInspItem').innerText = 'إضافة البند';
+  if ($('inspFloorSelect')) $('inspFloorSelect').value = '';
+  if ($('inspRoomSelect')) $('inspRoomSelect').value = '';
   if ($('inspNote')) $('inspNote').value = '';
-  if ($('inspDuct')) $('inspDuct').value = '0';
-  if ($('inspSplit')) $('inspSplit').value = '0';
-  if ($('inspOutdoor')) $('inspOutdoor').value = '0';
+  if ($('inspDuct')) $('inspDuct').value = '';
+  if ($('inspSplit')) $('inspSplit').value = '';
+  if ($('inspOutdoor')) $('inspOutdoor').value = '';
+  if ($('inspVent')) $('inspVent').value = '';
+}
+
+function formatFloorRoom(item) {
+  let parts = [];
+  if (item.floor) parts.push(item.floor);
+  if (item.room) parts.push(item.room);
+  return parts.length ? parts.join(' - ') : '-';
 }
 
 function handleInspSubmit(e) {
   e.preventDefault();
   let inqVal = $('inspInq') ? $('inspInq').value.trim() : '';
   let siteType = $('inspSiteType') ? $('inspSiteType').value : 'منزل';
+  let floorVal = $('inspFloorSelect') ? $('inspFloorSelect').value.trim() : '';
+  let roomVal = $('inspRoomSelect') ? $('inspRoomSelect').value.trim() : '';
   let noteVal = $('inspNote') ? $('inspNote').value.trim() : '';
   let ductVal = Math.max(0, parseInt($('inspDuct').value, 10) || 0);
   let splitVal = Math.max(0, parseInt($('inspSplit').value, 10) || 0);
   let outdoorVal = Math.max(0, parseInt($('inspOutdoor').value, 10) || 0);
+  let ventVal = Math.max(0, parseInt($('inspVent').value, 10) || 0);
 
   inspectionState.inq = inqVal;
   inspectionState.siteType = siteType;
   let itemObj = {
     siteType: siteType,
+    floor: floorVal,
+    room: roomVal,
     note: noteVal,
     duct: ductVal,
     split: splitVal,
-    outdoor: outdoorVal
+    outdoor: outdoorVal,
+    vent: ventVal
   };
 
   let idx = parseInt($('editInspItemIndex').value, 10);
@@ -1861,10 +1918,13 @@ function editInspectionItem(idx) {
     inspectionState.siteType = $('inspSiteType').value;
     switchInspFields();
   }
+  if ($('inspFloorSelect')) $('inspFloorSelect').value = item.floor || '';
+  if ($('inspRoomSelect')) $('inspRoomSelect').value = item.room || '';
   if ($('inspNote')) $('inspNote').value = item.note || '';
-  if ($('inspDuct')) $('inspDuct').value = item.duct || 0;
-  if ($('inspSplit')) $('inspSplit').value = item.split || 0;
-  if ($('inspOutdoor')) $('inspOutdoor').value = item.outdoor || 0;
+  if ($('inspDuct')) $('inspDuct').value = (item.duct !== undefined && item.duct !== null) ? item.duct : '';
+  if ($('inspSplit')) $('inspSplit').value = (item.split !== undefined && item.split !== null) ? item.split : '';
+  if ($('inspOutdoor')) $('inspOutdoor').value = (item.outdoor !== undefined && item.outdoor !== null) ? item.outdoor : '';
+  if ($('inspVent')) $('inspVent').value = (item.vent !== undefined && item.vent !== null) ? item.vent : '';
   if ($('editInspItemIndex')) $('editInspItemIndex').value = idx;
   if ($('inspFormTitle')) $('inspFormTitle').innerText = 'تعديل بند المعاينة';
   if ($('btnAddInspItem')) $('btnAddInspItem').innerText = 'حفظ التعديل';
@@ -1894,13 +1954,14 @@ function clearAllInspectionItems() {
 }
 
 function calcInspectionTotals() {
-  let tDuct = 0, tSplit = 0, tOutdoor = 0;
+  let tDuct = 0, tSplit = 0, tOutdoor = 0, tVent = 0;
   inspectionState.items.forEach(it => {
     tDuct += (parseInt(it.duct, 10) || 0);
     tSplit += (parseInt(it.split, 10) || 0);
     tOutdoor += (parseInt(it.outdoor, 10) || 0);
+    tVent += (parseInt(it.vent, 10) || 0);
   });
-  return { tDuct, tSplit, tOutdoor, grandTotal: tDuct + tSplit + tOutdoor };
+  return { tDuct, tSplit, tOutdoor, tVent, grandTotal: tDuct + tSplit + tOutdoor + tVent };
 }
 
 function renderInspection() {
@@ -1917,12 +1978,16 @@ function renderInspection() {
     let d = parseInt(it.duct, 10) || 0;
     let sp = parseInt(it.split, 10) || 0;
     let out = parseInt(it.outdoor, 10) || 0;
+    let vent = parseInt(it.vent, 10) || 0;
+    let locText = formatFloorRoom(it);
     html += `<tr>
       <td>${idx + 1}</td>
+      <td>${locText}</td>
       <td>${it.note ? it.note : '-'}</td>
       <td><b>${d}</b></td>
       <td><b>${sp}</b></td>
       <td><b>${out}</b></td>
+      <td><b>${vent}</b></td>
       <td class="no-print">
         <div style="display:flex; gap:4px; flex-wrap:nowrap;">
           <button class="act edit" onclick="editInspectionItem(${idx})">تعديل</button>
@@ -1933,13 +1998,14 @@ function renderInspection() {
   });
 
   if ($('inspBody')) {
-    $('inspBody').innerHTML = html || '<tr><td colspan="6" style="text-align:center">لا توجد بنود مسجلة بعد</td></tr>';
+    $('inspBody').innerHTML = html || '<tr><td colspan="8" style="text-align:center">لا توجد بنود مسجلة بعد</td></tr>';
   }
 
   let tots = calcInspectionTotals();
   if ($('inspTotalDuct')) $('inspTotalDuct').innerText = tots.tDuct;
   if ($('inspTotalSplit')) $('inspTotalSplit').innerText = tots.tSplit;
   if ($('inspTotalOutdoor')) $('inspTotalOutdoor').innerText = tots.tOutdoor;
+  if ($('inspTotalVent')) $('inspTotalVent').innerText = tots.tVent;
   if ($('inspGrandTotal')) $('inspGrandTotal').innerText = tots.grandTotal;
 }
 
@@ -1974,21 +2040,25 @@ function buildInspectionSummaryText() {
   lines.push('~~~~~~~~~~~~');
 
   inspectionState.items.forEach((it) => {
+    let locText = formatFloorRoom(it);
     let labelVal = it.note ? it.note : '-';
     let itemType = it.siteType || currentType;
     let isOffice = itemType === 'مكاتب';
     let ductLabel = isOffice ? 'عدد مجري دكت' : 'عدد دكت';
     let splitLabel = isOffice ? 'غسيل اسبليت' : 'عدد اسبليت';
     let outdoorLabel = 'غسيل ماكينه خارجيه';
+    let ventLabel = 'فتحة تهوية';
 
     let d = parseInt(it.duct, 10) || 0;
     let sp = parseInt(it.split, 10) || 0;
     let out = parseInt(it.outdoor, 10) || 0;
+    let vent = parseInt(it.vent, 10) || 0;
 
-    lines.push(`○  ${labelVal}`);
+    lines.push(`○  ${labelVal}${locText !== '-' ? ' (' + locText + ')' : ''}`);
     if (d > 0) lines.push(`${ductLabel} : ${d}`);
     if (sp > 0) lines.push(`${splitLabel} : ${sp}`);
     if (out > 0) lines.push(`${outdoorLabel} : ${out}`);
+    if (vent > 0) lines.push(`${ventLabel} : ${vent}`);
     lines.push('~~~~~~~~~~~~~~~~');
   });
 
@@ -1996,6 +2066,7 @@ function buildInspectionSummaryText() {
   if (tots.tDuct > 0) lines.push(`دكت: ${tots.tDuct}`);
   if (tots.tSplit > 0) lines.push(`اسبليت: ${tots.tSplit}`);
   if (tots.tOutdoor > 0) lines.push(`ماكينه خارجيه: ${tots.tOutdoor}`);
+  if (tots.tVent > 0) lines.push(`فتحة تهوية: ${tots.tVent}`);
   lines.push('~~~~~~~~~~~~~~~~');
   lines.push(`الاجمالي النهائي بعد المعاينه: ${tots.grandTotal}`);
   return lines.join('\n');
@@ -2027,20 +2098,23 @@ function printInspectionSheet() {
   let rowsHtml = '';
 
   inspectionState.items.forEach((it, idx) => {
+    let locText = formatFloorRoom(it);
     rowsHtml += `<tr>
       <td style="padding:9px;border:1px solid #bae6fd;text-align:center;">${idx + 1}</td>
+      <td style="padding:9px;border:1px solid #bae6fd;">${locText}</td>
       <td style="padding:9px;border:1px solid #bae6fd;">${it.note ? it.note : '-'}</td>
       <td style="padding:9px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">${it.duct}</td>
       <td style="padding:9px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">${it.split}</td>
       <td style="padding:9px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">${it.outdoor}</td>
+      <td style="padding:9px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">${it.vent || 0}</td>
     </tr>`;
   });
 
-  let w = window.open('', '_blank', 'width=820,height=740');
+  let w = window.open('', '_blank', 'width=860,height=740');
   if (!w) return;
   w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>معاينة (${currentType}) - ${inqDisplay}</title></head>
     <body style="font-family:Tahoma;padding:30px;color:#1e293b;">
-      <div style="max-width:760px;margin:auto;border:2px solid #0369a1;border-radius:12px;padding:25px;">
+      <div style="max-width:800px;margin:auto;border:2px solid #0369a1;border-radius:12px;padding:25px;">
         <p style="text-align:center;font-weight:bold;color:#0369a1;font-size:1.05rem;margin-bottom:18px;">ورقة معاينة - ${currentType}</p>
         <div style="display:flex;justify-content:space-between;background:#e0f2fe;padding:10px 14px;border-radius:8px;color:#0369a1;font-weight:bold;margin-bottom:18px;">
           <div>${inqDisplay}</div>
@@ -2050,10 +2124,12 @@ function printInspectionSheet() {
           <thead>
             <tr style="background:#e0f2fe;color:#0369a1;">
               <th style="padding:9px;border:1px solid #bae6fd;">#</th>
+              <th style="padding:9px;border:1px solid #bae6fd;">الدور / الغرفة</th>
               <th style="padding:9px;border:1px solid #bae6fd;">${thNoteText}</th>
               <th style="padding:9px;border:1px solid #bae6fd;">${thDuctText}</th>
               <th style="padding:9px;border:1px solid #bae6fd;">${thSplitText}</th>
               <th style="padding:9px;border:1px solid #bae6fd;">عدد غسيل ماكينة خارجية</th>
+              <th style="padding:9px;border:1px solid #bae6fd;">فتحة تهوية</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2062,6 +2138,7 @@ function printInspectionSheet() {
           <div style="margin-bottom:6px;">${totDuctText}: ${tots.tDuct}</div>
           <div style="margin-bottom:6px;">${totSplitText}: ${tots.tSplit}</div>
           <div style="margin-bottom:6px;">إجمالي غسيل ماكينة خارجية: ${tots.tOutdoor}</div>
+          <div style="margin-bottom:6px;">إجمالي فتحة تهوية: ${tots.tVent}</div>
           <div style="font-size:1.1rem;border-top:1px solid #bae6fd;padding-top:8px;margin-top:8px;">التوتل الإجمالي للأعداد: ${tots.grandTotal}</div>
         </div>
         <div style="margin-top:35px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0369a1;padding-top:15px;">تم بواسطة: إسلام أحمد</div>
