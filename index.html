@@ -1809,6 +1809,43 @@ function renderGuideItems() {
 /* ================================================== */
 
 /* ==================== دوال صفحة 8: معاينة ==================== */
+const defaultInspRoomOptions = [
+  { value: '', text: '-- اختر الغرفة / القسم --' },
+  { value: 'صاله', text: 'صاله' },
+  { value: 'مجلس', text: 'مجلس' },
+  { value: 'غرفه 1', text: 'غرفه 1' },
+  { value: 'غرفه 2', text: 'غرفه 2' },
+  { value: 'غرفه 3', text: 'غرفه 3' },
+  { value: 'غرفه 4', text: 'غرفه 4' },
+  { value: 'غرفه 5', text: 'غرفه 5' },
+  { value: 'غرفه 6', text: 'غرفه 6' },
+  { value: 'مطبخ', text: 'مطبخ' },
+  { value: 'حمام', text: 'حمام' }
+];
+
+const officeInspRoomOptions = [
+  { value: '', text: '-- اختر الغرفة / القسم --' },
+  { value: 'غرفه اجتماعات', text: 'غرفه اجتماعات' },
+  { value: 'غرفه مكاتب', text: 'غرفه مكاتب' },
+  { value: 'غرفه المدير', text: 'غرفه المدير' },
+  { value: 'غرفه vip', text: 'غرفه vip' },
+  { value: 'ممر', text: 'ممر' },
+  { value: 'مطبخ', text: 'مطبخ' }
+];
+
+function syncInspRoomOptions(type, preferredValue) {
+  let roomSelect = $('inspRoomSelect');
+  if (!roomSelect) return;
+  let currentVal = (preferredValue !== undefined) ? preferredValue : roomSelect.value;
+  let opts = (type === 'مكاتب') ? officeInspRoomOptions : defaultInspRoomOptions;
+  roomSelect.innerHTML = opts.map(o => `<option value="${o.value}">${o.text}</option>`).join('');
+  if (currentVal && opts.some(o => o.value === currentVal)) {
+    roomSelect.value = currentVal;
+  } else {
+    roomSelect.value = '';
+  }
+}
+
 function onInspSiteTypeChange() {
   let type = $('inspSiteType') ? $('inspSiteType').value : 'منزل';
   inspectionState.siteType = type;
@@ -1816,8 +1853,9 @@ function onInspSiteTypeChange() {
   switchInspFields();
 }
 
-function switchInspFields() {
+function switchInspFields(preferredRoomValue) {
   let type = $('inspSiteType') ? $('inspSiteType').value : (inspectionState.siteType || 'منزل');
+  syncInspRoomOptions(type, preferredRoomValue);
   if ($('inspSelectedTypeBadge')) $('inspSelectedTypeBadge').innerText = type;
   if (type === 'مكاتب') {
     if ($('inspNoteLabel')) $('inspNoteLabel').innerText = 'وصف';
@@ -1916,7 +1954,7 @@ function editInspectionItem(idx) {
   if ($('inspSiteType')) {
     $('inspSiteType').value = item.siteType || inspectionState.siteType || 'منزل';
     inspectionState.siteType = $('inspSiteType').value;
-    switchInspFields();
+    switchInspFields(item.room || '');
   }
   if ($('inspFloorSelect')) $('inspFloorSelect').value = item.floor || '';
   if ($('inspRoomSelect')) $('inspRoomSelect').value = item.room || '';
