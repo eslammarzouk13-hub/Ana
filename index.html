@@ -642,11 +642,14 @@ color: var(--muted);
 label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 5px; color:#334155;}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;font-size:.92rem;transition:border-color 0.18s, box-shadow 0.18s;}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary-teal);background:#ffffff;box-shadow:0 0 0 3px rgba(20, 147, 153, 0.12);}
-.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f4f9fa;padding:12px;border:1px solid var(--border);border-radius:13px}
-.service-item{display:flex;flex-direction:column;gap:4px;background:#fff;padding:8px;border-radius:9px;border:1px solid var(--border)}
-.service-item label{font-size:0.78rem;color:var(--primary-dark);margin:0}
-.service-inputs{display:flex;gap:6px}
-.service-inputs input{padding:7px;text-align:center;font-weight:bold;font-size:0.88rem}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f4f9fa;padding:14px;border:1px solid var(--border);border-radius:13px}
+.service-item{display:flex;flex-direction:column;gap:6px;background:#fff;padding:12px 10px;border-radius:11px;border:1px solid var(--border);min-width:0}
+.service-item label{font-size:0.82rem;color:var(--primary-dark);margin:0}
+.service-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.service-inputs input{width:100%;min-width:0;padding:11px 10px;min-height:44px;text-align:center;font-weight:bold;font-size:0.96rem}
+@media(max-width:520px){
+  .services-grid{grid-template-columns:1fr}
+}
 .btn{width:100%;padding:12px;background:var(--primary-teal);color:#fff;border:none;border-radius:11px;font-weight:800;cursor:pointer;margin-top:14px;transition:background 0.2s, transform 0.15s;box-shadow:0 4px 12px rgba(20, 147, 153, 0.2);}
 .btn:hover{background:var(--primary-dark);}
 .btn2{width:auto;padding:9px 14px;background:#fff;color:var(--primary-dark);border:1.5px solid var(--border);border-radius:11px;font-weight:800;cursor:pointer;transition:all 0.18s;}
@@ -3986,116 +3989,103 @@ const pillPalette = [
   '#f97316',
   '#06b6d4',
   '#10b981',
+  '#ef4444',
   '#6366f1',
-  '#e11d48',
   '#14b8a6'
 ];
 
-const barValueLabelsPlugin = {
-  id: 'barValueLabelsPlugin',
+const pillValueLabelsPlugin = {
+  id: 'pillValueLabels',
   afterDatasetsDraw(chart) {
-    if (chart.config.type !== 'bar') return;
     const { ctx } = chart;
     const meta = chart.getDatasetMeta(0);
     if (!meta || !meta.data) return;
+
     ctx.save();
-    ctx.font = '800 12px "Segoe UI", Tahoma, sans-serif';
-    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 12px Tahoma, "Segoe UI", sans-serif';
+    ctx.fillStyle = '#334155';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    meta.data.forEach((bar, index) => {
-      const rawVal = chart.data.datasets[0].data[index];
-      const numVal = Number(rawVal) || 0;
-      if (numVal > 0) {
-        const labelStr = numVal >= 1000
-          ? numVal.toLocaleString('en-US', { maximumFractionDigits: 0 })
-          : numVal.toLocaleString('en-US', { maximumFractionDigits: 2 });
-        ctx.fillText(labelStr, bar.x, bar.y - 6);
+
+    meta.data.forEach((barElement, index) => {
+      const val = Number(chart.data.datasets[0].data[index]) || 0;
+      if (val > 0) {
+        const formatted = val >= 1000 ? (val / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : val.toLocaleString('en-US');
+        ctx.fillText(formatted, barElement.x, barElement.y - 6);
       }
     });
     ctx.restore();
   }
 };
 
-function switchChartType(t) {
-  currentChartType = t;
-  if ($('btnBar')) $('btnBar').classList.toggle('active', t === 'bar');
-  if ($('btnLine')) $('btnLine').classList.toggle('active', t === 'line');
-  renderChart(t);
+function switchChartType(type) {
+  currentChartType = type;
+  if ($('btnBar')) $('btnBar').classList.toggle('active', type === 'bar');
+  if ($('btnLine')) $('btnLine').classList.toggle('active', type === 'line');
+  renderChart(type);
 }
 
 function renderChart(type){
   salesData = getSharedSales();
   let map = {};
-  let totalAllMonths = 0;
   salesData.forEach(s=>{
-    let m = (s.date||'').slice(0,7) || 'غير محدد';
-    let val = Number(s.cost)||0;
-    map[m] = (map[m]||0) + val;
-    totalAllMonths += val;
+    if(s.date){
+      let m = s.date.slice(0,7);
+      map[m] = (map[m] || 0) + (Number(s.cost) || 0);
+    }
   });
   let labels = Object.keys(map).sort();
-  let vals = labels.map(l=>map[l]);
-  const cur = tText('currencyWord');
-
-  if (!labels.length) {
-    labels = [new Date().toISOString().slice(0,7)];
-    vals = [0];
-  }
-
-  let subEl = $('chartSubtitleText');
-  if (subEl) {
-    subEl.innerText = `${tText('st1Title')}: ${totalAllMonths.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${cur}`;
-  }
-
+  let dataVals = labels.map(k => map[k]);
+  let canvas = $('monthlyChart');
+  if(!canvas) return;
+  let ctx = canvas.getContext('2d');
   if(chartInstance) chartInstance.destroy();
-  const isBar = type === 'bar';
-  const colors = labels.map((_, idx) => pillPalette[idx % pillPalette.length]);
 
-  chartInstance = new Chart($('monthlyChart'), {
+  const barColors = labels.map((_, idx) => pillPalette[idx % pillPalette.length]);
+  const isBar = (type === 'bar');
+
+  chartInstance = new Chart(ctx, {
     type: type,
-    plugins: [barValueLabelsPlugin],
+    plugins: isBar ? [pillValueLabelsPlugin] : [],
     data: {
       labels: labels,
       datasets: [{
         label: tText('st1Title'),
-        data: vals,
-        backgroundColor: isBar ? colors : 'rgba(20, 147, 153, 0.14)',
-        borderColor: isBar ? colors : '#149399',
+        data: dataVals,
+        backgroundColor: isBar ? barColors : 'rgba(13, 148, 136, 0.14)',
+        borderColor: isBar ? barColors : '#0d9488',
         borderWidth: isBar ? 0 : 3,
-        borderRadius: isBar ? { topLeft: 999, topRight: 999, bottomLeft: 12, bottomRight: 12 } : 0,
+        borderRadius: isBar ? { topLeft: 999, topRight: 999, bottomLeft: 999, bottomRight: 999 } : 0,
         borderSkipped: false,
-        maxBarThickness: 54,
-        barPercentage: 0.62,
-        categoryPercentage: 0.72,
+        barThickness: isBar ? 34 : undefined,
+        maxBarThickness: 40,
         fill: !isBar,
         tension: 0.35,
-        pointRadius: isBar ? 0 : 6,
-        pointHoverRadius: isBar ? 0 : 8,
-        pointBackgroundColor: colors,
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2
+        pointRadius: 5,
+        pointBackgroundColor: '#ffffff',
+        pointBorderColor: '#0d9488',
+        pointBorderWidth: 2.5
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       layout: {
-        padding: { top: 28, right: 12, left: 12, bottom: 4 }
+        padding: { top: 24, right: 12, left: 12, bottom: 4 }
       },
       plugins: {
         legend: { display: false },
         tooltip: {
           backgroundColor: '#0f172a',
           titleColor: '#f8fafc',
-          bodyColor: '#ffffff',
+          bodyColor: '#f8fafc',
           padding: 12,
           cornerRadius: 10,
           displayColors: true,
           callbacks: {
-            label: function(ctx) {
-              let v = Number(ctx.parsed.y) || 0;
-              return ` ${v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${cur}`;
+            label: function(context) {
+              const v = Number(context.parsed.y) || 0;
+              return `${tText('st1Title')}: ${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tText('currencyWord')}`;
             }
           }
         }
@@ -4106,23 +4096,25 @@ function renderChart(type){
           border: { display: false },
           ticks: {
             color: '#475569',
-            font: { family: 'Segoe UI, Tahoma, sans-serif', size: 12, weight: '700' },
+            font: { size: 12, weight: '600', family: 'Tahoma, "Segoe UI", sans-serif' },
             padding: 8
           }
         },
         y: {
           beginAtZero: true,
-          border: { display: false, dash: [5, 5] },
+          border: { display: false },
           grid: {
-            color: '#e2e8f0',
-            tickLength: 0
+            color: '#f1f5f9',
+            lineWidth: 1.2
           },
           ticks: {
             color: '#64748b',
-            font: { family: 'Segoe UI, Tahoma, sans-serif', size: 12, weight: '600' },
+            font: { size: 12, weight: '600', family: 'Tahoma, "Segoe UI", sans-serif' },
             padding: 10,
             callback: function(value) {
-              return Number(value).toLocaleString('en-US');
+              if (value === 0) return '0';
+              if (value >= 1000) return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+              return value;
             }
           }
         }
@@ -4130,13 +4122,6 @@ function renderChart(type){
     }
   });
 }
-
-renderSales();
-renderEmps();
-renderFuel();
-renderExpenses();
-renderInspection();
-updateExpenseStats();
 </script>
 </body>
 </html>
