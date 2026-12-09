@@ -1,40 +1,48 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" id="htmlRoot">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="appTitle">TECHNICAL_24 | نظام الصيانة والمبيعات</title>
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%230d9488%22/><text x=%2250%%22 y=%2255%%22 font-size=%2255%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>❄️</text></svg>">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%230d9488%22/><text x=%2250%%22 y=%2255%%22 font-size=%2255%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>❄️</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%230C4A6E%22/><text x=%2250%%22 y=%2255%%22 font-size=%2255%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>❄️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2225%22 fill=%22%230C4A6E%22/><text x=%2250%%22 y=%2255%%22 font-size=%2255%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>❄️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root{
-  --bg: #f4f8f9;
-  --sidebar-bg: #ffffff;
-  --topbar-bg: #e7f3f5;
+  --bg: #EEF2F6;
+  --sidebar-bg: #0C4A6E;
+  --topbar-bg: #0C4A6E;
   --card: #ffffff;
-  --primary-dark: #0f766e;
-  --primary-teal: #149399;
-  --primary-light: #e6f4f5;
-  --accent-blue: #0e7490;
-  --green: #059669;
-  --text-main: #0f172a;
-  --muted: #64748b;
-  --border: #dce8eb;
-  --topbar-height: 62px;
-  --sidebar-width: 228px;
-  --shadow-sm: 0 2px 8px rgba(15, 118, 110, 0.04);
-  --shadow-md: 0 6px 20px rgba(15, 118, 110, 0.07);
+  --primary-dark: #082F49;
+  --primary-teal: #0C4A6E;
+  --primary-light: #E0F2FE;
+  --accent-orange: #F97316;
+  --accent-orange-hover: #EA580C;
+  --accent-orange-soft: #FFF7ED;
+  --accent-blue: #0284C7;
+  --green: #16A34A;
+  --text-main: #0F172A;
+  --muted: #475569;
+  --border: #CBD5E1;
+  --border-subtle: #E2E8F0;
+  --topbar-height: 66px;
+  --sidebar-width: 244px;
+  --shadow-sm: 0 3px 0px #CBD5E1, 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 5px 0px #CBD5E1, 0 10px 22px rgba(15, 23, 42, 0.08);
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo','Segoe UI',Tahoma,sans-serif}
 html,body{max-width:100vw;overflow-x:hidden;}
 body{background:var(--bg);color:var(--text-main);line-height:1.6;}
 
-/* الشريط العلوي المتصل بالعرض الكامل كمساحة بنر علوية */
+/* الشريط العلوي الميداني عالي التباين باللون الأزرق البترولي وخط برتقالي سفلي */
 header.modern-topbar {
   background: var(--topbar-bg);
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 3.5px solid var(--accent-orange);
   min-height: var(--topbar-height);
   padding: 9px 18px;
   display: flex;
@@ -46,7 +54,8 @@ header.modern-topbar {
   top: 0;
   z-index: 40;
   width: 100%;
-  box-shadow: var(--shadow-sm);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(8, 47, 73, 0.22);
 }
 
 /* هيكل التطبيق الرئيسي أسفل البنر العلوي */
@@ -57,14 +66,12 @@ header.modern-topbar {
   align-items: stretch;
 }
 
-/* القائمة الجانبية المعدلة المقاس والمنقولة للأسفل لتتوازى مع عمود العملاء والمبيعات */
+/* القائمة الجانبية الميدانية باللون الأزرق البترولي العميق */
 nav#sideDrawer {
   width: var(--sidebar-width);
   flex-shrink: 0;
   background: var(--sidebar-bg);
-  border-left: 1.5px solid var(--border);
-  border-top: 3px solid var(--primary-teal);
-  border-top-right-radius: 14px;
+  border-left: 2px solid #082F49;
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -72,44 +79,42 @@ nav#sideDrawer {
   height: calc(100vh - var(--topbar-height));
   z-index: 30;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: -4px 4px 18px rgba(15, 118, 110, 0.04);
-  margin-top: 10px;
+  box-shadow: -4px 0 20px rgba(8, 47, 73, 0.14);
 }
 html[dir="ltr"] nav#sideDrawer {
   border-left: none;
-  border-right: 1.5px solid var(--border);
-  border-top-right-radius: 0;
-  border-top-left-radius: 14px;
-  box-shadow: 4px 4px 18px rgba(15, 118, 110, 0.04);
+  border-right: 2px solid #082F49;
+  box-shadow: 4px 0 20px rgba(8, 47, 73, 0.14);
 }
 
 .sidebar-drawer-header {
-  padding: 13px 13px 11px;
+  padding: 14px 14px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1px solid var(--border);
-  background: #ffffff;
+  border-bottom: 1px solid rgba(224, 242, 254, 0.16);
+  background: #082F49;
 }
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-width: 0;
 }
 .sidebar-brand-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--primary-light);
-  border: 1px solid #bae6fd;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent-orange);
+  border: 2px solid #FDBA74;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.05rem;
-  color: var(--primary-teal);
+  font-size: 1.15rem;
+  color: #ffffff;
   flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);
 }
 .sidebar-brand-text {
   display: flex;
@@ -118,67 +123,68 @@ html[dir="ltr"] nav#sideDrawer {
   min-width: 0;
 }
 .sidebar-brand-text strong {
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 900;
-  color: #0f172a;
-  letter-spacing: 0.2px;
+  color: #ffffff;
+  letter-spacing: 0.3px;
 }
 .sidebar-brand-text span {
-  font-size: 0.72rem;
-  color: var(--muted);
+  font-size: 0.74rem;
+  color: #BAE6FD;
   font-weight: 700;
 }
 .sidebar-close-btn {
   display: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text-main);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 1rem;
   flex-shrink: 0;
 }
 
 .sidebar-section-caption {
-  padding: 10px 13px 5px;
-  font-size: 0.75rem;
+  padding: 11px 14px 6px;
+  font-size: 0.76rem;
   font-weight: 800;
-  color: var(--muted);
+  color: #7DD3FC;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  letter-spacing: 0.2px;
 }
 
 .sidebar-nav-list {
   flex: 1;
   overflow-y: auto;
-  padding: 4px 8px 12px;
+  padding: 4px 10px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .nav-btn {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 8px 10px;
-  border: 1px solid transparent;
+  padding: 9px 11px;
+  border: 1.5px solid transparent;
   background: transparent;
-  border-radius: 10px;
+  border-radius: 12px;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   cursor: pointer;
-  color: #334155;
+  color: #E0F2FE;
   transition: all 0.18s ease;
 }
 html[dir="ltr"] .nav-btn {
@@ -187,15 +193,15 @@ html[dir="ltr"] .nav-btn {
 .nav-btn::before {
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: #f1f5f9;
-  color: #475569;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #BAE6FD;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   flex-shrink: 0;
   transition: all 0.18s ease;
 }
@@ -210,32 +216,34 @@ html[dir="ltr"] .nav-btn {
 #nav9::before { content: "\f013"; }
 
 .nav-btn:hover {
-  background: #f1f9fa;
-  color: var(--primary-dark);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
 }
 .nav-btn:hover::before {
-  background: var(--primary-light);
-  color: var(--primary-teal);
+  background: rgba(249, 115, 22, 0.25);
+  color: #FDBA74;
 }
 
 .nav-btn.active {
-  background: var(--primary-light);
-  color: var(--primary-dark);
-  font-weight: 800;
-  border-color: #bfe3e6;
+  background: var(--accent-orange);
+  color: #ffffff;
+  font-weight: 900;
+  border-color: #FDBA74;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.36);
 }
 .nav-btn.active::before {
-  background: var(--primary-teal);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--accent-orange);
 }
 
 .sidebar-drawer-footer {
-  padding: 10px 13px;
-  background: #f8fbfc;
-  border-top: 1px solid var(--border);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--muted);
+  padding: 11px 14px;
+  background: #082F49;
+  border-top: 1px solid rgba(224, 242, 254, 0.14);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #BAE6FD;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -262,45 +270,48 @@ html[dir="ltr"] .nav-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  color: var(--primary-dark);
-  font-size: 1.05rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-orange);
+  border: 2px solid #FDBA74;
+  color: #ffffff;
+  font-size: 1.15rem;
   cursor: pointer;
   flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);
 }
 
 .online-status-badge {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #cce3e6;
-  border-radius: 12px;
-  padding: 5px 12px;
-  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 13px;
+  padding: 5px 13px;
+  font-size: 0.86rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1px;
   line-height: 1.25;
-  box-shadow: var(--shadow-sm);
+}
+.online-status-badge #txtSupervisorRole {
+  color: #BAE6FD !important;
 }
 
 .topbar-van-badge {
   background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 4px 10px;
+  border: 2px solid #BAE6FD;
+  border-radius: 13px;
+  padding: 4px 11px;
   display: inline-flex;
   align-items: center;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
   flex-shrink: 0;
 }
 .topbar-van-badge svg {
-  height: 26px;
+  height: 27px;
   width: auto;
   display: block;
 }
@@ -308,64 +319,62 @@ html[dir="ltr"] .nav-btn {
 .topbar-left-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   flex-wrap: wrap;
 }
 
 .live-clock {
-  background: #ffffff;
-  padding: 6px 12px;
-  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.13);
+  padding: 7px 13px;
+  border-radius: 12px;
   font-weight: 800;
-  font-size: 0.84rem;
-  color: #1e293b;
-  border: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
   display: flex;
   align-items: center;
-  gap: 6px;
-  box-shadow: var(--shadow-sm);
+  gap: 7px;
   white-space: nowrap;
 }
 .live-clock i {
-  color: var(--primary-teal);
+  color: #FDBA74;
 }
 
 .status-dot-pill {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  padding: 7px 11px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: var(--shadow-sm);
 }
-.dot-green { width: 9px; height: 9px; border-radius: 50%; background: #10b981; display: inline-block; }
-.dot-gray { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+.dot-green { width: 10px; height: 10px; border-radius: 50%; background: #22C55E; display: inline-block; box-shadow: 0 0 8px #22C55E; }
+.dot-gray { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.35); display: inline-block; }
 
 .logout-icon-btn {
-  background: #ffffff;
-  color: #dc2626;
-  border: 1px solid #fecaca;
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
+  background: rgba(220, 38, 38, 0.18);
+  color: #FECACA;
+  border: 1.5px solid rgba(254, 202, 202, 0.4);
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   transition: all 0.2s;
-  box-shadow: var(--shadow-sm);
 }
 .logout-icon-btn:hover {
-  background: #dc2626;
+  background: #DC2626;
   color: #ffffff;
+  border-color: #DC2626;
 }
 
 /* شريط عنوان لوحة التحكم والبحث السريع */
 .dashboard-subheader {
-  padding: 12px 16px 4px;
+  padding: 14px 18px 6px;
   width: 100%;
   display: flex;
   align-items: center;
@@ -383,61 +392,66 @@ html[dir="ltr"] .nav-btn {
 .subheader-main-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.15rem;
+  gap: 9px;
+  font-size: 1.2rem;
   font-weight: 900;
-  color: #0f172a;
+  color: #0C4A6E;
 }
 .subheader-main-row i {
-  color: var(--primary-teal);
-  font-size: 1.02rem;
+  color: var(--accent-orange);
+  font-size: 1.1rem;
 }
 .subheader-sub-text {
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 800;
   color: var(--muted);
 }
 
 .subheader-quick-search {
   position: relative;
-  width: 245px;
+  width: 265px;
   max-width: 100%;
 }
 .subheader-quick-search input {
   width: 100%;
   background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 8px 12px 8px 34px;
-  font-size: 0.86rem;
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  padding: 9px 14px 9px 36px;
+  font-size: 0.88rem;
+  font-weight: 700;
   color: var(--text-main);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 3px 0px #CBD5E1;
+}
+.subheader-quick-search input:focus {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
 }
 .subheader-quick-search i {
   position: absolute;
-  left: 11px;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: #0C4A6E;
+  font-size: 0.9rem;
 }
 
 /* صفحات التطبيق */
-.page{display:none;padding:10px 16px 28px;width:100%;max-width:100%;}
+.page{display:none;padding:12px 18px 30px;width:100%;max-width:100%;}
 .page.active{display:block;animation:fadePageIn 0.22s ease}
 @keyframes fadePageIn {
   from { opacity: 0.4; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* شريط القسم العلوي المدمج مع زر إضافة عميل جديد */
+/* شريط القسم العلوي المدمج مع زر إضافة عميل جديد البرتقالي البارز */
 .section-action-bar {
   background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-right: 4px solid var(--primary-teal);
-  border-radius: 14px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
+  border: 2px solid var(--border);
+  border-right: 6px solid var(--accent-orange);
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -446,86 +460,91 @@ html[dir="ltr"] .nav-btn {
   box-shadow: var(--shadow-sm);
 }
 html[dir="ltr"] .section-action-bar {
-  border-right: 1.5px solid var(--border);
-  border-left: 4px solid var(--primary-teal);
+  border-right: 2px solid var(--border);
+  border-left: 6px solid var(--accent-orange);
 }
 .section-action-title {
-  font-weight: 800;
-  font-size: 0.96rem;
-  color: #0f172a;
+  font-weight: 900;
+  font-size: 1.04rem;
+  color: #0C4A6E;
 }
 .btn-new-client-pill {
-  background: var(--primary-teal);
+  background: var(--accent-orange);
   color: #ffffff;
   border: none;
-  padding: 8px 15px;
-  border-radius: 10px;
-  font-weight: 800;
-  font-size: 0.86rem;
+  padding: 10px 18px;
+  border-radius: 13px;
+  font-weight: 900;
+  font-size: 0.9rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  box-shadow: 0 4px 12px rgba(20, 147, 153, 0.24);
-  transition: background 0.18s ease, transform 0.15s ease;
+  gap: 8px;
+  box-shadow: 0 4px 0px #C2410C, 0 6px 14px rgba(249, 115, 22, 0.28);
+  transition: all 0.16s ease;
   white-space: nowrap;
 }
 .btn-new-client-pill:hover {
-  background: var(--primary-dark);
+  background: var(--accent-orange-hover);
   transform: translateY(-1px);
+}
+.btn-new-client-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0px #C2410C;
 }
 
 .banner{
   background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-right: 4px solid var(--primary-teal);
-  color: #0f172a;
-  padding: 11px 16px;
-  border-radius: 14px;
-  margin-bottom: 14px;
-  font-weight: 800;
-  font-size: 0.95rem;
+  border: 2px solid var(--border);
+  border-right: 6px solid var(--accent-orange);
+  color: #0C4A6E;
+  padding: 12px 18px;
+  border-radius: 18px;
+  margin-bottom: 16px;
+  font-weight: 900;
+  font-size: 1rem;
   box-shadow: var(--shadow-sm);
 }
 html[dir="ltr"] .banner {
-  border-right: 1.5px solid var(--border);
-  border-left: 4px solid var(--primary-teal);
+  border-right: 2px solid var(--border);
+  border-left: 6px solid var(--accent-orange);
 }
 
-/* بطاقات المؤشرات الرئيسية */
+/* بطاقات المؤشرات الرئيسية بنمط Bento Grid */
 .hero-kpi-card {
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-left: 4px solid var(--primary-teal);
-  border-radius: 16px;
-  padding: 15px 18px;
-  margin-bottom: 14px;
+  background: linear-gradient(135deg, #0C4A6E 0%, #082F49 100%);
+  border: 2px solid #082F49;
+  border-bottom: 5px solid var(--accent-orange);
+  border-radius: 20px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  box-shadow: var(--shadow-md);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(8, 47, 73, 0.2);
 }
 .hero-kpi-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 .hero-kpi-label {
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #BAE6FD;
 }
 .hero-kpi-value {
-  font-size: 1.7rem;
+  font-size: 1.85rem;
   font-weight: 900;
-  color: #0f172a;
-  letter-spacing: -0.4px;
+  color: #ffffff;
+  letter-spacing: -0.3px;
 }
 .hero-kpi-sparkline {
-  width: 160px;
-  height: 46px;
+  width: 175px;
+  height: 50px;
 }
 .hero-kpi-sparkline svg {
   width: 100%;
@@ -536,8 +555,8 @@ html[dir="ltr"] .banner {
 .stats{
   display:grid;
   grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:12px;
-  margin-bottom:16px;
+  gap:14px;
+  margin-bottom:18px;
   align-items:stretch;
 }
 @media(max-width:760px){
@@ -545,20 +564,20 @@ html[dir="ltr"] .banner {
 }
 .stat{
   background:#ffffff;
-  padding:14px 16px;
-  border-radius:14px;
-  border:1.5px solid var(--border);
+  padding:16px 18px;
+  border-radius:18px;
+  border:2px solid var(--border);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 9px;
   height: 100%;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .stat:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: #94A3B8;
 }
 .stat-top-row {
   display: flex;
@@ -567,29 +586,40 @@ html[dir="ltr"] .banner {
   gap: 8px;
 }
 .stat-icon-badge {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   background: var(--primary-light);
-  color: var(--primary-teal);
+  color: #0C4A6E;
+  border: 1.5px solid #BAE6FD;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 1rem;
   flex-shrink: 0;
 }
+.stat:nth-child(2) .stat-icon-badge {
+  background: var(--accent-orange-soft);
+  color: var(--accent-orange);
+  border-color: #FED7AA;
+}
+.stat:nth-child(3) .stat-icon-badge {
+  background: #DCFCE7;
+  color: #15803D;
+  border-color: #BBF7D0;
+}
 .stat span {
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 800;
   color: var(--muted);
 }
-.stat b{font-size:1.22rem;color:#0f172a;font-weight:900;word-break:break-word;}
+.stat b{font-size:1.32rem;color:#0F172A;font-weight:900;word-break:break-word;}
 
 /* شبكة الأعمدة المتساوية الارتفاع من الأسفل */
 .grid{
   display:grid;
   grid-template-columns:minmax(0, 1fr) minmax(0, 1.35fr);
-  gap:16px;
+  gap:18px;
   align-items:stretch;
 }
 .grid > .card{
@@ -599,34 +629,37 @@ html[dir="ltr"] .banner {
   flex-direction:column;
 }
 @media(max-width:1080px){
-  .grid{grid-template-columns:1fr;gap:14px;}
+  .grid{grid-template-columns:1fr;gap:16px;}
   .grid > .card{height:auto;}
 }
 
 .card{
   background:#ffffff;
-  padding:16px 18px;
-  border-radius:16px;
-  border:1.5px solid var(--border);
-  margin-bottom:16px;
-  box-shadow: var(--shadow-sm);
+  padding:18px 20px;
+  border-radius:20px;
+  border:2px solid var(--border);
+  margin-bottom:18px;
+  box-shadow: var(--shadow-md);
   min-width:0;
 }
 .card h3{
-  color:#0f172a;
-  margin-bottom:14px;
-  border-bottom:1.5px solid #f1f5f9;
-  padding-bottom:9px;
-  font-weight:800;
-  font-size:1rem;
+  color:#0C4A6E;
+  margin-bottom:15px;
+  border-bottom:2px solid #E2E8F0;
+  padding-bottom:10px;
+  font-weight:900;
+  font-size:1.05rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
 }
 
 /* تنسيقات الرسم البياني الاحترافي لصفحة 3 */
 .pill-chart-card {
   background: #ffffff;
-  border: 1.5px solid var(--border);
-  border-radius: 18px;
-  padding: 18px 20px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-md);
 }
 .pill-chart-header {
@@ -638,17 +671,17 @@ html[dir="ltr"] .banner {
   margin-bottom: 14px;
 }
 .pill-chart-title {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #0f172a;
+  font-size: 1.14rem;
+  font-weight: 900;
+  color: #0C4A6E;
   margin: 0 0 3px 0;
   border: none !important;
   padding: 0 !important;
 }
 .pill-chart-subtitle {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 .pill-chart-actions {
   display: flex;
@@ -660,20 +693,20 @@ html[dir="ltr"] .banner {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 2px solid var(--border);
   background: #ffffff;
-  color: #334155;
-  font-size: 0.82rem;
-  font-weight: 700;
+  color: #0C4A6E;
+  font-size: 0.84rem;
+  font-weight: 800;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 .pill-action-btn:hover, .pill-action-btn.active {
-  background: var(--primary-light);
-  border-color: var(--primary-teal);
-  color: var(--primary-dark);
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #ffffff;
 }
 .pill-chart-canvas-wrap {
   position: relative;
@@ -684,67 +717,69 @@ html[dir="ltr"] .banner {
 
 .table-container-scroll {
   flex: 1;
-  min-height: 280px;
-  max-height: 620px;
+  min-height: 290px;
+  max-height: 640px;
   overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
   background: #fff;
 }
 .table-container-scroll thead th {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #f8fbfc;
-  color: var(--muted);
+  background: #0C4A6E;
+  color: #ffffff;
 }
 
-label{display:block;font-weight:700;font-size:.86rem;margin:10px 0 4px;color:#334155;}
+label{display:block;font-weight:800;font-size:.88rem;margin:11px 0 5px;color:#0F172A;}
 input,select,textarea{
   width:100%;
   max-width:100%;
   min-width:0;
-  padding:10px 12px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:#f8fafc;
-  font-size:.92rem;
+  padding:11px 13px;
+  border:2px solid var(--border);
+  border-radius:12px;
+  background:#F8FAFC;
+  font-size:.94rem;
+  font-weight:700;
+  color:#0F172A;
   transition:border-color 0.18s, box-shadow 0.18s;
 }
 input:focus,select:focus,textarea:focus{
   outline:none;
-  border-color:var(--primary-teal);
+  border-color:var(--accent-orange);
   background:#ffffff;
-  box-shadow:0 0 0 3px rgba(20, 147, 153, 0.12);
+  box-shadow:0 0 0 3px rgba(249, 115, 22, 0.18);
 }
 
-/* ضبط مقاس شبكة الخدمات لتكون واضحة ومريحة بدون قص للنص وبدون ضيق في الأرقام */
+/* ضبط مقاس شبكة الخدمات الميدانية */
 .services-grid{
   display:grid;
   grid-template-columns:repeat(2, minmax(0, 1fr));
-  gap:10px;
-  background:#f4f9fa;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  margin-top:4px;
+  gap:11px;
+  background:#F1F5F9;
+  padding:13px;
+  border:2px solid var(--border);
+  border-radius:15px;
+  margin-top:5px;
 }
 .service-item{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:7px;
+  gap:8px;
   background:#fff;
-  padding:10px;
-  border-radius:10px;
-  border:1px solid var(--border);
+  padding:11px;
+  border-radius:12px;
+  border:2px solid var(--border);
   min-width:0;
 }
 .service-item label{
-  font-size:0.8rem;
-  color:var(--primary-dark);
+  font-size:0.83rem;
+  color:#0C4A6E;
   margin:0;
-  font-weight:800;
+  font-weight:900;
   line-height:1.35;
   white-space:normal;
   overflow:visible;
@@ -761,87 +796,92 @@ input:focus,select:focus,textarea:focus{
   width:100%;
   min-width:0;
   padding:10px 6px;
-  min-height:44px;
+  min-height:46px;
   text-align:center;
-  font-weight:800;
-  font-size:0.95rem;
-  border-radius:9px;
+  font-weight:900;
+  font-size:0.98rem;
+  border-radius:10px;
 }
 @media(max-width:600px){
-  .services-grid{grid-template-columns:1fr;padding:10px;gap:10px;}
+  .services-grid{grid-template-columns:1fr;padding:11px;gap:10px;}
   .service-inputs{gap:8px;}
-  .service-inputs input{min-height:46px;font-size:1rem;padding:10px 8px;}
+  .service-inputs input{min-height:48px;font-size:1.02rem;padding:10px 8px;}
 }
 
+/* أزرار ميدانية كبيرة وبارزة عالية التباين */
 .btn{
   width:100%;
-  padding:11px 14px;
-  background:var(--primary-teal);
+  padding:13px 16px;
+  background:var(--accent-orange);
   color:#fff;
   border:none;
-  border-radius:11px;
-  font-weight:800;
-  font-size:0.92rem;
+  border-radius:13px;
+  font-weight:900;
+  font-size:0.96rem;
   cursor:pointer;
-  margin-top:12px;
-  transition:background 0.2s, transform 0.15s;
-  box-shadow:0 4px 12px rgba(20, 147, 153, 0.2);
+  margin-top:14px;
+  transition:all 0.16s ease;
+  box-shadow:0 4px 0px #C2410C, 0 8px 18px rgba(249, 115, 22, 0.28);
 }
-.btn:hover{background:var(--primary-dark);}
+.btn:hover{background:var(--accent-orange-hover);transform:translateY(-1px);}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0px #C2410C;}
+
 .btn2{
   width:auto;
-  padding:8px 13px;
+  padding:9px 15px;
   background:#fff;
-  color:var(--primary-dark);
-  border:1.5px solid var(--border);
-  border-radius:10px;
-  font-weight:800;
-  font-size:0.86rem;
+  color:#0C4A6E;
+  border:2px solid var(--border);
+  border-radius:12px;
+  font-weight:900;
+  font-size:0.88rem;
   cursor:pointer;
-  transition:all 0.18s;
+  transition:all 0.16s;
+  box-shadow:0 3px 0px #CBD5E1;
 }
-.btn2:hover{background:var(--primary-light);border-color:var(--primary-teal);}
+.btn2:hover{background:var(--primary-light);border-color:#0C4A6E;}
+
 .quick-tag-btn{
-  padding:6px 11px;
+  padding:8px 13px;
   background:var(--primary-light);
-  color:var(--primary-dark);
-  border:1px solid var(--border);
-  border-radius:8px;
-  font-size:0.8rem;
-  font-weight:700;
+  color:#0C4A6E;
+  border:1.5px solid #7DD3FC;
+  border-radius:10px;
+  font-size:0.84rem;
+  font-weight:800;
   cursor:pointer;
   transition:all 0.15s;
 }
-.quick-tag-btn:hover{background:var(--primary-teal);color:#fff;}
+.quick-tag-btn:hover{background:#0C4A6E;color:#fff;border-color:#0C4A6E;}
 
 table{width:100%;border-collapse:collapse}
-th,td{padding:10px 10px;border-bottom:1px solid #eef4f6;text-align:right;font-size:.86rem}
+th,td{padding:11px 11px;border-bottom:1.5px solid #E2E8F0;text-align:right;font-size:.88rem}
 html[dir="ltr"] th, html[dir="ltr"] td {text-align:left;}
-th{background:#f8fbfc;color:var(--muted);font-weight:800;font-size:0.8rem;white-space:nowrap;}
-tbody tr:hover{background:#f8fbfc;}
-.badge{padding:3px 8px;border-radius:7px;font-size:.76rem;font-weight:800;display:inline-block;}
-.ok{background:#dcfce7;color:#166534}.wait{background:#fef9c3;color:#854d0e}.run{background:#e0f2fe;color:#075985}
-.act{border:none;padding:5px 9px;border-radius:7px;color:#fff;cursor:pointer;font-weight:bold;font-size:0.8rem;white-space:nowrap;transition:opacity 0.15s;}
-.act:hover{opacity:0.9;}
-.edit{background:#0284c7}.del{background:#dc2626}.pr{background:#0d9488}.wa{background:#25D366}
+th{background:#0C4A6E;color:#ffffff;font-weight:800;font-size:0.82rem;white-space:nowrap;}
+tbody tr:hover{background:#F0F9FF;}
+.badge{padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:900;display:inline-block;}
+.ok{background:#DCFCE7;color:#15803D;border:1px solid #86EFAC}.wait{background:#FFEDD5;color:#C2410C;border:1px solid #FDBA74}.run{background:#E0F2FE;color:#0369A1;border:1px solid #7DD3FC}
+.act{border:none;padding:7px 11px;border-radius:9px;color:#fff;cursor:pointer;font-weight:800;font-size:0.82rem;white-space:nowrap;transition:transform 0.14s, opacity 0.15s;}
+.act:hover{opacity:0.92;transform:translateY(-1px);}
+.edit{background:#0284C7}.del{background:#DC2626}.pr{background:#0C4A6E}.wa{background:#16A34A}
 
 .search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .search input,.search select{flex:1;min-width:170px}
 .inq-row{display:flex;gap:8px;align-items:center;margin-top:10px}
 .inq-prefix{
-  background:var(--primary-light);
-  color:var(--primary-dark);
-  padding:10px 14px;
-  border-radius:10px;
-  font-weight:800;
-  border:1px solid var(--border);
-  font-size:0.88rem;
+  background:#0C4A6E;
+  color:#ffffff;
+  padding:11px 15px;
+  border-radius:12px;
+  font-weight:900;
+  border:2px solid #082F49;
+  font-size:0.9rem;
   flex-shrink:0;
 }
 .grid-3-insp{
   display:grid;
   grid-template-columns:repeat(2, minmax(0, 1fr));
-  gap:10px;
+  gap:11px;
   margin-top:10px;
   align-items:stretch;
 }
@@ -853,30 +893,32 @@ tbody tr:hover{background:#f8fbfc;}
 }
 @media(max-width:600px){.grid-3-insp{grid-template-columns:1fr}}
 .insp-totals-box{
-  background:var(--primary-light);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:12px;
-  margin-top:14px;
+  background:#0C4A6E;
+  border:2px solid #082F49;
+  border-bottom:4px solid var(--accent-orange);
+  border-radius:16px;
+  padding:14px;
+  margin-top:16px;
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
   gap:10px;
   text-align:center;
   font-weight:800;
-  color:var(--primary-dark);
+  color:#BAE6FD;
   align-items:stretch;
 }
 .insp-totals-box > div{
-  background:rgba(255,255,255,0.65);
-  border-radius:9px;
-  padding:8px 6px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:11px;
+  padding:9px 7px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
 }
-.insp-totals-box span{font-size:0.78rem;}
-.insp-totals-box b{display:block;font-size:1.15rem;color:#0f172a;margin-top:4px;}
-.insp-actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.insp-totals-box span{font-size:0.8rem;}
+.insp-totals-box b{display:block;font-size:1.25rem;color:#ffffff;margin-top:4px;font-weight:900;}
+.insp-actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .insp-actions-bar button{flex:1;min-width:140px;margin-top:0}
 
 /* تنسيقات صفحة إرشادات القسم */
@@ -884,19 +926,19 @@ tbody tr:hover{background:#f8fbfc;}
   display: flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(135deg, #f4f9fa, #e6f4f5);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 11px 13px;
-  margin-bottom: 12px;
+  background: linear-gradient(135deg, #E0F2FE, #F0F9FF);
+  border: 2px solid #BAE6FD;
+  border-radius: 15px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
   flex-wrap: wrap;
 }
 .guide-showcase-thumb {
   width: 78px;
   height: 58px;
-  border-radius: 10px;
+  border-radius: 11px;
   overflow: hidden;
-  border: 1.5px solid var(--primary-teal);
+  border: 2px solid #0C4A6E;
   background: #ffffff;
   flex-shrink: 0;
 }
@@ -912,11 +954,11 @@ tbody tr:hover{background:#f8fbfc;}
   gap: 8px;
   align-items: center;
   justify-content: space-between;
-  background: var(--primary-light);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px 12px;
-  margin-bottom: 14px;
+  background: #F1F5F9;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin-bottom: 15px;
 }
 .guide-filter-group {
   display: flex;
@@ -924,32 +966,32 @@ tbody tr:hover{background:#f8fbfc;}
   gap: 6px;
 }
 .guide-filter-btn {
-  padding: 6px 11px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
   background: #ffffff;
-  color: var(--primary-dark);
+  color: #0C4A6E;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   cursor: pointer;
   transition: all 0.15s;
 }
 .guide-filter-btn.active, .guide-filter-btn:hover {
-  background: var(--primary-teal);
+  background: var(--accent-orange);
   color: #ffffff;
-  border-color: var(--primary-teal);
+  border-color: var(--accent-orange);
 }
 .guide-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
   align-items: stretch;
 }
 .guide-item-card {
-  background: #f8fafc;
+  background: #F8FAFC;
   border: 2px solid var(--border);
-  border-radius: 12px;
-  padding: 10px;
+  border-radius: 15px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -958,9 +1000,9 @@ tbody tr:hover{background:#f8fbfc;}
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .guide-item-card.selected {
-  border-color: var(--primary-teal);
-  background: #f0fdfa;
-  box-shadow: 0 4px 12px rgba(20, 147, 153, 0.18);
+  border-color: var(--accent-orange);
+  background: #FFF7ED;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
 }
 .guide-item-top {
   display: flex;
@@ -974,38 +1016,38 @@ tbody tr:hover{background:#f8fbfc;}
   gap: 6px;
   margin: 0;
   cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--primary-dark);
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #0C4A6E;
   user-select: none;
 }
 .guide-checkbox-label input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--primary-teal);
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent-orange);
   cursor: pointer;
 }
 .guide-preview-box {
   width: 100%;
-  height: 145px;
-  border-radius: 8px;
+  height: 148px;
+  border-radius: 10px;
   overflow: hidden;
-  background: #0f172a;
+  background: #0F172A;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
 }
 .guide-preview-box.pdf-box {
-  background: #f0fdfa;
-  color: var(--primary-dark);
+  background: #E0F2FE;
+  color: #0C4A6E;
   flex-direction: column;
   gap: 6px;
-  border: 1px dashed var(--primary-teal);
+  border: 2px dashed #0C4A6E;
 }
 .guide-actions-row {
   display: flex;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: wrap;
   margin-top: auto;
 }
@@ -1014,7 +1056,7 @@ tbody tr:hover{background:#f8fbfc;}
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(8, 47, 73, 0.55);
   backdrop-filter: blur(3px);
   z-index: 998;
   opacity: 0;
@@ -1041,19 +1083,18 @@ tbody tr:hover{background:#f8fbfc;}
     right: 0;
     margin-top: 0;
     border-top: none;
-    border-top-right-radius: 0;
     height: 100vh;
-    width: 265px;
-    max-width: 84vw;
+    width: 272px;
+    max-width: 85vw;
     z-index: 999;
     transform: translateX(105%);
-    box-shadow: -10px 0 35px rgba(15, 118, 110, 0.22);
+    box-shadow: -10px 0 35px rgba(8, 47, 73, 0.35);
   }
   html[dir="ltr"] nav#sideDrawer {
     right: auto;
     left: 0;
     transform: translateX(-105%);
-    box-shadow: 10px 0 35px rgba(15, 118, 110, 0.22);
+    box-shadow: 10px 0 35px rgba(8, 47, 73, 0.35);
   }
   nav#sideDrawer.open {
     transform: translateX(0) !important;
@@ -1063,14 +1104,14 @@ tbody tr:hover{background:#f8fbfc;}
     gap: 8px;
   }
   .dashboard-subheader {
-    padding: 12px 12px 2px;
+    padding: 12px 12px 4px;
   }
   .page {
-    padding: 10px 12px 24px;
+    padding: 10px 12px 26px;
   }
   .card {
-    padding: 14px 13px;
-    border-radius: 14px;
+    padding: 15px 14px;
+    border-radius: 16px;
   }
 }
 
@@ -1081,23 +1122,23 @@ tbody tr:hover{background:#f8fbfc;}
 display: none !important;
 position: fixed;
 top: 0; left: 0; width: 100%; height: 100%;
-background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(15, 118, 110, 0.5)), url('1000427338_3.jpg') center/cover no-repeat;
+background: linear-gradient(135deg, rgba(12, 74, 110, 0.8), rgba(8, 47, 73, 0.9)), url('1000427338_3.jpg') center/cover no-repeat;
 justify-content: center;
 align-items: center;
 z-index: 9999;
 padding: 20px;
 }
 .login-card {
-background: rgba(255, 255, 255, 0.96);
+background: rgba(255, 255, 255, 0.97);
 padding: 40px 32px;
 border-radius: 28px;
 width: 100%;
 max-width: 420px;
-box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
 text-align: center;
 position: relative;
 z-index: 2;
-border: 1px solid var(--border);
+border: 2px solid var(--border);
 }
 .login-icon-box {
 width: 72px;
@@ -1109,19 +1150,19 @@ justify-content: center;
 }
 .login-icon-box i {
 font-size: 3.5rem;
-color: var(--primary-teal);
+color: #0C4A6E;
 }
 .login-card h2 {
-color: #0f172a;
+color: #0C4A6E;
 margin-bottom: 6px;
 font-size: 1.6rem;
-font-weight: 800;
+font-weight: 900;
 }
 .login-card p {
-color: #64748b;
+color: #475569;
 font-size: 0.95rem;
 margin-bottom: 28px;
-font-weight: 600;
+font-weight: 700;
 }
 .input-group {
 position: relative;
@@ -1132,28 +1173,28 @@ position: absolute;
 left: 16px;
 top: 50%;
 transform: translateY(-50%);
-color: #64748b;
+color: #0C4A6E;
 font-size: 1.1rem;
 }
 .input-group input {
 width: 100%;
 padding: 14px 16px 14px 46px;
-border: 1px solid #cbd5e1;
+border: 2px solid #CBD5E1;
 border-radius: 14px;
 background: #ffffff;
 font-size: 1rem;
-color: #1e293b;
+color: #0F172A;
 outline: none;
 }
 .login-btn-main {
 width: 100%;
 padding: 15px;
-background: linear-gradient(135deg, var(--primary-dark), var(--primary-teal));
+background: linear-gradient(135deg, #0C4A6E, #F97316);
 color: #fff;
 border: none;
 border-radius: 16px;
 font-size: 1.1rem;
-font-weight: 800;
+font-weight: 900;
 cursor: pointer;
 margin-top: 10px;
 }
@@ -1193,7 +1234,7 @@ display: none;
 <!-- المحتوى الأصلي للتطبيق -->
 <div id="appContainer" style="display: block;">
 
-  <!-- الشريط العلوي الحديث (البنر العلوي بعرض الشاشة بالكامل) -->
+  <!-- الشريط العلوي الميداني باللون الأزرق البترولي العميق -->
   <header class="modern-topbar">
     <div class="topbar-right-group">
       <button type="button" class="mobile-menu-btn no-print" onclick="toggleSidebar()" title="القائمة">
@@ -1203,22 +1244,22 @@ display: none;
       <div class="online-status-badge">
         <div>
           <span id="txtLoginLabel">دخول :</span> ESLAM MARZOUK
-          <span style="display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; background:var(--primary-teal); color:#fff; border-radius:50%; font-size:10px; margin-right:4px;" title="حساب موثق">✓</span>
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; background:var(--accent-orange); color:#fff; border-radius:50%; font-size:11px; margin-right:4px;" title="حساب موثق">✓</span>
         </div>
-        <div id="txtSupervisorRole" style="font-size:0.75rem; color:var(--muted); font-weight:700;">مشرف القسم</div>
+        <div id="txtSupervisorRole" style="font-size:0.75rem; color:#BAE6FD; font-weight:700;">مشرف القسم</div>
       </div>
 
       <div class="topbar-van-badge" aria-label="شعار سيارة TECHNICAL_24">
         <svg viewBox="0 0 210 78" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="18" width="44" height="6" rx="3" fill="#149399"/>
-          <rect x="0" y="31" width="48" height="6" rx="3" fill="#149399"/>
-          <rect x="8" y="44" width="40" height="6" rx="3" fill="#149399"/>
-          <path d="M54 10 H142 V36 H156 L176 20 L198 40 V56 H184 A18 18 0 0 0 148 56 H92 A18 18 0 0 0 56 56 H42 V48 H54 Z" fill="#0f766e"/>
+          <rect x="4" y="18" width="44" height="6" rx="3" fill="#F97316"/>
+          <rect x="0" y="31" width="48" height="6" rx="3" fill="#F97316"/>
+          <rect x="8" y="44" width="40" height="6" rx="3" fill="#F97316"/>
+          <path d="M54 10 H142 V36 H156 L176 20 L198 40 V56 H184 A18 18 0 0 0 148 56 H92 A18 18 0 0 0 56 56 H42 V48 H54 Z" fill="#0C4A6E"/>
           <polygon points="158,25 174,25 188,38 158,38" fill="#ffffff"/>
           <text x="102" y="46" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="11.5">TECHNICAL_24</text>
-          <circle cx="74" cy="57" r="14" fill="#0f766e"/>
+          <circle cx="74" cy="57" r="14" fill="#0C4A6E"/>
           <circle cx="74" cy="57" r="6.5" fill="#ffffff"/>
-          <circle cx="166" cy="57" r="14" fill="#0f766e"/>
+          <circle cx="166" cy="57" r="14" fill="#0C4A6E"/>
           <circle cx="166" cy="57" r="6.5" fill="#ffffff"/>
         </svg>
       </div>
@@ -1244,7 +1285,7 @@ display: none;
     <!-- خلفية التعتيم للقائمة الجانبية على الجوال والتابلت -->
     <div class="sidebar-backdrop no-print" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
-    <!-- القائمة الجانبية (Sidebar) معدلة المقاس والمنقولة لتتوازى مع عمود العملاء والمبيعات -->
+    <!-- القائمة الجانبية (Sidebar) باللون الأزرق البترولي العميق -->
     <nav id="sideDrawer" class="no-print" aria-label="لوحة التحكم">
       <div class="sidebar-drawer-header">
         <div class="sidebar-brand">
@@ -1263,7 +1304,7 @@ display: none;
 
       <div class="sidebar-section-caption">
         <span id="sidebarMainMenuTitle">القائمة الرئيسية</span>
-        <span style="color:var(--primary-teal);">SP3</span>
+        <span style="background:rgba(249,115,22,0.25); color:#FDBA74; padding:1px 7px; border-radius:6px;">SP3</span>
       </div>
 
       <div class="sidebar-nav-list">
@@ -1279,7 +1320,7 @@ display: none;
       </div>
 
       <div class="sidebar-drawer-footer">
-        <span id="drawerSystemFooter"><i class="fa-solid fa-shield-halved" style="color:var(--primary-teal);"></i> نظام الإدارة الموحد</span>
+        <span id="drawerSystemFooter"><i class="fa-solid fa-shield-halved" style="color:var(--accent-orange);"></i> نظام الإدارة الموحد</span>
         <span>SP3</span>
       </div>
     </nav>
@@ -1313,7 +1354,7 @@ display: none;
           </button>
         </div>
 
-        <!-- بطاقة إجمالي المبيعات البارزة مع خط الأداء -->
+        <!-- بطاقة إجمالي المبيعات البارزة بنمط Bento -->
         <div class="hero-kpi-card">
           <div class="hero-kpi-info">
             <span class="hero-kpi-label" id="st1Title">إجمالي المبيعات (الكل)</span>
@@ -1322,18 +1363,18 @@ display: none;
           <div class="hero-kpi-sparkline" aria-hidden="true">
             <svg viewBox="0 0 180 54">
               <defs>
-                <linearGradient id="tealSparkGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#149399" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#149399" stop-opacity="0.0"/>
+                <linearGradient id="fieldOrangeSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F97316" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#F97316" stop-opacity="0.0"/>
                 </linearGradient>
               </defs>
-              <path d="M4,46 L42,32 L78,38 L116,20 L146,27 L176,8 L176,52 L4,52 Z" fill="url(#tealSparkGrad)"/>
-              <polyline fill="none" stroke="#149399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="4,46 42,32 78,38 116,20 146,27 176,8"/>
+              <path d="M4,46 L42,32 L78,38 L116,20 L146,27 L176,8 L176,52 L4,52 Z" fill="url(#fieldOrangeSparkGrad)"/>
+              <polyline fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="4,46 42,32 78,38 116,20 146,27 176,8"/>
             </svg>
           </div>
         </div>
 
-        <!-- بطاقات المؤشرات الفرعية -->
+        <!-- بطاقات المؤشرات الفرعية بنمط Bento Grid -->
         <div class="stats">
           <div class="stat">
             <div class="stat-top-row">
@@ -1364,7 +1405,7 @@ display: none;
             <form id="serviceForm">
               <input type="hidden" id="editIndex" value="-1">
               <div style="display: flex; gap: 8px; align-items: center; margin-top: 6px;">
-                <span style="background: var(--primary-light); color: var(--primary-dark); padding: 10px 14px; border-radius: 10px; font-weight: 800; border: 1px solid var(--border); font-size: 0.9rem; flex-shrink: 0;">INQ</span>
+                <span style="background: #0C4A6E; color: #ffffff; padding: 11px 15px; border-radius: 12px; font-weight: 900; border: 2px solid #082F49; font-size: 0.9rem; flex-shrink: 0;">INQ</span>
                 <input type="tel" inputmode="numeric" id="clientCode" required placeholder="رقم الطلب" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
               </div>
               <label id="lblName">اسم العميل</label><input id="clientName" required placeholder="">
@@ -1457,11 +1498,11 @@ display: none;
           <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
             <div style="flex:1; min-width:200px;">
               <label id="lblPickMonth">اختر الشهر والسنة المطلوبة:</label>
-              <input type="month" id="reportMonthPicker" style="padding:10px; border-radius:10px; border:1px solid var(--border);">
+              <input type="month" id="reportMonthPicker" style="padding:10px; border-radius:12px; border:2px solid var(--border);">
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn2" style="background:var(--primary-teal); color:#fff; border:none;" onclick="printSingleMonth()" id="btnPrintMonth"><i class="fa-solid fa-print"></i> <span id="btnPrintMonthText">طباعة تقرير الشهر</span></button>
-              <button class="btn2" style="background:var(--primary-dark); color:#fff; border:none;" onclick="printAllSalesReport()" id="btnPrintAll"><i class="fa-solid fa-print"></i> <span id="btnPrintAllText">طباعة الكل (إجمالي النظام)</span></button>
+              <button class="btn2" style="background:var(--accent-orange); color:#fff; border:none; box-shadow:0 3px 0 #C2410C;" onclick="printSingleMonth()" id="btnPrintMonth"><i class="fa-solid fa-print"></i> <span id="btnPrintMonthText">طباعة تقرير الشهر</span></button>
+              <button class="btn2" style="background:#0C4A6E; color:#fff; border:none; box-shadow:0 3px 0 #082F49;" onclick="printAllSalesReport()" id="btnPrintAll"><i class="fa-solid fa-print"></i> <span id="btnPrintAllText">طباعة الكل (إجمالي النظام)</span></button>
             </div>
           </div>
         </div>  
@@ -1540,16 +1581,16 @@ display: none;
           <div class="card">
             <h3 id="backupCardTitle">تصدير التقارير والنسخ الاحتياطي</h3>
 
-            <div style="background:#f4f9fa; border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;">
-              <label id="lblExcelMonthBox" style="margin-top:0; color:var(--primary-dark);">
+            <div style="background:#F1F5F9; border:2px solid var(--border); border-radius:15px; padding:16px; margin-bottom:14px;">
+              <label id="lblExcelMonthBox" style="margin-top:0; color:#0C4A6E;">
                 <i class="fa-solid fa-calendar-days"></i> تصدير شيت Excel مفصل لشهر محدد (أو الكل):
               </label>
               <input type="month" id="settingsExcelMonth" style="margin-top:6px; background:#fff;">
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
-                <button class="btn" type="button" style="background:#059669; margin-top:0;" onclick="exportDetailedExcelByMonth()" id="btnExportMonth">
+                <button class="btn" type="button" style="background:#16A34A; box-shadow:0 4px 0 #15803D; margin-top:0;" onclick="exportDetailedExcelByMonth()" id="btnExportMonth">
                   <i class="fa-solid fa-file-excel"></i> <span id="btnExportMonthText">إكسيل الشهر</span>
                 </button>
-                <button class="btn" type="button" style="background:var(--primary-teal); margin-top:0;" onclick="exportDetailedExcelAll()" id="btnExportAll">
+                <button class="btn" type="button" style="background:#0C4A6E; box-shadow:0 4px 0 #082F49; margin-top:0;" onclick="exportDetailedExcelAll()" id="btnExportAll">
                   <i class="fa-solid fa-table"></i> <span id="btnExportAllText">إكسيل الكل</span>
                 </button>
               </div>
@@ -1561,11 +1602,11 @@ display: none;
       <!-- صفحة 6: أرشيف الصور والفيديو -->
       <section id="p6" class="page">
         <div class="banner" id="banner6">📁 أرشيف الصور والفيديو</div>  
-        <div class="card no-print" style="background:var(--primary-light); border:1px solid var(--border);">
-          <h3 id="mediaSearchTitle" style="color:var(--primary-dark); margin-bottom:10px;"><i class="fa-solid fa-magnifying-glass"></i> البحث</h3>
+        <div class="card no-print" style="background:#E0F2FE; border:2px solid #7DD3FC;">
+          <h3 id="mediaSearchTitle" style="color:#0C4A6E; margin-bottom:10px;"><i class="fa-solid fa-magnifying-glass"></i> البحث</h3>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <input type="text" id="mediaSearchInput" placeholder="ابحث برقم INQ أو اسم العميل..." oninput="renderMedia()" style="background:#fff; flex:1; min-width:200px;">
-            <button class="btn2" onclick="document.getElementById('mediaSearchInput').value=''; renderMedia();" style="background:#fff; color:var(--primary-dark);" id="btnShowAllMedia">عرض الكل</button>
+            <button class="btn2" onclick="document.getElementById('mediaSearchInput').value=''; renderMedia();" style="background:#fff; color:#0C4A6E;" id="btnShowAllMedia">عرض الكل</button>
           </div>
         </div>  
         <div class="grid">
@@ -1579,7 +1620,7 @@ display: none;
               </select>
 
               <label id="lblMediaClientCode" style="margin-top:10px;">INQ:</label>
-              <input type="text" id="mediaClientCode" required readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
+              <input type="text" id="mediaClientCode" required readonly style="background:#E2E8F0; font-weight:900; color:#0C4A6E;" placeholder="">
 
               <label id="lblMediaFile" style="margin-top:10px;">اختر الوسائط (صورة أو فيديو من الكاميرا أو الألبوم)</label>
               <input type="file" id="mediaFile" accept="image/*,video/*" style="padding:8px;">
@@ -1622,7 +1663,7 @@ display: none;
               <span id="expStatGrandTitle">توتل المصروفات المسجلة</span>
               <div class="stat-icon-badge"><i class="fa-solid fa-calculator"></i></div>
             </div>
-            <b id="grandTotalExpensesStat" style="color: var(--primary-teal);">0.00 ريال</b>
+            <b id="grandTotalExpensesStat" style="color: var(--accent-orange);">0.00 ريال</b>
           </div>
         </div>
         
@@ -1665,7 +1706,7 @@ display: none;
               <label id="lblFuelReportMonth">استخراج تقرير وطباعة وقود حسب الشهر:</label>
               <div style="display:flex; gap:8px; margin-top:5px; flex-wrap:wrap;">
                 <input type="month" id="fuelReportMonth" style="flex:1; min-width:150px;">
-                <button class="btn2" style="background:#059669; color:#fff; border:none;" onclick="printFuelReport()" id="btnPrintFuel"><i class="fa-solid fa-print"></i> <span id="btnPrintFuelText">طباعة وقود الشهر</span></button>
+                <button class="btn2" style="background:#0C4A6E; color:#fff; border:none; box-shadow:0 3px 0 #082F49;" onclick="printFuelReport()" id="btnPrintFuel"><i class="fa-solid fa-print"></i> <span id="btnPrintFuelText">طباعة وقود الشهر</span></button>
               </div>
             </div>
           </div>
@@ -1689,7 +1730,7 @@ display: none;
           </div>
         </div>
 
-        <div style="margin:18px 0; border-top:2px dashed var(--border);"></div>
+        <div style="margin:20px 0; border-top:2px dashed var(--border);"></div>
 
         <div class="grid">
           <div class="card">
@@ -1707,7 +1748,7 @@ display: none;
               <input type="text" id="expenseDesc" required placeholder="">
 
               <label id="lblExpTotal">الإجمالي</label>
-              <input type="number" id="expenseTotal" step="0.01" readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
+              <input type="number" id="expenseTotal" step="0.01" readonly style="background:#E2E8F0; font-weight:900; color:#0C4A6E;" placeholder="">
 
               <button class="btn" type="submit" id="btnSaveExpense">حفظ الفاتورة</button>
             </form>
@@ -1716,7 +1757,7 @@ display: none;
               <label id="lblExpReportMonth">تقرير مختصر وطباعة فواتير القسم حسب الشهر:</label>
               <div style="display:flex; gap:8px; margin-top:5px; flex-wrap:wrap;">
                 <input type="month" id="expenseReportMonth" style="flex:1; min-width:150px;">
-                <button class="btn2" style="background:var(--primary-teal); color:#fff; border:none;" onclick="printExpenseReport()" id="btnPrintExp"><i class="fa-solid fa-print"></i> <span id="btnPrintExpText">طباعة تقرير الفواتير</span></button>
+                <button class="btn2" style="background:#0C4A6E; color:#fff; border:none; box-shadow:0 3px 0 #082F49;" onclick="printExpenseReport()" id="btnPrintExp"><i class="fa-solid fa-print"></i> <span id="btnPrintExpText">طباعة تقرير الفواتير</span></button>
               </div>
             </div>
           </div>
@@ -1810,14 +1851,14 @@ display: none;
               </div>
 
               <button class="btn" type="submit" id="btnAddInspItem">إضافة البند</button>
-              <button class="btn2" type="button" onclick="resetInspForm()" id="btnResetInsp" style="width:100%; margin-top:8px;">تفريغ الخانات</button>
+              <button class="btn2" type="button" onclick="resetInspForm()" id="btnResetInsp" style="width:100%; margin-top:10px;">تفريغ الخانات</button>
             </form>
           </div>
 
           <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; border-bottom:1.5px solid #f1f5f9; padding-bottom:8px; flex-wrap:wrap;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; border-bottom:2px solid #E2E8F0; padding-bottom:10px; flex-wrap:wrap;">
               <h3 id="inspListTitle" style="margin:0; border:none; padding:0;">بنود المعاينة والتوتل الإجمالي</h3>
-              <span id="inspSelectedTypeBadge" class="badge run" style="font-size:0.9rem; padding:5px 12px;">منزل</span>
+              <span id="inspSelectedTypeBadge" class="badge wait" style="font-size:0.92rem; padding:5px 14px;">منزل</span>
             </div>
 
             <div class="table-container-scroll">
@@ -1862,9 +1903,9 @@ display: none;
             </div>
 
             <div class="insp-actions-bar no-print">
-              <button class="btn" type="button" style="background: var(--green);" onclick="printInspectionSheet()" id="btnPrintInsp"><i class="fa-solid fa-print"></i> <span id="btnPrintInspText">طباعة الورقة</span></button>
-              <button class="btn" type="button" style="background: #25D366;" onclick="sendInspectionToWhatsApp()" id="btnWaInsp"><i class="fa-brands fa-whatsapp"></i> <span id="btnWaInspText">إرسال للجروب واتساب</span></button>
-              <button class="btn" type="button" style="background: #dc2626;" onclick="clearAllInspectionItems()" id="btnClearInsp"><i class="fa-solid fa-trash"></i> <span id="btnClearInspText">مسح الكل</span></button>
+              <button class="btn" type="button" style="background: #0C4A6E; box-shadow:0 4px 0 #082F49;" onclick="printInspectionSheet()" id="btnPrintInsp"><i class="fa-solid fa-print"></i> <span id="btnPrintInspText">طباعة الورقة</span></button>
+              <button class="btn" type="button" style="background: #16A34A; box-shadow:0 4px 0 #15803D;" onclick="sendInspectionToWhatsApp()" id="btnWaInsp"><i class="fa-brands fa-whatsapp"></i> <span id="btnWaInspText">إرسال للجروب واتساب</span></button>
+              <button class="btn" type="button" style="background: #DC2626; box-shadow:0 4px 0 #991B1B;" onclick="clearAllInspectionItems()" id="btnClearInsp"><i class="fa-solid fa-trash"></i> <span id="btnClearInspText">مسح الكل</span></button>
             </div>
           </div>
         </div>
@@ -1888,7 +1929,7 @@ display: none;
               <small id="txtGuideHint" style="display:block; color:var(--muted); margin-top:4px;">يدعم: ملفات PDF، الصور (JPG/PNG/WEBP...)، والفيديوهات (MP4/MOV...)</small>
 
               <button class="btn" type="submit" id="btnSaveGuide">حفظ في صفحة الإرشادات</button>
-              <button class="btn2" type="button" onclick="resetGuideForm()" id="btnResetGuide" style="width:100%; margin-top:8px;">إلغاء / تفريغ النموذج</button>
+              <button class="btn2" type="button" onclick="resetGuideForm()" id="btnResetGuide" style="width:100%; margin-top:10px;">إلغاء / تفريغ النموذج</button>
             </form>
           </div>
 
@@ -1900,10 +1941,10 @@ display: none;
                 <img src="1795228227842.jpeg" alt="صورة إرشادات قسم المكيف SP3" onerror="this.style.display='none';">
               </div>
               <div style="flex:1; min-width:180px;">
-                <div id="guideBannerHeading" style="font-weight:800; color:var(--primary-dark); font-size:0.95rem;">
+                <div id="guideBannerHeading" style="font-weight:900; color:#0C4A6E; font-size:0.96rem;">
                   <i class="fa-solid fa-circle-info"></i> دليل إرشادات قسم المكيف SP3
                 </div>
-                <div id="guideBannerDesc" style="font-size:0.82rem; color:#334155;">
+                <div id="guideBannerDesc" style="font-size:0.84rem; color:#334155; font-weight:700;">
                   أضف تعليمات العمل والصور والملفات PDF والفيديوهات، وحدد عنصراً أو أكثر لإرساله مباشرة عبر واتساب.
                 </div>
               </div>
@@ -3817,9 +3858,9 @@ function renderMedia(){
       let clientName = clientObj ? clientObj.client : folderData.clientName;
       let clientPhone = clientObj ? clientObj.phone : '';
 
-      html += `<div style="background:#fff; border:2px solid var(--border); border-radius:14px; padding:16px; box-shadow:0 4px 6px rgba(0,0,0,0.03);">  
+      html += `<div style="background:#fff; border:2px solid var(--border); border-radius:16px; padding:16px; box-shadow:0 4px 6px rgba(0,0,0,0.03);">  
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--primary-light); padding-bottom:8px; margin-bottom:12px; flex-wrap:wrap; gap:8px;">  
-          <div><h4 style="color:var(--primary-dark); font-size:1.05rem; margin:0;"><i class="fa-solid fa-folder-open" style="color:var(--primary-teal);"></i> ${fullCode} - ${clientName}</h4>  
+          <div><h4 style="color:#0C4A6E; font-size:1.05rem; margin:0;"><i class="fa-solid fa-folder-open" style="color:var(--accent-orange);"></i> ${fullCode} - ${clientName}</h4>  
           <small style="color:var(--muted);">${clientPhone || '-'} | ${folderData.items.length}</small></div>  
           <span class="badge run">${fullCode}</span>  
         </div>  
@@ -3831,7 +3872,7 @@ function renderMedia(){
         let safeDesc = m.desc.replace(/'/g, "\\'");
         let adminButtons = isAdm ? `<button class="act edit" style="flex:1;" onclick="editMedia(${m.id}, '${safeDesc}')">${tText('editWord')}</button><button class="act del" style="flex:1;" onclick="deleteMedia(${m.id})">${tText('deleteWord')}</button>` : '';
 
-        html += `<div style="background:#f8fafb; border:1px solid var(--border); border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px;">  
+        html += `<div style="background:#f8fafb; border:2px solid var(--border); border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:6px;">  
           <div style="width:100%; height:140px; background:#000; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center;">  
             ${isVideo ? `<video src="${blobUrl}" controls style="width:100%; height:100%; object-fit:cover;"></video>` : `<img src="${blobUrl}" style="width:100%; height:100%; object-fit:cover;">`}  
           </div>  
@@ -4136,11 +4177,11 @@ function printAllSalesReport(){
   });
   let w = window.open('', '_blank', 'width=850,height=750');
   if(!w) return;
-  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير المبيعات الكامل</title></head>  
+  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير المبيعات الشامل</title></head>  
     <body style="font-family:Tahoma;padding:24px;color:#1e293b;">  
       <div style="max-width:780px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:22px;">  
-        <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 - السجل الشامل للمبيعات</h2>  
-        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:16px;">كافة العمليات المسجلة مرتبة بالتاريخ (العدد الإجمالي: ${sortedAll.length} عملية)</p>  
+        <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 - التقرير الشامل</h2>  
+        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:16px;">إجمالي العملاء: ${sortedAll.length} عميل</p>  
         <table style="width:100%;border-collapse:collapse;margin-bottom:18px;font-size:0.9rem;">  
           <thead><tr style="background:#e6f4f5;color:#0f766e;"><th style="padding:8px;border:1px solid #bae6fd;">#</th><th style="padding:8px;border:1px solid #bae6fd;">INQ</th><th style="padding:8px;border:1px solid #bae6fd;">العميل</th><th style="padding:8px;border:1px solid #bae6fd;">التاريخ</th><th style="padding:8px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:8px;border:1px solid #bae6fd;">الدفع</th><th style="padding:8px;border:1px solid #bae6fd;text-align:left;">المبلغ</th></tr></thead>  
           <tbody>${rowsHtml}</tbody>  
@@ -4149,47 +4190,8 @@ function printAllSalesReport(){
           <div>إجمالي المحصل كاش: ${cashAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
           <div>إجمالي المحصل شبكة / تحويل: ${cardAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
         </div>
-        <h3 style="text-align:left;background:#e6f4f5;padding:10px;border-radius:8px;color:#0f766e;">إجمالي المبيعات الكلي: ${totalAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
+        <h3 style="text-align:left;background:#e6f4f5;padding:10px;border-radius:8px;color:#0f766e;">إجمالي مبيعات النظام بالكامل: ${totalAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
         <div style="margin-top:30px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0f766e;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
-      </div>  
-    </body></html>`);  
-  w.document.close();  
-  w.focus();  
-  setTimeout(function(){ w.print(); w.close(); }, 400);  
-}
-
-function printInvoice(i){
-  salesData = getSharedSales();
-  let s = salesData[i];
-  if(!s) return;
-  let rowsPrint = '';
-  if (s.servicesObj) {
-    let so = s.servicesObj;
-    if(so.duct > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">تنظيف دكت</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.duct}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceDuct).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.duct * so.priceDuct).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-    if(so.split > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">تنظيف مكيف اسبلت</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.split}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceSplit).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.split * so.priceSplit).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-    if(so.filter > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">صيانة فلاتر</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.filter}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.filter * so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-    if(so.machine > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">غسيل ماكينة / وحدة</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.machine}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.machine * so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-  }
-  if(!rowsPrint) rowsPrint = `<tr><td style="padding:10px;">${formatServicesText(s)}</td><td style="padding:10px;text-align:center;">-</td><td style="padding:10px;text-align:center;">-</td><td style="padding:10px;text-align:left;font-weight:bold;">${Number(s.cost).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-
-  let w = window.open('','_blank','width=700,height=650');
-  if(!w) return;
-  w.document.write(`<html lang="ar" dir="rtl"><head><title>فاتورة عميل INQ: ${s.code}</title></head>  
-    <body style="font-family:Tahoma;padding:30px;color:#1e293b;">  
-      <div style="border:2px solid #0f766e;border-radius:12px;padding:25px;">  
-        <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>  
-        <p style="text-align:center;color:#64748b;font-weight:bold;margin-bottom:20px;">فاتورة / إشعار خدمة صيانة وتنظيف مكيفات</p>  
-        <div style="background:#e6f4f5;padding:12px;border-radius:8px;margin-bottom:20px;font-weight:bold;color:#0f766e;">  
-          <div>اسم العميل: ${s.client}</div>  
-          <div>كود العملية: INQ: ${s.code}</div>  
-          <div>الجوال: ${s.phone || '-'}</div>  
-          <div>التاريخ: ${s.date}</div>  
-        </div>  
-        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">  
-          <thead><tr style="background:#0f766e;color:#fff;"><th style="padding:10px;text-align:right;">الخدمة المقدمة</th><th style="padding:10px;text-align:center;">العدد</th><th style="padding:10px;text-align:center;">السعر</th><th style="padding:10px;text-align:left;">الإجمالي الفرعي</th></tr></thead>  
-          <tbody>${rowsPrint}</tbody>  
-        </table>  
-        <h3 style="text-align:left;background:#e6f4f5;padding:12px;border-radius:8px;color:#0f766e;">الإجمالي النهائي المستحق: ${Number(s.cost).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال [${s.payMethod}]</h3>  
       </div>  
     </body></html>`);  
   w.document.close();  
@@ -4199,68 +4201,78 @@ function printInvoice(i){
 
 let chartInstance = null;
 let currentChartType = 'bar';
-
-function switchChartType(type) {
+function switchChartType(type){
   currentChartType = type;
   if ($('btnBar')) $('btnBar').classList.toggle('active', type === 'bar');
   if ($('btnLine')) $('btnLine').classList.toggle('active', type === 'line');
   renderChart(type);
 }
 
-function renderChart(type = currentChartType){
+function renderChart(type){
   salesData = getSharedSales();
-  let map = {};
-  salesData.forEach(s=>{
-    let m = (s.date||'').slice(0,7);
-    if(m) map[m] = (map[m]||0) + (Number(s.cost)||0);
+  let monthly = {};
+  salesData.forEach(s => {
+    let m = s.date ? s.date.slice(0,7) : 'غير محدد';
+    monthly[m] = (monthly[m] || 0) + (Number(s.cost) || 0);
   });
-  let labels = Object.keys(map).sort();
-  let values = labels.map(l=>map[l]);
+  let labels = Object.keys(monthly).sort();
+  let values = labels.map(k => monthly[k]);
   if(chartInstance) chartInstance.destroy();
-  const canvasEl = $('monthlyChart');
-  if(!canvasEl) return;
-  const ctx = canvasEl.getContext('2d');
+  const ctx = $('monthlyChart').getContext('2d');
 
-  const cur = tText('currencyWord');
-  const isLine = type === 'line';
+  let barFill = '#0C4A6E';
+  let lineBorder = '#F97316';
+  let lineBg = 'rgba(249, 115, 22, 0.16)';
+
+  if (type === 'bar' && ctx) {
+    const grad = ctx.createLinearGradient(0, 0, 0, 360);
+    grad.addColorStop(0, '#0C4A6E');
+    grad.addColorStop(1, '#F97316');
+    barFill = grad;
+  }
 
   chartInstance = new Chart(ctx, {
-    type: isLine ? 'line' : 'bar',
+    type: type,
     data: {
-      labels: labels.length ? labels : ['لا توجد بيانات'],
+      labels: labels.length ? labels : [tText('noDataText')],
       datasets: [{
-        label: cur,
+        label: tText('st1Title'),
         data: values.length ? values : [0],
-        backgroundColor: isLine ? 'rgba(20, 147, 153, 0.14)' : '#149399',
-        hoverBackgroundColor: '#0f766e',
-        borderColor: '#0f766e',
-        borderWidth: isLine ? 3 : 0,
-        borderRadius: isLine ? 0 : 12,
+        backgroundColor: type === 'bar' ? barFill : lineBg,
+        borderColor: type === 'bar' ? '#082F49' : lineBorder,
+        borderWidth: type === 'bar' ? 0 : 3,
+        borderRadius: type === 'bar' ? { topLeft: 999, topRight: 999, bottomLeft: 999, bottomRight: 999 } : 0,
         borderSkipped: false,
-        maxBarThickness: 54,
+        maxBarThickness: 38,
+        barPercentage: 0.62,
+        categoryPercentage: 0.72,
+        fill: type === 'line',
         tension: 0.35,
-        fill: isLine,
-        pointRadius: isLine ? 5 : 0,
-        pointBackgroundColor: '#0f766e'
+        pointRadius: type === 'line' ? 5 : 0,
+        pointBackgroundColor: '#F97316'
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: '#0f172a',
-          padding: 12,
-          cornerRadius: 10,
-          titleFont: { size: 12, weight: 'bold' },
-          bodyFont: { size: 13, weight: 'bold' },
-          callbacks: {
-            label: function(context) {
-              const v = Number(context.parsed.y || 0);
-              return `${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`;
-            }
+        legend: {
+          display: true,
+          position: 'top',
+          align: 'end',
+          labels: {
+            color: '#0C4A6E',
+            font: { family: 'Cairo, sans-serif', size: 12, weight: 'bold' },
+            usePointStyle: true,
+            pointStyle: 'circle'
           }
+        },
+        tooltip: {
+          backgroundColor: '#082F49',
+          titleColor: '#ffffff',
+          bodyColor: '#FDBA74',
+          padding: 10,
+          cornerRadius: 10
         }
       },
       scales: {
@@ -4268,21 +4280,19 @@ function renderChart(type = currentChartType){
           grid: { display: false },
           border: { display: false },
           ticks: {
-            color: '#64748b',
-            font: { size: 12, weight: '700' },
-            padding: 8
+            color: '#334155',
+            font: { family: 'Cairo, sans-serif', size: 12, weight: 'bold' }
           }
         },
         y: {
           beginAtZero: true,
-          grid: { color: '#eef4f6', lineWidth: 1 },
           border: { display: false, dash: [4, 4] },
+          grid: { color: '#E2E8F0', tickLength: 0 },
           ticks: {
-            color: '#64748b',
-            font: { size: 12, weight: '600' },
-            padding: 10,
+            color: '#334155',
+            font: { family: 'Cairo, sans-serif', size: 11, weight: 'bold' },
             callback: function(value) {
-              return Number(value).toLocaleString('en-US');
+              return value >= 1000 ? (value / 1000) + 'k' : value;
             }
           }
         }
@@ -4290,6 +4300,36 @@ function renderChart(type = currentChartType){
     }
   });
 }
+
+function printInvoice(i){
+  salesData = getSharedSales();
+  let s = salesData[i];
+  let servText = formatServicesText(s);
+  let w = window.open('', '_blank', 'width=800,height=700');
+  if(!w) return;
+  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة عميل - ${s.client}</title></head>  
+    <body style="font-family:Tahoma;padding:30px;color:#1e293b;">  
+      <div style="max-width:650px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:25px;">  
+        <h2 style="text-align:center;color:#0f766e;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>  
+        <p style="text-align:center;font-weight:bold;color:#64748b;">إشعار إنجاز صيانة وفاتورة عميل</p><hr style="border-color:#bae6fd;margin:15px 0;">  
+        <table style="width:100%;border-collapse:collapse;">  
+          <tr><td style="padding:10px;border:1px solid #bae6fd;background:#e6f4f5;"><b>رقم INQ</b></td><td style="padding:10px;border:1px solid #bae6fd;"><b>INQ: ${s.code}</b></td></tr>  
+          <tr><td style="padding:10px;border:1px solid #bae6fd;background:#e6f4f5;"><b>اسم العميل</b></td><td style="padding:10px;border:1px solid #bae6fd;">${s.client}</td></tr>  
+          <tr><td style="padding:10px;border:1px solid #bae6fd;background:#e6f4f5;"><b>رقم الجوال</b></td><td style="padding:10px;border:1px solid #bae6fd;">${s.phone||'-'}</td></tr>  
+          <tr><td style="padding:10px;border:1px solid #bae6fd;background:#e6f4f5;"><b>الخدمات والأعداد والأسعار</b></td><td style="padding:10px;border:1px solid #bae6fd;">${servText}</td></tr>  
+          <tr><td style="padding:10px;border:1px solid #bae6fd;background:#e6f4f5;"><b>حالة الخدمة</b></td><td style="padding:10px;border:1px solid #bae6fd;">${s.status}</td></tr>  
+          <tr><td style="padding:10px;border:1px solid #bae6fd;background:#e6f4f5;"><b>طريقة الدفع</b></td><td style="padding:10px;border:1px solid #bae6fd;">${s.payMethod}</td></tr>  
+          <tr><td style="padding:10px;border:1px solid #bae6fd;background:#e6f4f5;"><b>التاريخ</b></td><td style="padding:10px;border:1px solid #bae6fd;">${s.date}</td></tr>  
+        </table>  
+        <h3 style="text-align:left;background:#e6f4f5;padding:12px;border-radius:8px;margin-top:20px;color:#0f766e;">إجمالي التكلفة: ${(Number(s.cost)||0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
+        <div style="margin-top:35px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0f766e;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
+      </div>  
+    </body></html>`);  
+  w.document.close();  
+  w.focus();  
+  setTimeout(function(){ w.print(); w.close(); }, 400);  
+}
 </script>
 </body>
 </html>
+```
