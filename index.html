@@ -22,6 +22,8 @@
   --text-main: #0f172a;
   --muted: #64748b;
   --border: #dce8eb;
+  --topbar-height: 62px;
+  --sidebar-width: 228px;
   --shadow-sm: 0 2px 8px rgba(15, 118, 110, 0.04);
   --shadow-md: 0 6px 20px rgba(15, 118, 110, 0.07);
 }
@@ -29,98 +31,121 @@
 html,body{max-width:100vw;overflow-x:hidden;}
 body{background:var(--bg);color:var(--text-main);line-height:1.6;}
 
-/* هيكل التطبيق الرئيسي (قائمة جانبية + منطقة المحتوى) */
+/* الشريط العلوي المتصل بالعرض الكامل كمساحة بنر علوية */
+header.modern-topbar {
+  background: var(--topbar-bg);
+  border-bottom: 1.5px solid var(--border);
+  min-height: var(--topbar-height);
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+
+/* هيكل التطبيق الرئيسي أسفل البنر العلوي */
 .app-layout {
   display: flex;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--topbar-height));
   width: 100%;
   align-items: stretch;
 }
 
-/* القائمة الجانبية الثابتة على سطح المكتب والمنبثقة على الجوال */
+/* القائمة الجانبية المعدلة المقاس والمنقولة للأسفل لتتوازى مع عمود العملاء والمبيعات */
 nav#sideDrawer {
-  width: 270px;
+  width: var(--sidebar-width);
   flex-shrink: 0;
   background: var(--sidebar-bg);
   border-left: 1.5px solid var(--border);
+  border-top: 3px solid var(--primary-teal);
+  border-top-right-radius: 14px;
   display: flex;
   flex-direction: column;
   position: sticky;
-  top: 0;
-  height: 100vh;
-  z-index: 999;
+  top: var(--topbar-height);
+  height: calc(100vh - var(--topbar-height));
+  z-index: 30;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: -4px 0 18px rgba(15, 118, 110, 0.03);
+  box-shadow: -4px 4px 18px rgba(15, 118, 110, 0.04);
+  margin-top: 10px;
 }
 html[dir="ltr"] nav#sideDrawer {
   border-left: none;
   border-right: 1.5px solid var(--border);
-  box-shadow: 4px 0 18px rgba(15, 118, 110, 0.03);
+  border-top-right-radius: 0;
+  border-top-left-radius: 14px;
+  box-shadow: 4px 4px 18px rgba(15, 118, 110, 0.04);
 }
 
 .sidebar-drawer-header {
-  padding: 18px 16px 14px;
+  padding: 13px 13px 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   border-bottom: 1px solid var(--border);
   background: #ffffff;
 }
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 0;
 }
 .sidebar-brand-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   background: var(--primary-light);
   border: 1px solid #bae6fd;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   color: var(--primary-teal);
   flex-shrink: 0;
 }
 .sidebar-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.3;
+  line-height: 1.25;
   min-width: 0;
 }
 .sidebar-brand-text strong {
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 900;
   color: #0f172a;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
 }
 .sidebar-brand-text span {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--muted);
   font-weight: 700;
 }
 .sidebar-close-btn {
   display: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text-main);
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 0.95rem;
   flex-shrink: 0;
 }
 
 .sidebar-section-caption {
-  padding: 12px 16px 6px;
-  font-size: 0.78rem;
+  padding: 10px 13px 5px;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--muted);
   display: flex;
@@ -131,27 +156,27 @@ html[dir="ltr"] nav#sideDrawer {
 .sidebar-nav-list {
   flex: 1;
   overflow-y: auto;
-  padding: 6px 10px 14px;
+  padding: 4px 8px 12px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .nav-btn {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 10px 12px;
+  padding: 8px 10px;
   border: 1px solid transparent;
   background: transparent;
-  border-radius: 12px;
+  border-radius: 10px;
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   cursor: pointer;
   color: #334155;
   transition: all 0.18s ease;
@@ -162,15 +187,15 @@ html[dir="ltr"] .nav-btn {
 .nav-btn::before {
   font-family: "Font Awesome 6 Free";
   font-weight: 900;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   background: #f1f5f9;
   color: #475569;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   flex-shrink: 0;
   transition: all 0.18s ease;
 }
@@ -205,10 +230,10 @@ html[dir="ltr"] .nav-btn {
 }
 
 .sidebar-drawer-footer {
-  padding: 12px 16px;
+  padding: 10px 13px;
   background: #f8fbfc;
   border-top: 1px solid var(--border);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--muted);
   display: flex;
@@ -223,21 +248,6 @@ html[dir="ltr"] .nav-btn {
   max-width: 100%;
   display: flex;
   flex-direction: column;
-}
-
-/* الشريط العلوي العصري */
-header.modern-topbar {
-  background: var(--topbar-bg);
-  border-bottom: 1.5px solid var(--border);
-  padding: 10px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  position: sticky;
-  top: 0;
-  z-index: 30;
 }
 
 .topbar-right-group {
@@ -264,7 +274,7 @@ header.modern-topbar {
 }
 
 .online-status-badge {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid #cce3e6;
   border-radius: 12px;
   padding: 5px 12px;
@@ -355,10 +365,8 @@ header.modern-topbar {
 
 /* شريط عنوان لوحة التحكم والبحث السريع */
 .dashboard-subheader {
-  padding: 14px 18px 4px;
-  max-width: 1380px;
+  padding: 12px 16px 4px;
   width: 100%;
-  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -376,23 +384,23 @@ header.modern-topbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 900;
   color: #0f172a;
 }
 .subheader-main-row i {
   color: var(--primary-teal);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 .subheader-sub-text {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--muted);
 }
 
 .subheader-quick-search {
   position: relative;
-  width: 250px;
+  width: 245px;
   max-width: 100%;
 }
 .subheader-quick-search input {
@@ -415,7 +423,7 @@ header.modern-topbar {
 }
 
 /* صفحات التطبيق */
-.page{display:none;padding:12px 18px 28px;max-width:1380px;width:100%;margin:0 auto}
+.page{display:none;padding:10px 16px 28px;width:100%;max-width:100%;}
 .page.active{display:block;animation:fadePageIn 0.22s ease}
 @keyframes fadePageIn {
   from { opacity: 0.4; transform: translateY(4px); }
@@ -490,7 +498,7 @@ html[dir="ltr"] .banner {
   border: 1.5px solid var(--border);
   border-left: 4px solid var(--primary-teal);
   border-radius: 16px;
-  padding: 16px 20px;
+  padding: 15px 18px;
   margin-bottom: 14px;
   display: flex;
   align-items: center;
@@ -510,14 +518,14 @@ html[dir="ltr"] .banner {
   color: var(--muted);
 }
 .hero-kpi-value {
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   font-weight: 900;
   color: #0f172a;
   letter-spacing: -0.4px;
 }
 .hero-kpi-sparkline {
-  width: 165px;
-  height: 48px;
+  width: 160px;
+  height: 46px;
 }
 .hero-kpi-sparkline svg {
   width: 100%;
@@ -527,10 +535,13 @@ html[dir="ltr"] .banner {
 
 .stats{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+  grid-template-columns:repeat(3, minmax(0, 1fr));
   gap:12px;
   margin-bottom:16px;
   align-items:stretch;
+}
+@media(max-width:760px){
+  .stats{grid-template-columns:1fr;}
 }
 .stat{
   background:#ffffff;
@@ -577,7 +588,7 @@ html[dir="ltr"] .banner {
 /* شبكة الأعمدة المتساوية الارتفاع من الأسفل */
 .grid{
   display:grid;
-  grid-template-columns:minmax(0, 1.15fr) minmax(0, 1.55fr);
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1.35fr);
   gap:16px;
   align-items:stretch;
 }
@@ -999,7 +1010,7 @@ tbody tr:hover{background:#f8fbfc;}
   margin-top: auto;
 }
 
-/* خلفية معتمة عند فتح القائمة الجانبية على الجوال */
+/* خلفية معتمة عند فتح القائمة الجانبية على الجوال والتابلت */
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
@@ -1028,8 +1039,13 @@ tbody tr:hover{background:#f8fbfc;}
     top: 0;
     bottom: 0;
     right: 0;
-    width: 275px;
+    margin-top: 0;
+    border-top: none;
+    border-top-right-radius: 0;
+    height: 100vh;
+    width: 265px;
     max-width: 84vw;
+    z-index: 999;
     transform: translateX(105%);
     box-shadow: -10px 0 35px rgba(15, 118, 110, 0.22);
   }
@@ -1176,749 +1192,750 @@ display: none;
 
 <!-- المحتوى الأصلي للتطبيق -->
 <div id="appContainer" style="display: block;">
-<div class="app-layout">
 
-  <!-- خلفية التعتيم للقائمة الجانبية على الجوال -->
-  <div class="sidebar-backdrop no-print" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+  <!-- الشريط العلوي الحديث (البنر العلوي بعرض الشاشة بالكامل) -->
+  <header class="modern-topbar">
+    <div class="topbar-right-group">
+      <button type="button" class="mobile-menu-btn no-print" onclick="toggleSidebar()" title="القائمة">
+        <i class="fa-solid fa-bars"></i>
+      </button>
 
-  <!-- القائمة الجانبية (Sidebar) -->
-  <nav id="sideDrawer" class="no-print" aria-label="لوحة التحكم">
-    <div class="sidebar-drawer-header">
-      <div class="sidebar-brand">
-        <div class="sidebar-brand-icon">
-          <i class="fa-solid fa-snowflake"></i>
+      <div class="online-status-badge">
+        <div>
+          <span id="txtLoginLabel">دخول :</span> ESLAM MARZOUK
+          <span style="display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; background:var(--primary-teal); color:#fff; border-radius:50%; font-size:10px; margin-right:4px;" title="حساب موثق">✓</span>
         </div>
-        <div class="sidebar-brand-text">
-          <strong>TECHNICAL_24</strong>
-          <span id="drawerDeptSubtitle">قسم المكيف SP3</span>
-        </div>
+        <div id="txtSupervisorRole" style="font-size:0.75rem; color:var(--muted); font-weight:700;">مشرف القسم</div>
       </div>
-      <button type="button" class="sidebar-close-btn" onclick="closeSidebar()" title="إغلاق القائمة">
-        <i class="fa-solid fa-xmark"></i>
+
+      <div class="topbar-van-badge" aria-label="شعار سيارة TECHNICAL_24">
+        <svg viewBox="0 0 210 78" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="18" width="44" height="6" rx="3" fill="#149399"/>
+          <rect x="0" y="31" width="48" height="6" rx="3" fill="#149399"/>
+          <rect x="8" y="44" width="40" height="6" rx="3" fill="#149399"/>
+          <path d="M54 10 H142 V36 H156 L176 20 L198 40 V56 H184 A18 18 0 0 0 148 56 H92 A18 18 0 0 0 56 56 H42 V48 H54 Z" fill="#0f766e"/>
+          <polygon points="158,25 174,25 188,38 158,38" fill="#ffffff"/>
+          <text x="102" y="46" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="11.5">TECHNICAL_24</text>
+          <circle cx="74" cy="57" r="14" fill="#0f766e"/>
+          <circle cx="74" cy="57" r="6.5" fill="#ffffff"/>
+          <circle cx="166" cy="57" r="14" fill="#0f766e"/>
+          <circle cx="166" cy="57" r="6.5" fill="#ffffff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="topbar-left-group">
+      <div class="live-clock" id="liveClockDisplay">
+        <i class="fa-regular fa-clock"></i> <span id="clockText">12:00:00 ص</span>
+      </div>
+      <div class="status-dot-pill" title="النظام متصل">
+        <span class="dot-green"></span>
+        <span class="dot-gray"></span>
+      </div>
+      <span id="userRoleBadge" style="display:none;"></span>
+      <button class="logout-icon-btn no-print" onclick="logout()" title="تسجيل خروج">
+        <i class="fa-solid fa-right-from-bracket"></i>
       </button>
     </div>
+  </header>
 
-    <div class="sidebar-section-caption">
-      <span id="sidebarMainMenuTitle">القائمة الرئيسية</span>
-      <span style="color:var(--primary-teal);">SP3</span>
-    </div>
+  <div class="app-layout">
 
-    <div class="sidebar-nav-list">
-      <button class="nav-btn active" onclick="goPage('p1',this)" id="nav1">1. العملاء والمبيعات</button>
-      <button class="nav-btn" onclick="goPage('p2',this)" id="nav2">2. البحث</button>
-      <button class="nav-btn" onclick="goPage('p3',this)" id="nav3">3. التقارير الشهرية</button>
-      <button class="nav-btn" onclick="goPage('p4',this)" id="nav4">4. الصيانة الدورية</button>
-      <button class="nav-btn" onclick="goPage('p9',this)" id="nav5">5. ارشادات القسم</button>
-      <button class="nav-btn" onclick="goPage('p6',this)" id="nav6">6. أرشيف صور العملاء</button>
-      <button class="nav-btn" onclick="goPage('p7',this)" id="nav7">7. مصروفات قسم SP3</button>
-      <button class="nav-btn" onclick="goPage('p8',this)" id="nav8">8. معاينة</button>
-      <button class="nav-btn" onclick="goPage('p5',this)" id="nav9">9. الإعدادات والنسخ</button>
-    </div>
+    <!-- خلفية التعتيم للقائمة الجانبية على الجوال والتابلت -->
+    <div class="sidebar-backdrop no-print" id="sidebarBackdrop" onclick="closeSidebar()"></div>
 
-    <div class="sidebar-drawer-footer">
-      <span id="drawerSystemFooter"><i class="fa-solid fa-shield-halved" style="color:var(--primary-teal);"></i> نظام الإدارة الموحد</span>
-      <span>SP3</span>
-    </div>
-  </nav>
-
-  <!-- منطقة العمل الرئيسية -->
-  <div class="main-workspace">
-
-    <!-- الشريط العلوي الحديث -->
-    <header class="modern-topbar">
-      <div class="topbar-right-group">
-        <button type="button" class="mobile-menu-btn no-print" onclick="toggleSidebar()" title="القائمة">
-          <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <div class="online-status-badge">
-          <div>
-            <span id="txtLoginLabel">دخول :</span> ESLAM MARZOUK
-            <span style="display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; background:var(--primary-teal); color:#fff; border-radius:50%; font-size:10px; margin-right:4px;" title="حساب موثق">✓</span>
+    <!-- القائمة الجانبية (Sidebar) معدلة المقاس والمنقولة لتتوازى مع عمود العملاء والمبيعات -->
+    <nav id="sideDrawer" class="no-print" aria-label="لوحة التحكم">
+      <div class="sidebar-drawer-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-icon">
+            <i class="fa-solid fa-snowflake"></i>
           </div>
-          <div id="txtSupervisorRole" style="font-size:0.75rem; color:var(--muted); font-weight:700;">مشرف القسم</div>
+          <div class="sidebar-brand-text">
+            <strong>TECHNICAL_24</strong>
+            <span id="drawerDeptSubtitle">قسم المكيف SP3</span>
+          </div>
         </div>
-
-        <div class="topbar-van-badge" aria-label="شعار سيارة TECHNICAL_24">
-          <svg viewBox="0 0 210 78" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="18" width="44" height="6" rx="3" fill="#149399"/>
-            <rect x="0" y="31" width="48" height="6" rx="3" fill="#149399"/>
-            <rect x="8" y="44" width="40" height="6" rx="3" fill="#149399"/>
-            <path d="M54 10 H142 V36 H156 L176 20 L198 40 V56 H184 A18 18 0 0 0 148 56 H92 A18 18 0 0 0 56 56 H42 V48 H54 Z" fill="#0f766e"/>
-            <polygon points="158,25 174,25 188,38 158,38" fill="#ffffff"/>
-            <text x="102" y="46" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="11.5">TECHNICAL_24</text>
-            <circle cx="74" cy="57" r="14" fill="#0f766e"/>
-            <circle cx="74" cy="57" r="6.5" fill="#ffffff"/>
-            <circle cx="166" cy="57" r="14" fill="#0f766e"/>
-            <circle cx="166" cy="57" r="6.5" fill="#ffffff"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="topbar-left-group">
-        <div class="live-clock" id="liveClockDisplay">
-          <i class="fa-regular fa-clock"></i> <span id="clockText">12:00:00 ص</span>
-        </div>
-        <div class="status-dot-pill" title="النظام متصل">
-          <span class="dot-green"></span>
-          <span class="dot-gray"></span>
-        </div>
-        <span id="userRoleBadge" style="display:none;"></span>
-        <button class="logout-icon-btn no-print" onclick="logout()" title="تسجيل خروج">
-          <i class="fa-solid fa-right-from-bracket"></i>
-        </button>
-      </div>
-    </header>
-
-    <!-- ترويسة لوحة التحكم والبحث السريع -->
-    <div class="dashboard-subheader no-print">
-      <div class="subheader-title-box">
-        <div class="subheader-main-row">
-          <i class="fa-solid fa-sliders"></i>
-          <span id="controlPanelBtnLabel">لوحة التحكم</span>
-        </div>
-        <div class="subheader-sub-text" id="activePageIndicator">1. العملاء والمبيعات</div>
-      </div>
-
-      <div class="subheader-quick-search">
-        <input type="text" id="globalQuickSearch" placeholder="بحث سريع بالاسم أو INQ..." oninput="quickJumpSearch(this.value)">
-        <i class="fa-solid fa-magnifying-glass"></i>
-      </div>
-    </div>
-
-    <!-- صفحة 1: العملاء والمبيعات -->
-    <section id="p1" class="page active">
-      <div class="section-action-bar">
-        <div class="section-action-title" id="banner1">العملاء والمبيعات</div>
-        <button type="button" class="btn-new-client-pill no-print" onclick="focusNewClientForm()">
-          <i class="fa-solid fa-plus"></i>
-          <span id="btnQuickNewClient">عميل جديد</span>
+        <button type="button" class="sidebar-close-btn" onclick="closeSidebar()" title="إغلاق القائمة">
+          <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- بطاقة إجمالي المبيعات البارزة مع خط الأداء -->
-      <div class="hero-kpi-card">
-        <div class="hero-kpi-info">
-          <span class="hero-kpi-label" id="st1Title">إجمالي المبيعات (الكل)</span>
-          <b class="hero-kpi-value" id="sTotal">0.00 ريال</b>
+      <div class="sidebar-section-caption">
+        <span id="sidebarMainMenuTitle">القائمة الرئيسية</span>
+        <span style="color:var(--primary-teal);">SP3</span>
+      </div>
+
+      <div class="sidebar-nav-list">
+        <button class="nav-btn active" onclick="goPage('p1',this)" id="nav1">1. العملاء والمبيعات</button>
+        <button class="nav-btn" onclick="goPage('p2',this)" id="nav2">2. البحث</button>
+        <button class="nav-btn" onclick="goPage('p3',this)" id="nav3">3. التقارير الشهرية</button>
+        <button class="nav-btn" onclick="goPage('p4',this)" id="nav4">4. الصيانة الدورية</button>
+        <button class="nav-btn" onclick="goPage('p9',this)" id="nav5">5. ارشادات القسم</button>
+        <button class="nav-btn" onclick="goPage('p6',this)" id="nav6">6. أرشيف صور العملاء</button>
+        <button class="nav-btn" onclick="goPage('p7',this)" id="nav7">7. مصروفات قسم SP3</button>
+        <button class="nav-btn" onclick="goPage('p8',this)" id="nav8">8. معاينة</button>
+        <button class="nav-btn" onclick="goPage('p5',this)" id="nav9">9. الإعدادات والنسخ</button>
+      </div>
+
+      <div class="sidebar-drawer-footer">
+        <span id="drawerSystemFooter"><i class="fa-solid fa-shield-halved" style="color:var(--primary-teal);"></i> نظام الإدارة الموحد</span>
+        <span>SP3</span>
+      </div>
+    </nav>
+
+    <!-- منطقة العمل الرئيسية -->
+    <div class="main-workspace">
+
+      <!-- ترويسة لوحة التحكم والبحث السريع -->
+      <div class="dashboard-subheader no-print">
+        <div class="subheader-title-box">
+          <div class="subheader-main-row">
+            <i class="fa-solid fa-sliders"></i>
+            <span id="controlPanelBtnLabel">لوحة التحكم</span>
+          </div>
+          <div class="subheader-sub-text" id="activePageIndicator">1. العملاء والمبيعات</div>
         </div>
-        <div class="hero-kpi-sparkline" aria-hidden="true">
-          <svg viewBox="0 0 180 54">
-            <defs>
-              <linearGradient id="tealSparkGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#149399" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#149399" stop-opacity="0.0"/>
-              </linearGradient>
-            </defs>
-            <path d="M4,46 L42,32 L78,38 L116,20 L146,27 L176,8 L176,52 L4,52 Z" fill="url(#tealSparkGrad)"/>
-            <polyline fill="none" stroke="#149399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="4,46 42,32 78,38 116,20 146,27 176,8"/>
-          </svg>
+
+        <div class="subheader-quick-search">
+          <input type="text" id="globalQuickSearch" placeholder="بحث سريع بالاسم أو INQ..." oninput="quickJumpSearch(this.value)">
+          <i class="fa-solid fa-magnifying-glass"></i>
         </div>
       </div>
 
-      <!-- بطاقات المؤشرات الفرعية -->
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-top-row">
-            <span id="st2Title">المحصل كاش</span>
-            <div class="stat-icon-badge"><i class="fa-solid fa-money-bill-wave"></i></div>
-          </div>
-          <b id="sCash">0.00 ريال</b>
+      <!-- صفحة 1: العملاء والمبيعات -->
+      <section id="p1" class="page active">
+        <div class="section-action-bar">
+          <div class="section-action-title" id="banner1">العملاء والمبيعات</div>
+          <button type="button" class="btn-new-client-pill no-print" onclick="focusNewClientForm()">
+            <i class="fa-solid fa-plus"></i>
+            <span id="btnQuickNewClient">عميل جديد</span>
+          </button>
         </div>
-        <div class="stat">
-          <div class="stat-top-row">
-            <span id="st3Title">المحصل شبكة / تحويل</span>
-            <div class="stat-icon-badge"><i class="fa-solid fa-credit-card"></i></div>
-          </div>
-          <b id="sCard">0.00 ريال</b>
-        </div>
-        <div class="stat">
-          <div class="stat-top-row">
-            <span id="st4Title">عدد العملاء</span>
-            <div class="stat-icon-badge"><i class="fa-solid fa-users"></i></div>
-          </div>
-          <b id="sCount">0</b>
-        </div>
-      </div>
 
-      <div class="grid">
-        <div class="card" id="formCardContainer">
-          <h3 id="formTitle">تسجيل عميل جديد</h3>
-          <form id="serviceForm">
-            <input type="hidden" id="editIndex" value="-1">
-            <div style="display: flex; gap: 8px; align-items: center; margin-top: 6px;">
-              <span style="background: var(--primary-light); color: var(--primary-dark); padding: 10px 14px; border-radius: 10px; font-weight: 800; border: 1px solid var(--border); font-size: 0.9rem; flex-shrink: 0;">INQ</span>
-              <input type="tel" inputmode="numeric" id="clientCode" required placeholder="رقم الطلب" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        <!-- بطاقة إجمالي المبيعات البارزة مع خط الأداء -->
+        <div class="hero-kpi-card">
+          <div class="hero-kpi-info">
+            <span class="hero-kpi-label" id="st1Title">إجمالي المبيعات (الكل)</span>
+            <b class="hero-kpi-value" id="sTotal">0.00 ريال</b>
+          </div>
+          <div class="hero-kpi-sparkline" aria-hidden="true">
+            <svg viewBox="0 0 180 54">
+              <defs>
+                <linearGradient id="tealSparkGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#149399" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#149399" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path d="M4,46 L42,32 L78,38 L116,20 L146,27 L176,8 L176,52 L4,52 Z" fill="url(#tealSparkGrad)"/>
+              <polyline fill="none" stroke="#149399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="4,46 42,32 78,38 116,20 146,27 176,8"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- بطاقات المؤشرات الفرعية -->
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-top-row">
+              <span id="st2Title">المحصل كاش</span>
+              <div class="stat-icon-badge"><i class="fa-solid fa-money-bill-wave"></i></div>
             </div>
-            <label id="lblName">اسم العميل</label><input id="clientName" required placeholder="">
-            <label id="lblPhone">رقم الجوال</label><input type="tel" inputmode="numeric" pattern="[0-9]*" id="clientPhone" required placeholder="" style="direction: ltr; text-align: right;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-              
-            <label id="lblServ">تفاصيل الخدمة</label>
-            <div class="services-grid">
-              <div class="service-item">
-                <label id="lblSrvDuct">الدكت (العدد / السعر)</label>
-                <div class="service-inputs">
-                  <input type="number" id="qtyDuct" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-                  <input type="number" id="priceDuct" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+            <b id="sCash">0.00 ريال</b>
+          </div>
+          <div class="stat">
+            <div class="stat-top-row">
+              <span id="st3Title">المحصل شبكة / تحويل</span>
+              <div class="stat-icon-badge"><i class="fa-solid fa-credit-card"></i></div>
+            </div>
+            <b id="sCard">0.00 ريال</b>
+          </div>
+          <div class="stat">
+            <div class="stat-top-row">
+              <span id="st4Title">عدد العملاء</span>
+              <div class="stat-icon-badge"><i class="fa-solid fa-users"></i></div>
+            </div>
+            <b id="sCount">0</b>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card" id="formCardContainer">
+            <h3 id="formTitle">تسجيل عميل جديد</h3>
+            <form id="serviceForm">
+              <input type="hidden" id="editIndex" value="-1">
+              <div style="display: flex; gap: 8px; align-items: center; margin-top: 6px;">
+                <span style="background: var(--primary-light); color: var(--primary-dark); padding: 10px 14px; border-radius: 10px; font-weight: 800; border: 1px solid var(--border); font-size: 0.9rem; flex-shrink: 0;">INQ</span>
+                <input type="tel" inputmode="numeric" id="clientCode" required placeholder="رقم الطلب" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+              </div>
+              <label id="lblName">اسم العميل</label><input id="clientName" required placeholder="">
+              <label id="lblPhone">رقم الجوال</label><input type="tel" inputmode="numeric" pattern="[0-9]*" id="clientPhone" required placeholder="" style="direction: ltr; text-align: right;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                
+              <label id="lblServ">تفاصيل الخدمة</label>
+              <div class="services-grid">
+                <div class="service-item">
+                  <label id="lblSrvDuct">الدكت (العدد / السعر)</label>
+                  <div class="service-inputs">
+                    <input type="number" id="qtyDuct" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
+                    <input type="number" id="priceDuct" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+                  </div>
+                </div>
+                <div class="service-item">
+                  <label id="lblSrvSplit">الاسبلت (العدد / السعر)</label>
+                  <div class="service-inputs">
+                    <input type="number" id="qtySplit" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
+                    <input type="number" id="priceSplit" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+                  </div>
+                </div>
+                <div class="service-item">
+                  <label id="lblSrvFilter">الفلتر (العدد / السعر)</label>
+                  <div class="service-inputs">
+                    <input type="number" id="qtyFilter" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
+                    <input type="number" id="priceFilter" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+                  </div>
+                </div>
+                <div class="service-item">
+                  <label id="lblSrvMachine">الماكينة (العدد / السعر)</label>
+                  <div class="service-inputs">
+                    <input type="number" id="qtyMachine" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
+                    <input type="number" id="priceMachine" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
+                  </div>
                 </div>
               </div>
-              <div class="service-item">
-                <label id="lblSrvSplit">الاسبلت (العدد / السعر)</label>
-                <div class="service-inputs">
-                  <input type="number" id="qtySplit" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-                  <input type="number" id="priceSplit" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
-                </div>
-              </div>
-              <div class="service-item">
-                <label id="lblSrvFilter">الفلتر (العدد / السعر)</label>
-                <div class="service-inputs">
-                  <input type="number" id="qtyFilter" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-                  <input type="number" id="priceFilter" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
-                </div>
-              </div>
-              <div class="service-item">
-                <label id="lblSrvMachine">الماكينة (العدد / السعر)</label>
-                <div class="service-inputs">
-                  <input type="number" id="qtyMachine" min="0" step="1" placeholder="العدد" oninput="calcTotalCost()">
-                  <input type="number" id="priceMachine" min="0" step="0.01" placeholder="السعر" oninput="calcTotalCost()">
-                </div>
-              </div>
+
+              <label id="lblStatus">حالة الخدمة</label>
+              <select id="serviceStatus"><option value="مكتمل" id="optComplete">مكتمل</option><option value="قيد التنفيذ" id="optProgress">قيد التنفيذ</option><option value="معلق" id="optPending">معلق</option></select>
+              <label id="lblPay">طريقة الدفع</label>
+              <select id="payMethod"><option value="كاش / نقدي" id="payCash">كاش / نقدي</option><option value="شبكة" id="payCard">شبكة</option><option value="تحويل بنكي" id="payTransfer">تحويل بنكي</option></select>
+              <label id="lblCost">إجمالي التكلفة</label><input type="number" id="serviceCost" step="0.01" required placeholder="">
+              <label id="lblDate">التاريخ</label><input type="date" id="serviceDate" required>
+              <button class="btn" type="submit" id="btnSave">حفظ البيانات</button>
+            </form>
+          </div>
+            
+          <div class="card">
+            <h3 id="tableTitle">سجل العملاء والمبيعات</h3>
+            <div class="table-container-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th id="thCode">INQ</th>
+                    <th id="thClient">العميل</th>
+                    <th id="thServ">الخدمات والأعداد والأسعار والحالة</th>
+                    <th id="thAmount">المبلغ</th>
+                    <th class="no-print" id="thAction">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="salesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- صفحة 2: البحث -->
+      <section id="p2" class="page">
+        <div class="banner" id="banner2">صفحة البحث الذكي</div>
+        <div class="card">
+          <h3 id="searchCardTitle">البحث والفلترة الذكية</h3>
+          <div class="search">
+            <input id="searchInput" placeholder="ابحث بالاسم، رقم الجوال، أو INQ..." oninput="filterData()">
+            <select id="filterStatus" onchange="filterData()"><option value="all" id="fAllStatus">جميع الحالات</option><option value="مكتمل" id="fOptComplete">مكتمل</option><option value="قيد التنفيذ" id="fOptProgress">قيد التنفيذ</option><option value="معلق" id="fOptPending">معلق</option></select>
+            <select id="filterPay" onchange="filterData()"><option value="all" id="fAllPay">جميع طرق الدفع</option><option value="كاش / نقدي" id="fPayCash">كاش / نقدي</option><option value="شبكة" id="fPayCard">شبكة</option><option value="تحويل بنكي" id="fPayTransfer">تحويل بنكي</option></select>
+          </div>
+          <div style="overflow-x:auto"><table>
+            <thead><tr><th id="sthCode">INQ</th><th id="sthClient">العميل</th><th id="sthPhone">الجوال</th><th id="sthServ">الخدمات والأعداد والأسعار</th><th id="sthAmount">المبلغ</th></tr></thead>
+            <tbody id="searchBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- صفحة 3: التقارير الشهرية -->
+      <section id="p3" class="page">
+        <div class="banner" id="banner3">صفحة التقارير - مبيعات الشهور والرسوم البيانية وتقارير الشهر المنفصل</div>  
+        <div class="card no-print">
+          <h3 id="repCardTitle">استخراج تقارير شهر محدد أو كافة المبيعات (Excel أو طباعة)</h3>
+          <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px;">
+              <label id="lblPickMonth">اختر الشهر والسنة المطلوبة:</label>
+              <input type="month" id="reportMonthPicker" style="padding:10px; border-radius:10px; border:1px solid var(--border);">
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn2" style="background:var(--primary-teal); color:#fff; border:none;" onclick="printSingleMonth()" id="btnPrintMonth"><i class="fa-solid fa-print"></i> <span id="btnPrintMonthText">طباعة تقرير الشهر</span></button>
+              <button class="btn2" style="background:var(--primary-dark); color:#fff; border:none;" onclick="printAllSalesReport()" id="btnPrintAll"><i class="fa-solid fa-print"></i> <span id="btnPrintAllText">طباعة الكل (إجمالي النظام)</span></button>
+            </div>
+          </div>
+        </div>  
+        <div class="pill-chart-card">
+          <div class="pill-chart-header">
+            <div>
+              <h3 class="pill-chart-title" id="chartCardTitle">مبيعات الشهور: الأداء الشهري</h3>
+              <div class="pill-chart-subtitle" id="chartSubtitleText">إجمالي المبيعات (ريال) — مرتب حسب الشهور</div>
+            </div>
+            <div class="pill-chart-actions no-print">
+              <button type="button" class="pill-action-btn active" id="btnBar" onclick="switchChartType('bar')"><i class="fa-solid fa-chart-column"></i> <span id="btnBarText">عرض أعمدة</span></button>
+              <button type="button" class="pill-action-btn" id="btnLine" onclick="switchChartType('line')"><i class="fa-solid fa-chart-line"></i> <span id="btnLineText">عرض خطوط</span></button>
+              <button type="button" class="pill-action-btn" onclick="exportDetailedExcelAll()"><i class="fa-solid fa-file-export"></i> <span id="btnExportChartText">تصدير</span></button>
+              <button type="button" class="pill-action-btn" onclick="printAllSalesReport()"><i class="fa-solid fa-print"></i> <span id="btnPrintChartText">طباعة</span></button>
+            </div>
+          </div>
+          <div class="pill-chart-canvas-wrap">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- صفحة 4: الصيانة الدورية -->
+      <section id="p4" class="page">
+        <div class="banner" id="banner4">صفحة الصيانة الدورية - العملاء اللي عدى عليهم 6 شهور أو أكثر</div>
+        <div class="card"><h3 id="maintCardTitle">تنبيهات الصيانة الدورية</h3>
+          <div style="overflow-x:auto"><table>
+            <thead><tr><th id="mthCode">INQ</th><th id="mthClient">العميل</th><th id="mthPhone">الجوال</th><th id="mthDate">آخر صيانة</th><th id="mthServ">الخدمات والأعداد</th></tr></thead>
+            <tbody id="maintBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- صفحة 5: الإعدادات والنسخ -->
+      <section id="p5" class="page">
+        <div class="banner" id="banner5">صفحة الإعدادات - الفنيين وتصدير Excel والمزامنة</div>
+        <div class="grid">
+          <div class="card">
+            <h3 id="langSettingTitle">🌐 تغيير لغة التطبيق / Language Settings</h3>
+            <label id="lblSelectLang">اختر اللغة المفضلة:</label>
+            <select id="appLangSelect" onchange="changeLanguage(this.value)" style="margin-bottom: 16px;">
+              <option value="ar">العربية (Arabic)</option>
+              <option value="en">English (الإنجليزية)</option>
+              <option value="ur">اردو (Urdu)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="fr">Français (French)</option>
+            </select>
+            <div id="adminEmpSection">
+              <h3 id="empCardTitle">الموظفين</h3>
+              <form id="empForm">
+                <input type="hidden" id="editEmpIndex" value="-1">
+                <label id="lblEmpName">اسم الموظف / اسم الدخول</label><input id="empName" required placeholder="">
+                <label id="lblEmpPass" style="margin-top:8px;">الرقم السري الخاص بالموظف</label><input type="text" id="empPass" required placeholder="">
+                <label id="lblEmpRole">المسمى الوظيفي</label><input id="empRole" required placeholder="">
+                <label id="lblEmpPhone">الجوال</label><input id="empPhone" placeholder="">
+                <button class="btn" type="submit" id="btnSaveEmp">حفظ الموظف الجديد</button>
+              </form>
             </div>
 
-            <label id="lblStatus">حالة الخدمة</label>
-            <select id="serviceStatus"><option value="مكتمل" id="optComplete">مكتمل</option><option value="قيد التنفيذ" id="optProgress">قيد التنفيذ</option><option value="معلق" id="optPending">معلق</option></select>
-            <label id="lblPay">طريقة الدفع</label>
-            <select id="payMethod"><option value="كاش / نقدي" id="payCash">كاش / نقدي</option><option value="شبكة" id="payCard">شبكة</option><option value="تحويل بنكي" id="payTransfer">تحويل بنكي</option></select>
-            <label id="lblCost">إجمالي التكلفة</label><input type="number" id="serviceCost" step="0.01" required placeholder="">
-            <label id="lblDate">التاريخ</label><input type="date" id="serviceDate" required>
-            <button class="btn" type="submit" id="btnSave">حفظ البيانات</button>
-          </form>
-        </div>
-          
-        <div class="card">
-          <h3 id="tableTitle">سجل العملاء والمبيعات</h3>
-          <div class="table-container-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th id="thCode">INQ</th>
-                  <th id="thClient">العميل</th>
-                  <th id="thServ">الخدمات والأعداد والأسعار والحالة</th>
-                  <th id="thAmount">المبلغ</th>
-                  <th class="no-print" id="thAction">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="salesBody"></tbody>
-            </table>
+            <div style="overflow-x:auto;margin-top:14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th id="ethName">الاسم</th>
+                    <th id="ethRole">الوظيفة</th>
+                    <th id="ethPhone">الجوال</th>
+                    <th id="ethAction">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="empBody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- صفحة 2: البحث -->
-    <section id="p2" class="page">
-      <div class="banner" id="banner2">صفحة البحث الذكي</div>
-      <div class="card">
-        <h3 id="searchCardTitle">البحث والفلترة الذكية</h3>
-        <div class="search">
-          <input id="searchInput" placeholder="ابحث بالاسم، رقم الجوال، أو INQ..." oninput="filterData()">
-          <select id="filterStatus" onchange="filterData()"><option value="all" id="fAllStatus">جميع الحالات</option><option value="مكتمل" id="fOptComplete">مكتمل</option><option value="قيد التنفيذ" id="fOptProgress">قيد التنفيذ</option><option value="معلق" id="fOptPending">معلق</option></select>
-          <select id="filterPay" onchange="filterData()"><option value="all" id="fAllPay">جميع طرق الدفع</option><option value="كاش / نقدي" id="fPayCash">كاش / نقدي</option><option value="شبكة" id="fPayCard">شبكة</option><option value="تحويل بنكي" id="fPayTransfer">تحويل بنكي</option></select>
-        </div>
-        <div style="overflow-x:auto"><table>
-          <thead><tr><th id="sthCode">INQ</th><th id="sthClient">العميل</th><th id="sthPhone">الجوال</th><th id="sthServ">الخدمات والأعداد والأسعار</th><th id="sthAmount">المبلغ</th></tr></thead>
-          <tbody id="searchBody"></tbody>
-        </table></div>
-      </div>
-    </section>
+          <div class="card">
+            <h3 id="backupCardTitle">تصدير التقارير والنسخ الاحتياطي</h3>
 
-    <!-- صفحة 3: التقارير الشهرية -->
-    <section id="p3" class="page">
-      <div class="banner" id="banner3">صفحة التقارير - مبيعات الشهور والرسوم البيانية وتقارير الشهر المنفصل</div>  
-      <div class="card no-print">
-        <h3 id="repCardTitle">استخراج تقارير شهر محدد أو كافة المبيعات (Excel أو طباعة)</h3>
-        <div style="display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap;">
-          <div style="flex:1; min-width:200px;">
-            <label id="lblPickMonth">اختر الشهر والسنة المطلوبة:</label>
-            <input type="month" id="reportMonthPicker" style="padding:10px; border-radius:10px; border:1px solid var(--border);">
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn2" style="background:var(--primary-teal); color:#fff; border:none;" onclick="printSingleMonth()" id="btnPrintMonth"><i class="fa-solid fa-print"></i> <span id="btnPrintMonthText">طباعة تقرير الشهر</span></button>
-            <button class="btn2" style="background:var(--primary-dark); color:#fff; border:none;" onclick="printAllSalesReport()" id="btnPrintAll"><i class="fa-solid fa-print"></i> <span id="btnPrintAllText">طباعة الكل (إجمالي النظام)</span></button>
-          </div>
-        </div>
-      </div>  
-      <div class="pill-chart-card">
-        <div class="pill-chart-header">
-          <div>
-            <h3 class="pill-chart-title" id="chartCardTitle">مبيعات الشهور: الأداء الشهري</h3>
-            <div class="pill-chart-subtitle" id="chartSubtitleText">إجمالي المبيعات (ريال) — مرتب حسب الشهور</div>
-          </div>
-          <div class="pill-chart-actions no-print">
-            <button type="button" class="pill-action-btn active" id="btnBar" onclick="switchChartType('bar')"><i class="fa-solid fa-chart-column"></i> <span id="btnBarText">عرض أعمدة</span></button>
-            <button type="button" class="pill-action-btn" id="btnLine" onclick="switchChartType('line')"><i class="fa-solid fa-chart-line"></i> <span id="btnLineText">عرض خطوط</span></button>
-            <button type="button" class="pill-action-btn" onclick="exportDetailedExcelAll()"><i class="fa-solid fa-file-export"></i> <span id="btnExportChartText">تصدير</span></button>
-            <button type="button" class="pill-action-btn" onclick="printAllSalesReport()"><i class="fa-solid fa-print"></i> <span id="btnPrintChartText">طباعة</span></button>
+            <div style="background:#f4f9fa; border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;">
+              <label id="lblExcelMonthBox" style="margin-top:0; color:var(--primary-dark);">
+                <i class="fa-solid fa-calendar-days"></i> تصدير شيت Excel مفصل لشهر محدد (أو الكل):
+              </label>
+              <input type="month" id="settingsExcelMonth" style="margin-top:6px; background:#fff;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+                <button class="btn" type="button" style="background:#059669; margin-top:0;" onclick="exportDetailedExcelByMonth()" id="btnExportMonth">
+                  <i class="fa-solid fa-file-excel"></i> <span id="btnExportMonthText">إكسيل الشهر</span>
+                </button>
+                <button class="btn" type="button" style="background:var(--primary-teal); margin-top:0;" onclick="exportDetailedExcelAll()" id="btnExportAll">
+                  <i class="fa-solid fa-table"></i> <span id="btnExportAllText">إكسيل الكل</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="pill-chart-canvas-wrap">
-          <canvas id="monthlyChart"></canvas>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- صفحة 4: الصيانة الدورية -->
-    <section id="p4" class="page">
-      <div class="banner" id="banner4">صفحة الصيانة الدورية - العملاء اللي عدى عليهم 6 شهور أو أكثر</div>
-      <div class="card"><h3 id="maintCardTitle">تنبيهات الصيانة الدورية</h3>
-        <div style="overflow-x:auto"><table>
-          <thead><tr><th id="mthCode">INQ</th><th id="mthClient">العميل</th><th id="mthPhone">الجوال</th><th id="mthDate">آخر صيانة</th><th id="mthServ">الخدمات والأعداد</th></tr></thead>
-          <tbody id="maintBody"></tbody>
-        </table></div>
-      </div>
-    </section>
+      <!-- صفحة 6: أرشيف الصور والفيديو -->
+      <section id="p6" class="page">
+        <div class="banner" id="banner6">📁 أرشيف الصور والفيديو</div>  
+        <div class="card no-print" style="background:var(--primary-light); border:1px solid var(--border);">
+          <h3 id="mediaSearchTitle" style="color:var(--primary-dark); margin-bottom:10px;"><i class="fa-solid fa-magnifying-glass"></i> البحث</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="mediaSearchInput" placeholder="ابحث برقم INQ أو اسم العميل..." oninput="renderMedia()" style="background:#fff; flex:1; min-width:200px;">
+            <button class="btn2" onclick="document.getElementById('mediaSearchInput').value=''; renderMedia();" style="background:#fff; color:var(--primary-dark);" id="btnShowAllMedia">عرض الكل</button>
+          </div>
+        </div>  
+        <div class="grid">
+          <div class="card" id="mediaFormCard">
+            <h3 id="mediaFormTitle">اضاف صور وفيديو للعملاء المسجلين</h3>
+            <form id="mediaForm" onsubmit="handleMediaSubmit(event)">
+              <input type="hidden" id="editMediaId" value="">
+              <label id="lblMediaClientSelect">اختر العميل المسجل مسبقاً</label>
+              <select id="mediaClientSelect" required onchange="fillClientCodeForMedia(this)">
+                <option value="">-- اختر العميل --</option>
+              </select>
 
-    <!-- صفحة 5: الإعدادات والنسخ -->
-    <section id="p5" class="page">
-      <div class="banner" id="banner5">صفحة الإعدادات - الفنيين وتصدير Excel والمزامنة</div>
-      <div class="grid">
-        <div class="card">
-          <h3 id="langSettingTitle">🌐 تغيير لغة التطبيق / Language Settings</h3>
-          <label id="lblSelectLang">اختر اللغة المفضلة:</label>
-          <select id="appLangSelect" onchange="changeLanguage(this.value)" style="margin-bottom: 16px;">
-            <option value="ar">العربية (Arabic)</option>
-            <option value="en">English (الإنجليزية)</option>
-            <option value="ur">اردو (Urdu)</option>
-            <option value="hi">हिन्दी (Hindi)</option>
-            <option value="bn">বাংলা (Bengali)</option>
-            <option value="fr">Français (French)</option>
-          </select>
-          <div id="adminEmpSection">
-            <h3 id="empCardTitle">الموظفين</h3>
-            <form id="empForm">
-              <input type="hidden" id="editEmpIndex" value="-1">
-              <label id="lblEmpName">اسم الموظف / اسم الدخول</label><input id="empName" required placeholder="">
-              <label id="lblEmpPass" style="margin-top:8px;">الرقم السري الخاص بالموظف</label><input type="text" id="empPass" required placeholder="">
-              <label id="lblEmpRole">المسمى الوظيفي</label><input id="empRole" required placeholder="">
-              <label id="lblEmpPhone">الجوال</label><input id="empPhone" placeholder="">
-              <button class="btn" type="submit" id="btnSaveEmp">حفظ الموظف الجديد</button>
+              <label id="lblMediaClientCode" style="margin-top:10px;">INQ:</label>
+              <input type="text" id="mediaClientCode" required readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
+
+              <label id="lblMediaFile" style="margin-top:10px;">اختر الوسائط (صورة أو فيديو من الكاميرا أو الألبوم)</label>
+              <input type="file" id="mediaFile" accept="image/*,video/*" style="padding:8px;">
+
+              <label id="lblMediaDesc" style="margin-top:10px;">وصف الشغل / الصيانة</label>
+              <input type="text" id="mediaDesc" required placeholder="">
+
+              <button class="btn" type="submit" id="btnSaveMedia">حفظ في ملف العميل</button>
             </form>
           </div>
 
-          <div style="overflow-x:auto;margin-top:14px;">
-            <table>
-              <thead>
-                <tr>
-                  <th id="ethName">الاسم</th>
-                  <th id="ethRole">الوظيفة</th>
-                  <th id="ethPhone">الجوال</th>
-                  <th id="ethAction">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="empBody"></tbody>
-            </table>
+          <div class="card">
+            <h3 id="mediaArchiveListTitle">أرشيف العملاء</h3>
+            <div id="mediaGrid" style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px;"></div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <h3 id="backupCardTitle">تصدير التقارير والنسخ الاحتياطي</h3>
+      <!-- صفحة 7: مصروفات قسم SP3 -->
+      <section id="p7" class="page">
+        <div class="banner" id="banner7">صفحة مصروفات قسم SP3 - تسجيل مصاريف الوقود وفواتير المشتريات</div>
 
-          <div style="background:#f4f9fa; border:1.5px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px;">
-            <label id="lblExcelMonthBox" style="margin-top:0; color:var(--primary-dark);">
-              <i class="fa-solid fa-calendar-days"></i> تصدير شيت Excel مفصل لشهر محدد (أو الكل):
-            </label>
-            <input type="month" id="settingsExcelMonth" style="margin-top:6px; background:#fff;">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
-              <button class="btn" type="button" style="background:#059669; margin-top:0;" onclick="exportDetailedExcelByMonth()" id="btnExportMonth">
-                <i class="fa-solid fa-file-excel"></i> <span id="btnExportMonthText">إكسيل الشهر</span>
-              </button>
-              <button class="btn" type="button" style="background:var(--primary-teal); margin-top:0;" onclick="exportDetailedExcelAll()" id="btnExportAll">
-                <i class="fa-solid fa-table"></i> <span id="btnExportAllText">إكسيل الكل</span>
-              </button>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-top-row">
+              <span id="expStatPetrolTitle">إجمالي مصاريف البنزين</span>
+              <div class="stat-icon-badge"><i class="fa-solid fa-gas-pump"></i></div>
+            </div>
+            <b id="totalPetrolStat">0.00 ريال</b>
+          </div>
+          <div class="stat">
+            <div class="stat-top-row">
+              <span id="expStatDeptTitle">مصروفات القسم (الفواتير)</span>
+              <div class="stat-icon-badge"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+            </div>
+            <b id="totalDeptExpensesStat" style="color: var(--green);">0.00 ريال</b>
+          </div>
+          <div class="stat">
+            <div class="stat-top-row">
+              <span id="expStatGrandTitle">توتل المصروفات المسجلة</span>
+              <div class="stat-icon-badge"><i class="fa-solid fa-calculator"></i></div>
+            </div>
+            <b id="grandTotalExpensesStat" style="color: var(--primary-teal);">0.00 ريال</b>
+          </div>
+        </div>
+        
+        <div class="grid">
+          <div class="card">
+            <h3 id="fuelFormTitle">1. تسجيل مصاريف وقود السيارة</h3>
+            <form id="fuelForm" onsubmit="handleFuelSubmit(event)">
+              <input type="hidden" id="editFuelIndex" value="-1">
+              <label id="lblFuelDate">تاريخ اليوم (مع التقويم الاختياري)</label>
+              <input type="date" id="fuelDate" required>
+              
+              <label id="lblFuelType">حدد نوع الوقود</label>
+              <select id="fuelType" required onchange="onFuelTypeChange()">
+                <option value="بنزين" id="optFuelPetrol">بنزين</option>
+                <option value="ديزل" id="optFuelDiesel">ديزل</option>
+                <option value="غسيل سيارة" id="optFuelWash">غسيل سيارة</option>
+              </select>
+
+              <label id="lblFuelDesc">الوصف / ملاحظة</label>
+              <input type="text" id="fuelDesc" placeholder="">
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;" class="no-print">
+                <button type="button" class="quick-tag-btn" onclick="setFuelQuickNote('غسيل سيارة', 'غسيل سيارة')">
+                  <i class="fa-solid fa-soap"></i> <span id="qBtnWash">غسيل سيارة</span>
+                </button>
+                <button type="button" class="quick-tag-btn" onclick="setFuelQuickNote('بنزين', 'تعبئة بنزين')">
+                  <span id="qBtnPetrol">تعبئة بنزين</span>
+                </button>
+                <button type="button" class="quick-tag-btn" onclick="setFuelQuickNote('ديزل', 'تعبئة ديزل')">
+                  <span id="qBtnDiesel">تعبئة ديزل</span>
+                </button>
+              </div>
+
+              <label id="lblFuelAmount">المبلغ (ريال)</label>
+              <input type="number" id="fuelAmount" step="0.01" min="0" required placeholder="">
+              
+              <button class="btn" type="submit" id="btnSaveFuel">حفظ مصاريف الوقود</button>
+            </form>
+
+            <div style="margin-top:16px;" class="no-print">
+              <label id="lblFuelReportMonth">استخراج تقرير وطباعة وقود حسب الشهر:</label>
+              <div style="display:flex; gap:8px; margin-top:5px; flex-wrap:wrap;">
+                <input type="month" id="fuelReportMonth" style="flex:1; min-width:150px;">
+                <button class="btn2" style="background:#059669; color:#fff; border:none;" onclick="printFuelReport()" id="btnPrintFuel"><i class="fa-solid fa-print"></i> <span id="btnPrintFuelText">طباعة وقود الشهر</span></button>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- صفحة 6: أرشيف الصور والفيديو -->
-    <section id="p6" class="page">
-      <div class="banner" id="banner6">📁 أرشيف الصور والفيديو</div>  
-      <div class="card no-print" style="background:var(--primary-light); border:1px solid var(--border);">
-        <h3 id="mediaSearchTitle" style="color:var(--primary-dark); margin-bottom:10px;"><i class="fa-solid fa-magnifying-glass"></i> البحث</h3>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <input type="text" id="mediaSearchInput" placeholder="ابحث برقم INQ أو اسم العميل..." oninput="renderMedia()" style="background:#fff; flex:1; min-width:200px;">
-          <button class="btn2" onclick="document.getElementById('mediaSearchInput').value=''; renderMedia();" style="background:#fff; color:var(--primary-dark);" id="btnShowAllMedia">عرض الكل</button>
-        </div>
-      </div>  
-      <div class="grid">
-        <div class="card" id="mediaFormCard">
-          <h3 id="mediaFormTitle">اضاف صور وفيديو للعملاء المسجلين</h3>
-          <form id="mediaForm" onsubmit="handleMediaSubmit(event)">
-            <input type="hidden" id="editMediaId" value="">
-            <label id="lblMediaClientSelect">اختر العميل المسجل مسبقاً</label>
-            <select id="mediaClientSelect" required onchange="fillClientCodeForMedia(this)">
-              <option value="">-- اختر العميل --</option>
-            </select>
-
-            <label id="lblMediaClientCode" style="margin-top:10px;">INQ:</label>
-            <input type="text" id="mediaClientCode" required readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
-
-            <label id="lblMediaFile" style="margin-top:10px;">اختر الوسائط (صورة أو فيديو من الكاميرا أو الألبوم)</label>
-            <input type="file" id="mediaFile" accept="image/*,video/*" style="padding:8px;">
-
-            <label id="lblMediaDesc" style="margin-top:10px;">وصف الشغل / الصيانة</label>
-            <input type="text" id="mediaDesc" required placeholder="">
-
-            <button class="btn" type="submit" id="btnSaveMedia">حفظ في ملف العميل</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3 id="mediaArchiveListTitle">أرشيف العملاء</h3>
-          <div id="mediaGrid" style="display: flex; flex-direction: column; gap: 16px; margin-top: 6px;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- صفحة 7: مصروفات قسم SP3 -->
-    <section id="p7" class="page">
-      <div class="banner" id="banner7">صفحة مصروفات قسم SP3 - تسجيل مصاريف الوقود وفواتير المشتريات</div>
-
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-top-row">
-            <span id="expStatPetrolTitle">إجمالي مصاريف البنزين</span>
-            <div class="stat-icon-badge"><i class="fa-solid fa-gas-pump"></i></div>
-          </div>
-          <b id="totalPetrolStat">0.00 ريال</b>
-        </div>
-        <div class="stat">
-          <div class="stat-top-row">
-            <span id="expStatDeptTitle">مصروفات القسم (الفواتير)</span>
-            <div class="stat-icon-badge"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-          </div>
-          <b id="totalDeptExpensesStat" style="color: var(--green);">0.00 ريال</b>
-        </div>
-        <div class="stat">
-          <div class="stat-top-row">
-            <span id="expStatGrandTitle">توتل المصروفات المسجلة</span>
-            <div class="stat-icon-badge"><i class="fa-solid fa-calculator"></i></div>
-          </div>
-          <b id="grandTotalExpensesStat" style="color: var(--primary-teal);">0.00 ريال</b>
-        </div>
-      </div>
-      
-      <div class="grid">
-        <div class="card">
-          <h3 id="fuelFormTitle">1. تسجيل مصاريف وقود السيارة</h3>
-          <form id="fuelForm" onsubmit="handleFuelSubmit(event)">
-            <input type="hidden" id="editFuelIndex" value="-1">
-            <label id="lblFuelDate">تاريخ اليوم (مع التقويم الاختياري)</label>
-            <input type="date" id="fuelDate" required>
-            
-            <label id="lblFuelType">حدد نوع الوقود</label>
-            <select id="fuelType" required onchange="onFuelTypeChange()">
-              <option value="بنزين" id="optFuelPetrol">بنزين</option>
-              <option value="ديزل" id="optFuelDiesel">ديزل</option>
-              <option value="غسيل سيارة" id="optFuelWash">غسيل سيارة</option>
-            </select>
-
-            <label id="lblFuelDesc">الوصف / ملاحظة</label>
-            <input type="text" id="fuelDesc" placeholder="">
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;" class="no-print">
-              <button type="button" class="quick-tag-btn" onclick="setFuelQuickNote('غسيل سيارة', 'غسيل سيارة')">
-                <i class="fa-solid fa-soap"></i> <span id="qBtnWash">غسيل سيارة</span>
-              </button>
-              <button type="button" class="quick-tag-btn" onclick="setFuelQuickNote('بنزين', 'تعبئة بنزين')">
-                <span id="qBtnPetrol">تعبئة بنزين</span>
-              </button>
-              <button type="button" class="quick-tag-btn" onclick="setFuelQuickNote('ديزل', 'تعبئة ديزل')">
-                <span id="qBtnDiesel">تعبئة ديزل</span>
-              </button>
-            </div>
-
-            <label id="lblFuelAmount">المبلغ (ريال)</label>
-            <input type="number" id="fuelAmount" step="0.01" min="0" required placeholder="">
-            
-            <button class="btn" type="submit" id="btnSaveFuel">حفظ مصاريف الوقود</button>
-          </form>
-
-          <div style="margin-top:16px;" class="no-print">
-            <label id="lblFuelReportMonth">استخراج تقرير وطباعة وقود حسب الشهر:</label>
-            <div style="display:flex; gap:8px; margin-top:5px; flex-wrap:wrap;">
-              <input type="month" id="fuelReportMonth" style="flex:1; min-width:150px;">
-              <button class="btn2" style="background:#059669; color:#fff; border:none;" onclick="printFuelReport()" id="btnPrintFuel"><i class="fa-solid fa-print"></i> <span id="btnPrintFuelText">طباعة وقود الشهر</span></button>
+          <div class="card">
+            <h3 id="fuelTableTitle">سجل وقود السيارة (بنزين / ديزل / غسيل سيارة)</h3>
+            <div class="table-container-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th id="fthDate">التاريخ</th>
+                    <th id="fthType">نوع الوقود</th>
+                    <th id="fthDesc">الوصف / ملاحظة</th>
+                    <th id="fthAmount">المبلغ</th>
+                    <th class="no-print" id="fthAction">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="fuelBody"></tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <div class="card">
-          <h3 id="fuelTableTitle">سجل وقود السيارة (بنزين / ديزل / غسيل سيارة)</h3>
-          <div class="table-container-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th id="fthDate">التاريخ</th>
-                  <th id="fthType">نوع الوقود</th>
-                  <th id="fthDesc">الوصف / ملاحظة</th>
-                  <th id="fthAmount">المبلغ</th>
-                  <th class="no-print" id="fthAction">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="fuelBody"></tbody>
-            </table>
+        <div style="margin:18px 0; border-top:2px dashed var(--border);"></div>
+
+        <div class="grid">
+          <div class="card">
+            <h3 id="expFormTitle">2. إضافة فاتورة مصروفات عامة للقسم</h3>
+            <form id="expenseForm" onsubmit="handleExpenseSubmit(event)">
+              <input type="hidden" id="editExpenseIndex" value="-1">
+              
+              <label id="lblExpDate">التاريخ</label>
+              <input type="date" id="expenseDate" required>
+
+              <label id="lblExpAmount">المبلغ</label>
+              <input type="number" id="expenseAmount" step="0.01" min="0" required placeholder="" oninput="calcExpenseTotal()">
+
+              <label id="lblExpDesc">الوصف</label>
+              <input type="text" id="expenseDesc" required placeholder="">
+
+              <label id="lblExpTotal">الإجمالي</label>
+              <input type="number" id="expenseTotal" step="0.01" readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
+
+              <button class="btn" type="submit" id="btnSaveExpense">حفظ الفاتورة</button>
+            </form>
+
+            <div style="margin-top:16px;" class="no-print">
+              <label id="lblExpReportMonth">تقرير مختصر وطباعة فواتير القسم حسب الشهر:</label>
+              <div style="display:flex; gap:8px; margin-top:5px; flex-wrap:wrap;">
+                <input type="month" id="expenseReportMonth" style="flex:1; min-width:150px;">
+                <button class="btn2" style="background:var(--primary-teal); color:#fff; border:none;" onclick="printExpenseReport()" id="btnPrintExp"><i class="fa-solid fa-print"></i> <span id="btnPrintExpText">طباعة تقرير الفواتير</span></button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div style="margin:18px 0; border-top:2px dashed var(--border);"></div>
-
-      <div class="grid">
-        <div class="card">
-          <h3 id="expFormTitle">2. إضافة فاتورة مصروفات عامة للقسم</h3>
-          <form id="expenseForm" onsubmit="handleExpenseSubmit(event)">
-            <input type="hidden" id="editExpenseIndex" value="-1">
-            
-            <label id="lblExpDate">التاريخ</label>
-            <input type="date" id="expenseDate" required>
-
-            <label id="lblExpAmount">المبلغ</label>
-            <input type="number" id="expenseAmount" step="0.01" min="0" required placeholder="" oninput="calcExpenseTotal()">
-
-            <label id="lblExpDesc">الوصف</label>
-            <input type="text" id="expenseDesc" required placeholder="">
-
-            <label id="lblExpTotal">الإجمالي</label>
-            <input type="number" id="expenseTotal" step="0.01" readonly style="background:#e2e8f0; font-weight:bold;" placeholder="">
-
-            <button class="btn" type="submit" id="btnSaveExpense">حفظ الفاتورة</button>
-          </form>
-
-          <div style="margin-top:16px;" class="no-print">
-            <label id="lblExpReportMonth">تقرير مختصر وطباعة فواتير القسم حسب الشهر:</label>
-            <div style="display:flex; gap:8px; margin-top:5px; flex-wrap:wrap;">
-              <input type="month" id="expenseReportMonth" style="flex:1; min-width:150px;">
-              <button class="btn2" style="background:var(--primary-teal); color:#fff; border:none;" onclick="printExpenseReport()" id="btnPrintExp"><i class="fa-solid fa-print"></i> <span id="btnPrintExpText">طباعة تقرير الفواتير</span></button>
+          <div class="card">
+            <h3 id="expTableTitle">سجل فواتير مصروفات القسم</h3>
+            <div class="table-container-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th id="ethExpDate">التاريخ</th>
+                    <th id="ethExpDesc">وصف الفاتورة</th>
+                    <th id="ethExpAmount">المبلغ / الإجمالي</th>
+                    <th class="no-print" id="ethExpAction">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseBody"></tbody>
+              </table>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="card">
-          <h3 id="expTableTitle">سجل فواتير مصروفات القسم</h3>
-          <div class="table-container-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th id="ethExpDate">التاريخ</th>
-                  <th id="ethExpDesc">وصف الفاتورة</th>
-                  <th id="ethExpAmount">المبلغ / الإجمالي</th>
-                  <th class="no-print" id="ethExpAction">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="expenseBody"></tbody>
-            </table>
+      <!-- صفحة 8: معاينة -->
+      <section id="p8" class="page">
+        <div class="banner" id="banner8">صفحة المعاينة</div>
+
+        <div class="grid">
+          <div class="card no-print">
+            <h3 id="inspFormTitle">تسجيل معاينة جديدة</h3>
+            <form id="inspForm" onsubmit="handleInspSubmit(event)">
+              <input type="hidden" id="editInspItemIndex" value="-1">
+
+              <div class="inq-row">
+                <span class="inq-prefix">INQ</span>
+                <input type="tel" inputmode="numeric" id="inspInq" placeholder="" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+              </div>
+
+              <label id="lblInspSiteType">نوع الموقع</label>
+              <select id="inspSiteType" onchange="onInspSiteTypeChange()">
+                <option value="منزل">منزل</option>
+                <option value="مبنى">مبنى</option>
+                <option value="مكاتب">مكاتب</option>
+              </select>
+
+              <label id="lblInspFloor">اختيار الدور</label>
+              <select id="inspFloorSelect">
+                <option value="">-- اختر الدور --</option>
+                <option value="الدور الارضي">الدور الارضي</option>
+                <option value="الدور العلوي">الدور العلوي</option>
+                <option value="الدور الثالث">الدور الثالث</option>
+                <option value="الدور الرابع">الدور الرابع</option>
+                <option value="الدور الخامس">الدور الخامس</option>
+              </select>
+
+              <label id="lblInspRoom">اختيار الغرفة / القسم</label>
+              <select id="inspRoomSelect">
+                <option value="">-- اختر الغرفة / القسم --</option>
+                <option value="صاله">صاله</option>
+                <option value="مجلس">مجلس</option>
+                <option value="غرفه 1">غرفه 1</option>
+                <option value="غرفه 2">غرفه 2</option>
+                <option value="غرفه 3">غرفه 3</option>
+                <option value="غرفه 4">غرفه 4</option>
+                <option value="غرفه 5">غرفه 5</option>
+                <option value="غرفه 6">غرفه 6</option>
+                <option value="مطبخ">مطبخ</option>
+                <option value="حمام">حمام</option>
+              </select>
+
+              <label id="inspNoteLabel">ملاحظة</label>
+              <input type="text" id="inspNote" placeholder="">
+
+              <div class="grid-3-insp">
+                <div>
+                  <label id="inspDuctLabel">عدد الدكت</label>
+                  <input type="number" id="inspDuct" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                </div>
+                <div>
+                  <label id="inspSplitLabel">عدد الاسبليت</label>
+                  <input type="number" id="inspSplit" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                </div>
+                <div>
+                  <label id="inspOutdoorLabel">عدد غسيل ماكينة خارجية</label>
+                  <input type="number" id="inspOutdoor" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                </div>
+                <div>
+                  <label id="inspVentLabel">فتحة تهوية</label>
+                  <input type="number" id="inspVent" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                </div>
+              </div>
+
+              <button class="btn" type="submit" id="btnAddInspItem">إضافة البند</button>
+              <button class="btn2" type="button" onclick="resetInspForm()" id="btnResetInsp" style="width:100%; margin-top:8px;">تفريغ الخانات</button>
+            </form>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- صفحة 8: معاينة -->
-    <section id="p8" class="page">
-      <div class="banner" id="banner8">صفحة المعاينة</div>
-
-      <div class="grid">
-        <div class="card no-print">
-          <h3 id="inspFormTitle">تسجيل معاينة جديدة</h3>
-          <form id="inspForm" onsubmit="handleInspSubmit(event)">
-            <input type="hidden" id="editInspItemIndex" value="-1">
-
-            <div class="inq-row">
-              <span class="inq-prefix">INQ</span>
-              <input type="tel" inputmode="numeric" id="inspInq" placeholder="" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; border-bottom:1.5px solid #f1f5f9; padding-bottom:8px; flex-wrap:wrap;">
+              <h3 id="inspListTitle" style="margin:0; border:none; padding:0;">بنود المعاينة والتوتل الإجمالي</h3>
+              <span id="inspSelectedTypeBadge" class="badge run" style="font-size:0.9rem; padding:5px 12px;">منزل</span>
             </div>
 
-            <label id="lblInspSiteType">نوع الموقع</label>
-            <select id="inspSiteType" onchange="onInspSiteTypeChange()">
-              <option value="منزل">منزل</option>
-              <option value="مبنى">مبنى</option>
-              <option value="مكاتب">مكاتب</option>
-            </select>
+            <div class="table-container-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th id="inspThLoc">الدور / الغرفة</th>
+                    <th id="inspThNote">ملاحظة</th>
+                    <th id="inspThDuct">عدد الدكت</th>
+                    <th id="inspThSplit">عدد الاسبليت</th>
+                    <th id="inspThOutdoor">عدد غسيل ماكينة خارجية</th>
+                    <th id="inspThVent">فتحة تهوية</th>
+                    <th class="no-print" id="inspThAct">إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="inspBody"></tbody>
+              </table>
+            </div>
 
-            <label id="lblInspFloor">اختيار الدور</label>
-            <select id="inspFloorSelect">
-              <option value="">-- اختر الدور --</option>
-              <option value="الدور الارضي">الدور الارضي</option>
-              <option value="الدور العلوي">الدور العلوي</option>
-              <option value="الدور الثالث">الدور الثالث</option>
-              <option value="الدور الرابع">الدور الرابع</option>
-              <option value="الدور الخامس">الدور الخامس</option>
-            </select>
-
-            <label id="lblInspRoom">اختيار الغرفة / القسم</label>
-            <select id="inspRoomSelect">
-              <option value="">-- اختر الغرفة / القسم --</option>
-              <option value="صاله">صاله</option>
-              <option value="مجلس">مجلس</option>
-              <option value="غرفه 1">غرفه 1</option>
-              <option value="غرفه 2">غرفه 2</option>
-              <option value="غرفه 3">غرفه 3</option>
-              <option value="غرفه 4">غرفه 4</option>
-              <option value="غرفه 5">غرفه 5</option>
-              <option value="غرفه 6">غرفه 6</option>
-              <option value="مطبخ">مطبخ</option>
-              <option value="حمام">حمام</option>
-            </select>
-
-            <label id="inspNoteLabel">ملاحظة</label>
-            <input type="text" id="inspNote" placeholder="">
-
-            <div class="grid-3-insp">
+            <div class="insp-totals-box">
               <div>
-                <label id="inspDuctLabel">عدد الدكت</label>
-                <input type="number" id="inspDuct" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                <span id="inspTotDuctLabel">إجمالي عدد الدكت</span>
+                <b id="inspTotalDuct">0</b>
               </div>
               <div>
-                <label id="inspSplitLabel">عدد الاسبليت</label>
-                <input type="number" id="inspSplit" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                <span id="inspTotSplitLabel">إجمالي عدد الاسبليت</span>
+                <b id="inspTotalSplit">0</b>
               </div>
               <div>
-                <label id="inspOutdoorLabel">عدد غسيل ماكينة خارجية</label>
-                <input type="number" id="inspOutdoor" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                <span id="inspTotOutdoorLabel">إجمالي غسيل ماكينة خارجية</span>
+                <b id="inspTotalOutdoor">0</b>
               </div>
               <div>
-                <label id="inspVentLabel">فتحة تهوية</label>
-                <input type="number" id="inspVent" min="0" step="1" placeholder="" oninput="if(this.value < 0) this.value = 0;">
+                <span id="inspTotVentLabel">إجمالي فتحة تهوية</span>
+                <b id="inspTotalVent">0</b>
+              </div>
+              <div>
+                <span id="inspGrandTotalLabel">التوتل الإجمالي للأعداد</span>
+                <b id="inspGrandTotal">0</b>
               </div>
             </div>
 
-            <button class="btn" type="submit" id="btnAddInspItem">إضافة البند</button>
-            <button class="btn2" type="button" onclick="resetInspForm()" id="btnResetInsp" style="width:100%; margin-top:8px;">تفريغ الخانات</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; border-bottom:1.5px solid #f1f5f9; padding-bottom:8px; flex-wrap:wrap;">
-            <h3 id="inspListTitle" style="margin:0; border:none; padding:0;">بنود المعاينة والتوتل الإجمالي</h3>
-            <span id="inspSelectedTypeBadge" class="badge run" style="font-size:0.9rem; padding:5px 12px;">منزل</span>
-          </div>
-
-          <div class="table-container-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th id="inspThLoc">الدور / الغرفة</th>
-                  <th id="inspThNote">ملاحظة</th>
-                  <th id="inspThDuct">عدد الدكت</th>
-                  <th id="inspThSplit">عدد الاسبليت</th>
-                  <th id="inspThOutdoor">عدد غسيل ماكينة خارجية</th>
-                  <th id="inspThVent">فتحة تهوية</th>
-                  <th class="no-print" id="inspThAct">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="inspBody"></tbody>
-            </table>
-          </div>
-
-          <div class="insp-totals-box">
-            <div>
-              <span id="inspTotDuctLabel">إجمالي عدد الدكت</span>
-              <b id="inspTotalDuct">0</b>
+            <div class="insp-actions-bar no-print">
+              <button class="btn" type="button" style="background: var(--green);" onclick="printInspectionSheet()" id="btnPrintInsp"><i class="fa-solid fa-print"></i> <span id="btnPrintInspText">طباعة الورقة</span></button>
+              <button class="btn" type="button" style="background: #25D366;" onclick="sendInspectionToWhatsApp()" id="btnWaInsp"><i class="fa-brands fa-whatsapp"></i> <span id="btnWaInspText">إرسال للجروب واتساب</span></button>
+              <button class="btn" type="button" style="background: #dc2626;" onclick="clearAllInspectionItems()" id="btnClearInsp"><i class="fa-solid fa-trash"></i> <span id="btnClearInspText">مسح الكل</span></button>
             </div>
-            <div>
-              <span id="inspTotSplitLabel">إجمالي عدد الاسبليت</span>
-              <b id="inspTotalSplit">0</b>
-            </div>
-            <div>
-              <span id="inspTotOutdoorLabel">إجمالي غسيل ماكينة خارجية</span>
-              <b id="inspTotalOutdoor">0</b>
-            </div>
-            <div>
-              <span id="inspTotVentLabel">إجمالي فتحة تهوية</span>
-              <b id="inspTotalVent">0</b>
-            </div>
-            <div>
-              <span id="inspGrandTotalLabel">التوتل الإجمالي للأعداد</span>
-              <b id="inspGrandTotal">0</b>
-            </div>
-          </div>
-
-          <div class="insp-actions-bar no-print">
-            <button class="btn" type="button" style="background: var(--green);" onclick="printInspectionSheet()" id="btnPrintInsp"><i class="fa-solid fa-print"></i> <span id="btnPrintInspText">طباعة الورقة</span></button>
-            <button class="btn" type="button" style="background: #25D366;" onclick="sendInspectionToWhatsApp()" id="btnWaInsp"><i class="fa-brands fa-whatsapp"></i> <span id="btnWaInspText">إرسال للجروب واتساب</span></button>
-            <button class="btn" type="button" style="background: #dc2626;" onclick="clearAllInspectionItems()" id="btnClearInsp"><i class="fa-solid fa-trash"></i> <span id="btnClearInspText">مسح الكل</span></button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- صفحة 9: ارشادات القسم -->
-    <section id="p9" class="page">
-      <div class="banner" id="banner9">📋 ارشادات القسم - إضافة ملفات PDF وصور وفيديوهات وتحديد فردي أو جماعي وإرسال واتساب</div>
+      <!-- صفحة 9: ارشادات القسم -->
+      <section id="p9" class="page">
+        <div class="banner" id="banner9">📋 ارشادات القسم - إضافة ملفات PDF وصور وفيديوهات وتحديد فردي أو جماعي وإرسال واتساب</div>
 
-      <div class="grid">
-        <div class="card no-print" id="guideFormCard">
-          <h3 id="guideFormTitle">إضافة ملف PDF أو صورة أو فيديو للإرشادات</h3>
-          <form id="guideForm" onsubmit="handleGuideSubmit(event)">
-            <input type="hidden" id="editGuideId" value="">
+        <div class="grid">
+          <div class="card no-print" id="guideFormCard">
+            <h3 id="guideFormTitle">إضافة ملف PDF أو صورة أو فيديو للإرشادات</h3>
+            <form id="guideForm" onsubmit="handleGuideSubmit(event)">
+              <input type="hidden" id="editGuideId" value="">
 
-            <label id="lblGuideTitle">عنوان / وصف الإرشاد أو الملف</label>
-            <input type="text" id="guideTitle" required placeholder="">
+              <label id="lblGuideTitle">عنوان / وصف الإرشاد أو الملف</label>
+              <input type="text" id="guideTitle" required placeholder="">
 
-            <label id="lblGuideFiles">اختر ملف PDF أو صورة أو فيديو (يمكن اختيار أكثر من ملف دفعة واحدة)</label>
-            <input type="file" id="guideFiles" accept="application/pdf,image/*,video/*" multiple style="padding:8px;">
-            <small id="txtGuideHint" style="display:block; color:var(--muted); margin-top:4px;">يدعم: ملفات PDF، الصور (JPG/PNG/WEBP...)، والفيديوهات (MP4/MOV...)</small>
+              <label id="lblGuideFiles">اختر ملف PDF أو صورة أو فيديو (يمكن اختيار أكثر من ملف دفعة واحدة)</label>
+              <input type="file" id="guideFiles" accept="application/pdf,image/*,video/*" multiple style="padding:8px;">
+              <small id="txtGuideHint" style="display:block; color:var(--muted); margin-top:4px;">يدعم: ملفات PDF، الصور (JPG/PNG/WEBP...)، والفيديوهات (MP4/MOV...)</small>
 
-            <button class="btn" type="submit" id="btnSaveGuide">حفظ في صفحة الإرشادات</button>
-            <button class="btn2" type="button" onclick="resetGuideForm()" id="btnResetGuide" style="width:100%; margin-top:8px;">إلغاء / تفريغ النموذج</button>
-          </form>
-        </div>
+              <button class="btn" type="submit" id="btnSaveGuide">حفظ في صفحة الإرشادات</button>
+              <button class="btn2" type="button" onclick="resetGuideForm()" id="btnResetGuide" style="width:100%; margin-top:8px;">إلغاء / تفريغ النموذج</button>
+            </form>
+          </div>
 
-        <div class="card">
-          <h3 id="guideListTitle">ملفات وصور وفيديوهات الإرشادات المحفوظة</h3>
+          <div class="card">
+            <h3 id="guideListTitle">ملفات وصور وفيديوهات الإرشادات المحفوظة</h3>
 
-          <div class="guide-showcase-banner">
-            <div class="guide-showcase-thumb">
-              <img src="1795228227842.jpeg" alt="صورة إرشادات قسم المكيف SP3" onerror="this.style.display='none';">
-            </div>
-            <div style="flex:1; min-width:180px;">
-              <div id="guideBannerHeading" style="font-weight:800; color:var(--primary-dark); font-size:0.95rem;">
-                <i class="fa-solid fa-circle-info"></i> دليل إرشادات قسم المكيف SP3
+            <div class="guide-showcase-banner">
+              <div class="guide-showcase-thumb">
+                <img src="1795228227842.jpeg" alt="صورة إرشادات قسم المكيف SP3" onerror="this.style.display='none';">
               </div>
-              <div id="guideBannerDesc" style="font-size:0.82rem; color:#334155;">
-                أضف تعليمات العمل والصور والملفات PDF والفيديوهات، وحدد عنصراً أو أكثر لإرساله مباشرة عبر واتساب.
+              <div style="flex:1; min-width:180px;">
+                <div id="guideBannerHeading" style="font-weight:800; color:var(--primary-dark); font-size:0.95rem;">
+                  <i class="fa-solid fa-circle-info"></i> دليل إرشادات قسم المكيف SP3
+                </div>
+                <div id="guideBannerDesc" style="font-size:0.82rem; color:#334155;">
+                  أضف تعليمات العمل والصور والملفات PDF والفيديوهات، وحدد عنصراً أو أكثر لإرساله مباشرة عبر واتساب.
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="guide-toolbar no-print">
-            <div class="guide-filter-group">
-              <button type="button" class="guide-filter-btn active" id="gFilterAll" onclick="setGuideFilter('all')">الكل</button>
-              <button type="button" class="guide-filter-btn" id="gFilterPdf" onclick="setGuideFilter('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
-              <button type="button" class="guide-filter-btn" id="gFilterImage" onclick="setGuideFilter('image')"><i class="fa-solid fa-image"></i> <span id="gFilterImageText">صور</span></button>
-              <button type="button" class="guide-filter-btn" id="gFilterVideo" onclick="setGuideFilter('video')"><i class="fa-solid fa-video"></i> <span id="gFilterVideoText">فيديوهات</span></button>
+            <div class="guide-toolbar no-print">
+              <div class="guide-filter-group">
+                <button type="button" class="guide-filter-btn active" id="gFilterAll" onclick="setGuideFilter('all')">الكل</button>
+                <button type="button" class="guide-filter-btn" id="gFilterPdf" onclick="setGuideFilter('pdf')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                <button type="button" class="guide-filter-btn" id="gFilterImage" onclick="setGuideFilter('image')"><i class="fa-solid fa-image"></i> <span id="gFilterImageText">صور</span></button>
+                <button type="button" class="guide-filter-btn" id="gFilterVideo" onclick="setGuideFilter('video')"><i class="fa-solid fa-video"></i> <span id="gFilterVideoText">فيديوهات</span></button>
+              </div>
+
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="btn2" style="padding:6px 10px; font-size:0.8rem;" onclick="selectAllVisibleGuides(true)" id="btnSelectAllGuides">تحديد الكل</button>
+                <button type="button" class="btn2" style="padding:6px 10px; font-size:0.8rem;" onclick="selectAllVisibleGuides(false)" id="btnDeselectAllGuides">إلغاء التحديد</button>
+                <button type="button" class="act wa" style="padding:7px 11px; font-size:0.82rem;" onclick="sendSelectedGuidesToWhatsApp()" id="btnSendSelectedGuides">
+                  <i class="fa-brands fa-whatsapp"></i> <span id="btnSendSelectedGuidesText">إرسال المحدد للواتساب</span> (<span id="guideSelectedCount">0</span>)
+                </button>
+                <button type="button" class="act del" style="padding:7px 11px; font-size:0.82rem;" onclick="deleteSelectedGuides()" id="btnDeleteSelectedGuides">
+                  <i class="fa-solid fa-trash"></i> <span id="btnDeleteSelectedGuidesText">حذف المحدد</span>
+                </button>
+              </div>
             </div>
 
-            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn2" style="padding:6px 10px; font-size:0.8rem;" onclick="selectAllVisibleGuides(true)" id="btnSelectAllGuides">تحديد الكل</button>
-              <button type="button" class="btn2" style="padding:6px 10px; font-size:0.8rem;" onclick="selectAllVisibleGuides(false)" id="btnDeselectAllGuides">إلغاء التحديد</button>
-              <button type="button" class="act wa" style="padding:7px 11px; font-size:0.82rem;" onclick="sendSelectedGuidesToWhatsApp()" id="btnSendSelectedGuides">
-                <i class="fa-brands fa-whatsapp"></i> <span id="btnSendSelectedGuidesText">إرسال المحدد للواتساب</span> (<span id="guideSelectedCount">0</span>)
-              </button>
-              <button type="button" class="act del" style="padding:7px 11px; font-size:0.82rem;" onclick="deleteSelectedGuides()" id="btnDeleteSelectedGuides">
-                <i class="fa-solid fa-trash"></i> <span id="btnDeleteSelectedGuidesText">حذف المحدد</span>
-              </button>
-            </div>
+            <div id="guideGrid" class="guide-grid"></div>
           </div>
-
-          <div id="guideGrid" class="guide-grid"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-  </div><!-- نهاية main-workspace -->
-</div><!-- نهاية app-layout -->
+    </div><!-- نهاية main-workspace -->
+  </div><!-- نهاية app-layout -->
 </div><!-- نهاية appContainer -->
 
 <script>
@@ -4150,32 +4167,29 @@ function printInvoice(i){
     let so = s.servicesObj;
     if(so.duct > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">تنظيف دكت</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.duct}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceDuct).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.duct * so.priceDuct).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
     if(so.split > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">تنظيف مكيف اسبلت</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.split}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceSplit).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.split * so.priceSplit).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-    if(so.filter > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">فلتر</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.filter}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.filter * so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-    if(so.machine > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">ماكينة</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.machine}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.machine * so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
+    if(so.filter > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">صيانة فلاتر</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.filter}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.filter * so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
+    if(so.machine > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">غسيل ماكينة / وحدة</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.machine}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.machine * so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
   }
-  if (!rowsPrint) rowsPrint = `<tr><td colspan="4" style="padding:10px;text-align:center;">${formatServicesText(s)}</td></tr>`;
+  if(!rowsPrint) rowsPrint = `<tr><td style="padding:10px;">${formatServicesText(s)}</td><td style="padding:10px;text-align:center;">-</td><td style="padding:10px;text-align:center;">-</td><td style="padding:10px;text-align:left;font-weight:bold;">${Number(s.cost).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
 
-  let w = window.open('', '_blank', 'width=800,height=700');
+  let w = window.open('','_blank','width=700,height=650');
   if(!w) return;
-  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة عميل - INQ: ${s.code}</title></head>  
+  w.document.write(`<html lang="ar" dir="rtl"><head><title>فاتورة عميل INQ: ${s.code}</title></head>  
     <body style="font-family:Tahoma;padding:30px;color:#1e293b;">  
-      <div style="max-width:650px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:25px;">  
+      <div style="border:2px solid #0f766e;border-radius:12px;padding:25px;">  
         <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>  
-        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:20px;">فاتورة خدمة وصيانة وتنظيف مكيفات</p>  
-        <div style="background:#f8fafc;padding:15px;border-radius:8px;margin-bottom:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">  
-          <div><b>رقم الطلب:</b> INQ: ${s.code}</div>  
-          <div><b>التاريخ:</b> ${s.date}</div>  
-          <div><b>اسم العميل:</b> ${s.client}</div>  
-          <div><b>رقم الجوال:</b> ${s.phone || '-'}</div>  
-          <div><b>حالة الخدمة:</b> ${s.status}</div>  
-          <div><b>طريقة الدفع:</b> ${s.payMethod}</div>  
+        <p style="text-align:center;color:#64748b;font-weight:bold;margin-bottom:20px;">فاتورة / إشعار خدمة صيانة وتنظيف مكيفات</p>  
+        <div style="background:#e6f4f5;padding:12px;border-radius:8px;margin-bottom:20px;font-weight:bold;color:#0f766e;">  
+          <div>اسم العميل: ${s.client}</div>  
+          <div>كود العملية: INQ: ${s.code}</div>  
+          <div>الجوال: ${s.phone || '-'}</div>  
+          <div>التاريخ: ${s.date}</div>  
         </div>  
         <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">  
-          <thead><tr style="background:#e6f4f5;color:#0f766e;"><th style="padding:10px;border-bottom:2px solid #0f766e;text-align:right;">الخدمة</th><th style="padding:10px;border-bottom:2px solid #0f766e;text-align:center;">العدد</th><th style="padding:10px;border-bottom:2px solid #0f766e;text-align:center;">سعر الوحدة</th><th style="padding:10px;border-bottom:2px solid #0f766e;text-align:left;">الإجمالي</th></tr></thead>  
+          <thead><tr style="background:#0f766e;color:#fff;"><th style="padding:10px;text-align:right;">الخدمة المقدمة</th><th style="padding:10px;text-align:center;">العدد</th><th style="padding:10px;text-align:center;">السعر</th><th style="padding:10px;text-align:left;">الإجمالي الفرعي</th></tr></thead>  
           <tbody>${rowsPrint}</tbody>  
         </table>  
-        <h3 style="text-align:left;background:#e6f4f5;padding:12px;border-radius:8px;color:#0f766e;">الإجمالي الكلي: ${Number(s.cost).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
-        <div style="margin-top:40px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0f766e;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
+        <h3 style="text-align:left;background:#e6f4f5;padding:12px;border-radius:8px;color:#0f766e;">الإجمالي النهائي المستحق: ${Number(s.cost).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال [${s.payMethod}]</h3>  
       </div>  
     </body></html>`);  
   w.document.close();  
@@ -4183,7 +4197,7 @@ function printInvoice(i){
   setTimeout(function(){ w.print(); w.close(); }, 400);  
 }
 
-let chartInst = null;
+let chartInstance = null;
 let currentChartType = 'bar';
 
 function switchChartType(type) {
@@ -4194,47 +4208,40 @@ function switchChartType(type) {
 }
 
 function renderChart(type = currentChartType){
-  currentChartType = type;
   salesData = getSharedSales();
   let map = {};
   salesData.forEach(s=>{
-    if(s.date){
-      let m = s.date.slice(0,7);
-      map[m] = (map[m] || 0) + (Number(s.cost) || 0);
-    }
+    let m = (s.date||'').slice(0,7);
+    if(m) map[m] = (map[m]||0) + (Number(s.cost)||0);
   });
   let labels = Object.keys(map).sort();
-  let values = labels.map(k => Number(map[k].toFixed(2)));
-  if(labels.length === 0) {
-    let curM = new Date().toISOString().slice(0,7);
-    labels = [curM];
-    values = [0];
-  }
-  let ctx = $('monthlyChart');
-  if(!ctx) return;
-  if(chartInst) chartInst.destroy();
+  let values = labels.map(l=>map[l]);
+  if(chartInstance) chartInstance.destroy();
+  const canvasEl = $('monthlyChart');
+  if(!canvasEl) return;
+  const ctx = canvasEl.getContext('2d');
 
+  const cur = tText('currencyWord');
   const isLine = type === 'line';
-  chartInst = new Chart(ctx, {
-    type: type,
+
+  chartInstance = new Chart(ctx, {
+    type: isLine ? 'line' : 'bar',
     data: {
-      labels: labels,
+      labels: labels.length ? labels : ['لا توجد بيانات'],
       datasets: [{
-        label: tText('st1Title'),
-        data: values,
+        label: cur,
+        data: values.length ? values : [0],
         backgroundColor: isLine ? 'rgba(20, 147, 153, 0.14)' : '#149399',
         hoverBackgroundColor: '#0f766e',
         borderColor: '#0f766e',
-        borderWidth: isLine ? 3 : 1.5,
+        borderWidth: isLine ? 3 : 0,
         borderRadius: isLine ? 0 : 12,
         borderSkipped: false,
         maxBarThickness: 54,
-        fill: isLine,
         tension: 0.35,
+        fill: isLine,
         pointRadius: isLine ? 5 : 0,
-        pointBackgroundColor: '#0f766e',
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2
+        pointBackgroundColor: '#0f766e'
       }]
     },
     options: {
@@ -4246,12 +4253,12 @@ function renderChart(type = currentChartType){
           backgroundColor: '#0f172a',
           padding: 12,
           cornerRadius: 10,
-          titleFont: { size: 13, weight: 'bold' },
+          titleFont: { size: 12, weight: 'bold' },
           bodyFont: { size: 13, weight: 'bold' },
           callbacks: {
             label: function(context) {
-              const val = Number(context.parsed.y) || 0;
-              return `${tText('thAmount')}: ${val.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${tText('currencyWord')}`;
+              const v = Number(context.parsed.y || 0);
+              return `${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`;
             }
           }
         }
@@ -4260,17 +4267,22 @@ function renderChart(type = currentChartType){
         x: {
           grid: { display: false },
           border: { display: false },
-          ticks: { color: '#475569', font: { size: 12, weight: '700' } }
-        },
-        y: {
-          beginAtZero: true,
-          border: { display: false, dash: [5, 5] },
-          grid: { color: '#e2e8f0', tickBorderDash: [5, 5] },
           ticks: {
             color: '#64748b',
             font: { size: 12, weight: '700' },
+            padding: 8
+          }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: '#eef4f6', lineWidth: 1 },
+          border: { display: false, dash: [4, 4] },
+          ticks: {
+            color: '#64748b',
+            font: { size: 12, weight: '600' },
+            padding: 10,
             callback: function(value) {
-              return Number(value).toLocaleString('en-US') + ' ' + tText('currencyWord');
+              return Number(value).toLocaleString('en-US');
             }
           }
         }
@@ -4278,13 +4290,6 @@ function renderChart(type = currentChartType){
     }
   });
 }
-
-renderSales();
-renderEmps();
-renderFuel();
-renderExpenses();
-renderInspection();
-updateExpenseStats();
 </script>
 </body>
 </html>
