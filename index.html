@@ -217,7 +217,7 @@ html[dir="ltr"] .nav-btn {
   flex-direction: column;
 }
 
-/* الشريط العلوي العصري (مطابق للصورة المختارة) */
+/* الشريط العلوي العصري */
 header.modern-topbar {
   background: var(--topbar-bg);
   border-bottom: 1.5px solid var(--border);
@@ -344,7 +344,7 @@ header.modern-topbar {
 /* شريط عنوان لوحة التحكم والبحث السريع */
 .dashboard-subheader {
   padding: 18px 24px 6px;
-  max-width: 1320px;
+  max-width: 1380px;
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -402,14 +402,14 @@ header.modern-topbar {
 }
 
 /* صفحات التطبيق */
-.page{display:none;padding:16px 24px 32px;max-width:1320px;width:100%;margin:0 auto}
+.page{display:none;padding:16px 24px 32px;max-width:1380px;width:100%;margin:0 auto}
 .page.active{display:block;animation:fadePageIn 0.22s ease}
 @keyframes fadePageIn {
   from { opacity: 0.4; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* شريط القسم العلوي المدمج مع زر إضافة عميل جديد (مطابق للصورة) */
+/* شريط القسم العلوي المدمج مع زر إضافة عميل جديد */
 .section-action-bar {
   background: #ffffff;
   border: 1.5px solid var(--border);
@@ -469,7 +469,7 @@ html[dir="ltr"] .banner {
   border-left: 4px solid var(--primary-teal);
 }
 
-/* بطاقات المؤشرات الرئيسية (KPI Cards مطابقة للصورة) */
+/* بطاقات المؤشرات الرئيسية */
 .hero-kpi-card {
   background: #ffffff;
   border: 1.5px solid var(--border);
@@ -550,8 +550,8 @@ html[dir="ltr"] .banner {
 }
 .stat b{font-size:1.35rem;color:#0f172a;font-weight:900;}
 
-.grid{display:grid;grid-template-columns:1fr 1.85fr;gap:20px;align-items:start;}
-@media(max-width:1024px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:1.15fr 1.65fr;gap:20px;align-items:start;}
+@media(max-width:1080px){.grid{grid-template-columns:1fr}}
 
 .card{
   background:#ffffff;
@@ -640,15 +640,59 @@ color: var(--muted);
 }
 
 label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 5px; color:#334155;}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;font-size:.92rem;transition:border-color 0.18s, box-shadow 0.18s;}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;font-size:.94rem;transition:border-color 0.18s, box-shadow 0.18s;}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary-teal);background:#ffffff;box-shadow:0 0 0 3px rgba(20, 147, 153, 0.12);}
-.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f4f9fa;padding:14px;border:1px solid var(--border);border-radius:13px}
-.service-item{display:flex;flex-direction:column;gap:6px;background:#fff;padding:12px 10px;border-radius:11px;border:1px solid var(--border);min-width:0}
-.service-item label{font-size:0.82rem;color:var(--primary-dark);margin:0}
-.service-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-.service-inputs input{width:100%;min-width:0;padding:11px 10px;min-height:44px;text-align:center;font-weight:bold;font-size:0.96rem}
-@media(max-width:520px){
-  .services-grid{grid-template-columns:1fr}
+
+/* ضبط مقاس شبكة الخدمات وخانات الدكت والاسبليت والفلتر والماكينة لتكون واسعة ومريحة */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:14px;
+  background:#f4f9fa;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+.service-item{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+  background:#fff;
+  padding:14px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  min-width:0;
+}
+.service-item label{
+  font-size:0.86rem;
+  color:var(--primary-dark);
+  margin:0;
+  font-weight:800;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.service-inputs{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:10px;
+  width:100%;
+}
+.service-inputs input{
+  width:100%;
+  min-width:0;
+  padding:12px 8px;
+  min-height:48px;
+  text-align:center;
+  font-weight:800;
+  font-size:1rem;
+  border-radius:10px;
+}
+@media(max-width:640px){
+  .services-grid{grid-template-columns:1fr;padding:12px;gap:12px;}
+  .service-inputs{gap:10px;}
+  .service-inputs input{min-height:50px;font-size:1.05rem;padding:12px 10px;}
 }
 .btn{width:100%;padding:12px;background:var(--primary-teal);color:#fff;border:none;border-radius:11px;font-weight:800;cursor:pointer;margin-top:14px;transition:background 0.2s, transform 0.15s;box-shadow:0 4px 12px rgba(20, 147, 153, 0.2);}
 .btn:hover{background:var(--primary-dark);}
@@ -1091,7 +1135,7 @@ display: none;
         </button>
       </div>
 
-      <!-- بطاقة إجمالي المبيعات البارزة مع خط الأداء (مطابقة للصورة) -->
+      <!-- بطاقة إجمالي المبيعات البارزة مع خط الأداء -->
       <div class="hero-kpi-card">
         <div class="hero-kpi-info">
           <span class="hero-kpi-label" id="st1Title">إجمالي المبيعات (الكل)</span>
@@ -1990,7 +2034,7 @@ const translations = {
     currencyWord: "रियाल", noDataText: "अभी कोई डेटा नहीं है", noResultsText: "कोई परिणाम नहीं मिला", editWord: "संपादित करें", deleteWord: "हटाएं", printWord: "प्रिंट", whatsappWord: "व्हाट्सएप", viewOnlyWord: "(केवल देखें)"
   },
   bn: {
-    appTitle: "TECHNICAL_24 | মেইনটেন্যান্স ও সেলস সিস্টেম",
+    appTitle: "TECHNICAL_24 | মেইনটেন্যান্স ও সেলস সিস্টম",
     txtLoginLabel: "লগইন :",
     txtSupervisorRole: "বিভাগীয় সুপারভাইজার",
     headerMainTitle: "TECHNICAL_24 _এসি বিভাগ SP3",
@@ -3963,12 +4007,12 @@ function printInvoice(i){
           <p style="margin-bottom:6px;"><b>طريقة الدفع:</b> ${s.payMethod}</p>  
           <p style="margin-bottom:6px;"><b>حالة الخدمة:</b> ${s.status||'مكتمل'}</p>  
         </div>  
-        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">  
-          <thead><tr style="background:#0f766e;color:#fff;"><th style="padding:10px;text-align:right;">الخدمة المطلوبة</th><th style="padding:10px;text-align:center;">العدد</th><th style="padding:10px;text-align:center;">السعر الفردي</th><th style="padding:10px;text-align:left;">الإجمالي</th></tr></thead>  
+        <table style="width:100%;border-collapse:collapse;margin-bottom:25px;">  
+          <thead><tr style="background:#e6f4f5;color:#0f766e;"><th style="padding:10px;border:1px solid #bae6fd;text-align:right;">الخدمة</th><th style="padding:10px;border:1px solid #bae6fd;text-align:center;">العدد</th><th style="padding:10px;border:1px solid #bae6fd;text-align:center;">سعر الوحدة</th><th style="padding:10px;border:1px solid #bae6fd;text-align:left;">الإجمالي</th></tr></thead>  
           <tbody>${rowsPrint}</tbody>  
         </table>  
-        <div style="text-align:left;background:#e6f4f5;padding:14px;border-radius:10px;font-size:1.2rem;font-weight:bold;color:#0f766e;margin-bottom:30px;">إجمالي المبلغ: ${(Number(s.cost)||0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>  
-        <div style="text-align:left;font-weight:bold;font-size:1.05rem;border-top:1px dashed #0f766e;padding-top:15px;color:#0f766e;">تم بواسطة: إسلام أحمد</div>  
+        <div style="text-align:left;font-size:1.25rem;font-weight:bold;color:#0f766e;background:#e6f4f5;padding:15px;border-radius:10px;">الإجمالي المطلوب: ${Number(s.cost).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>  
+        <div style="margin-top:50px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0f766e;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
       </div>  
     </body></html>`);  
   w.document.close();  
@@ -3979,45 +4023,6 @@ function printInvoice(i){
 let chartInstance = null;
 let currentChartType = 'bar';
 
-const pillPalette = [
-  '#f59e0b',
-  '#0d9488',
-  '#2563eb',
-  '#8b5cf6',
-  '#ec4899',
-  '#84cc16',
-  '#f97316',
-  '#06b6d4',
-  '#10b981',
-  '#ef4444',
-  '#6366f1',
-  '#14b8a6'
-];
-
-const pillValueLabelsPlugin = {
-  id: 'pillValueLabels',
-  afterDatasetsDraw(chart) {
-    const { ctx } = chart;
-    const meta = chart.getDatasetMeta(0);
-    if (!meta || !meta.data) return;
-
-    ctx.save();
-    ctx.font = '700 12px Tahoma, "Segoe UI", sans-serif';
-    ctx.fillStyle = '#334155';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-
-    meta.data.forEach((barElement, index) => {
-      const val = Number(chart.data.datasets[0].data[index]) || 0;
-      if (val > 0) {
-        const formatted = val >= 1000 ? (val / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : val.toLocaleString('en-US');
-        ctx.fillText(formatted, barElement.x, barElement.y - 6);
-      }
-    });
-    ctx.restore();
-  }
-};
-
 function switchChartType(type) {
   currentChartType = type;
   if ($('btnBar')) $('btnBar').classList.toggle('active', type === 'bar');
@@ -4026,66 +4031,80 @@ function switchChartType(type) {
 }
 
 function renderChart(type){
+  if (type) currentChartType = type;
   salesData = getSharedSales();
   let map = {};
   salesData.forEach(s=>{
     if(s.date){
       let m = s.date.slice(0,7);
-      map[m] = (map[m] || 0) + (Number(s.cost) || 0);
+      map[m] = (map[m]||0) + (Number(s.cost)||0);
     }
   });
   let labels = Object.keys(map).sort();
-  let dataVals = labels.map(k => map[k]);
-  let canvas = $('monthlyChart');
-  if(!canvas) return;
-  let ctx = canvas.getContext('2d');
+  let vals = labels.map(l=>map[l]);
+  let ctx = $('monthlyChart');
+  if(!ctx) return;
   if(chartInstance) chartInstance.destroy();
+  const isLine = currentChartType === 'line';
+  const cur = tText('currencyWord');
 
-  const barColors = labels.map((_, idx) => pillPalette[idx % pillPalette.length]);
-  const isBar = (type === 'bar');
+  const valueLabelsPlugin = {
+    id: 'valueLabelsPlugin',
+    afterDatasetsDraw(chart) {
+      const { ctx: c, data } = chart;
+      const meta = chart.getDatasetMeta(0);
+      if (!meta || !meta.data) return;
+      c.save();
+      c.font = '800 12px "Segoe UI", Tahoma, sans-serif';
+      c.fillStyle = '#0f172a';
+      c.textAlign = 'center';
+      c.textBaseline = 'bottom';
+      meta.data.forEach((barElement, index) => {
+        const val = Number(data.datasets[0].data[index] || 0);
+        if (val > 0) {
+          const text = val.toLocaleString('en-US', { maximumFractionDigits: 0 });
+          c.fillText(text, barElement.x, barElement.y - 8);
+        }
+      });
+      c.restore();
+    }
+  };
 
   chartInstance = new Chart(ctx, {
-    type: type,
-    plugins: isBar ? [pillValueLabelsPlugin] : [],
+    type: isLine ? 'line' : 'bar',
     data: {
       labels: labels,
       datasets: [{
-        label: tText('st1Title'),
-        data: dataVals,
-        backgroundColor: isBar ? barColors : 'rgba(13, 148, 136, 0.14)',
-        borderColor: isBar ? barColors : '#0d9488',
-        borderWidth: isBar ? 0 : 3,
-        borderRadius: isBar ? { topLeft: 999, topRight: 999, bottomLeft: 999, bottomRight: 999 } : 0,
+        label: tText('st1Title') + ' (' + cur + ')',
+        data: vals,
+        backgroundColor: isLine ? 'rgba(20, 147, 153, 0.14)' : '#149399',
+        hoverBackgroundColor: isLine ? 'rgba(20, 147, 153, 0.22)' : '#0f766e',
+        borderColor: '#149399',
+        borderWidth: isLine ? 3 : 0,
+        borderRadius: isLine ? 0 : 12,
         borderSkipped: false,
-        barThickness: isBar ? 34 : undefined,
-        maxBarThickness: 40,
-        fill: !isBar,
+        maxBarThickness: 46,
+        fill: isLine,
         tension: 0.35,
-        pointRadius: 5,
-        pointBackgroundColor: '#ffffff',
-        pointBorderColor: '#0d9488',
-        pointBorderWidth: 2.5
+        pointRadius: isLine ? 5 : 0,
+        pointBackgroundColor: '#0f766e'
       }]
     },
+    plugins: [valueLabelsPlugin],
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      layout: {
-        padding: { top: 24, right: 12, left: 12, bottom: 4 }
-      },
+      layout: { padding: { top: 24 } },
       plugins: {
         legend: { display: false },
         tooltip: {
           backgroundColor: '#0f172a',
-          titleColor: '#f8fafc',
-          bodyColor: '#f8fafc',
           padding: 12,
           cornerRadius: 10,
-          displayColors: true,
           callbacks: {
             label: function(context) {
-              const v = Number(context.parsed.y) || 0;
-              return `${tText('st1Title')}: ${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tText('currencyWord')}`;
+              const v = Number(context.parsed.y || 0);
+              return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + cur;
             }
           }
         }
@@ -4095,26 +4114,25 @@ function renderChart(type){
           grid: { display: false },
           border: { display: false },
           ticks: {
-            color: '#475569',
-            font: { size: 12, weight: '600', family: 'Tahoma, "Segoe UI", sans-serif' },
+            color: '#64748b',
+            font: { size: 12, weight: '700' },
             padding: 8
           }
         },
         y: {
           beginAtZero: true,
-          border: { display: false },
+          border: { display: false, dash: [5, 5] },
           grid: {
-            color: '#f1f5f9',
-            lineWidth: 1.2
+            color: '#e2e8f0',
+            tickLength: 0
           },
           ticks: {
             color: '#64748b',
-            font: { size: 12, weight: '600', family: 'Tahoma, "Segoe UI", sans-serif' },
+            font: { size: 12, weight: '700' },
             padding: 10,
             callback: function(value) {
-              if (value === 0) return '0';
-              if (value >= 1000) return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
-              return value;
+              if (value >= 1000) return (value / 1000).toLocaleString('en-US') + 'k';
+              return value.toLocaleString('en-US');
             }
           }
         }
@@ -4122,6 +4140,14 @@ function renderChart(type){
     }
   });
 }
+
+renderSales();
+renderEmps();
+renderFuel();
+renderExpenses();
+renderInspection();
+updateExpenseStats();
+initDB();
 </script>
 </body>
 </html>
