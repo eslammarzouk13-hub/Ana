@@ -727,14 +727,38 @@ html[dir="ltr"] .banner {
   padding-top: 6px;
 }
 
+/* حاوية الجدول مع عمود تمرير متحرك يبدأ من أسفل العامود الغامق حتى آخر أسفل الصفحة */
+.table-scroll-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 310px;
+  max-height: 660px;
+}
+
 .table-container-scroll {
   flex: 1;
-  min-height: 290px;
-  max-height: 640px;
+  min-width: 0;
+  height: 100%;
   overflow: auto;
   border: 2px solid var(--border);
   border-radius: 14px;
   background: #fff;
+  scrollbar-width: thin;
+  scrollbar-color: #0C4A6E #E2E8F0;
+}
+.table-container-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.table-container-scroll::-webkit-scrollbar-track {
+  background: #E2E8F0;
+  border-radius: 10px;
+}
+.table-container-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0C4A6E 0%, #F97316 100%);
+  border-radius: 10px;
 }
 .table-container-scroll thead th {
   position: sticky;
@@ -742,6 +766,51 @@ html[dir="ltr"] .banner {
   z-index: 5;
   background: #0C4A6E;
   color: #ffffff;
+}
+
+/* عامود التحريك الرأسي المتحرك من أسفل العامود الغامق حتى نهاية الصفحة */
+.table-mover-rail {
+  width: 26px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #082F49 0%, #E2E8F0 16%, #E2E8F0 84%, #082F49 100%);
+  border: 2px solid #0C4A6E;
+  border-radius: 13px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  box-shadow: inset 0 2px 6px rgba(8, 47, 73, 0.16);
+  user-select: none;
+}
+.table-mover-thumb {
+  position: absolute;
+  top: 4px;
+  left: 3px;
+  right: 3px;
+  height: 54px;
+  background: linear-gradient(180deg, #F97316 0%, #EA580C 100%);
+  border: 2px solid #ffffff;
+  border-radius: 9px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.72rem;
+  box-shadow: 0 3px 8px rgba(249, 115, 22, 0.45);
+  transition: background 0.15s ease, transform 0.12s ease;
+  z-index: 2;
+}
+.table-mover-thumb:hover {
+  background: #EA580C;
+  transform: scaleX(1.04);
+}
+.table-mover-thumb:active,
+.table-mover-thumb.dragging {
+  cursor: grabbing;
+  background: #0C4A6E;
+  border-color: #FDBA74;
 }
 
 label{display:block;font-weight:800;font-size:.88rem;margin:11px 0 5px;color:#0F172A;}
@@ -1132,7 +1201,7 @@ tbody tr:hover{background:#F0F9FF;}
   }
 }
 
-@media print{header,nav,.dashboard-subheader,.sidebar-backdrop,.no-print{display:none!important}}
+@media print{header,nav,.dashboard-subheader,.sidebar-backdrop,.table-mover-rail,.no-print{display:none!important}}
 
 /* واجهة تسجيل الدخول الآمنة */
 #loginOverlay {
@@ -1297,7 +1366,7 @@ display: none;
     </div>
   </header>
 
-  <!-- بنر لوحة التحكم والبحث السريع بعرض الصفحة بالكامل (يضم المنطقة العلوية فوق القائمة الرئيسية) -->
+  <!-- بنر لوحة التحكم والبحث السريع بعرض الصفحة بالكامل -->
   <div class="dashboard-subheader no-print">
     <div class="subheader-title-box">
       <div class="subheader-main-row">
@@ -1475,19 +1544,24 @@ display: none;
             
           <div class="card">
             <h3 id="tableTitle">سجل العملاء والمبيعات</h3>
-            <div class="table-container-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th id="thCode">INQ</th>
-                    <th id="thClient">العميل</th>
-                    <th id="thServ">الخدمات والأعداد والأسعار والحالة</th>
-                    <th id="thAmount">المبلغ</th>
-                    <th class="no-print" id="thAction">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody id="salesBody"></tbody>
-              </table>
+            <div class="table-scroll-wrapper">
+              <div class="table-container-scroll" id="salesScrollBox">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="thCode">INQ</th>
+                      <th id="thClient">العميل</th>
+                      <th id="thServ">الخدمات والأعداد والأسعار والحالة</th>
+                      <th id="thAmount">المبلغ</th>
+                      <th class="no-print" id="thAction">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="salesBody"></tbody>
+                </table>
+              </div>
+              <div class="table-mover-rail no-print" data-target="salesScrollBox" title="اسحب عامود التحريك لتحريك بيانات الجدول">
+                <div class="table-mover-thumb" title="اسحب للأعلى والأسفل"><i class="fa-solid fa-up-down"></i></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1503,10 +1577,17 @@ display: none;
             <select id="filterStatus" onchange="filterData()"><option value="all" id="fAllStatus">جميع الحالات</option><option value="مكتمل" id="fOptComplete">مكتمل</option><option value="قيد التنفيذ" id="fOptProgress">قيد التنفيذ</option><option value="معلق" id="fOptPending">معلق</option></select>
             <select id="filterPay" onchange="filterData()"><option value="all" id="fAllPay">جميع طرق الدفع</option><option value="كاش / نقدي" id="fPayCash">كاش / نقدي</option><option value="شبكة" id="fPayCard">شبكة</option><option value="تحويل بنكي" id="fPayTransfer">تحويل بنكي</option></select>
           </div>
-          <div style="overflow-x:auto"><table>
-            <thead><tr><th id="sthCode">INQ</th><th id="sthClient">العميل</th><th id="sthPhone">الجوال</th><th id="sthServ">الخدمات والأعداد والأسعار</th><th id="sthAmount">المبلغ</th></tr></thead>
-            <tbody id="searchBody"></tbody>
-          </table></div>
+          <div class="table-scroll-wrapper" style="min-height:240px;max-height:560px;">
+            <div class="table-container-scroll" id="searchScrollBox">
+              <table>
+                <thead><tr><th id="sthCode">INQ</th><th id="sthClient">العميل</th><th id="sthPhone">الجوال</th><th id="sthServ">الخدمات والأعداد والأسعار</th><th id="sthAmount">المبلغ</th></tr></thead>
+                <tbody id="searchBody"></tbody>
+              </table>
+            </div>
+            <div class="table-mover-rail no-print" data-target="searchScrollBox" title="اسحب عامود التحريك لتحريك نتائج البحث">
+              <div class="table-mover-thumb" title="اسحب للأعلى والأسفل"><i class="fa-solid fa-up-down"></i></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1549,10 +1630,17 @@ display: none;
       <section id="p4" class="page">
         <div class="banner" id="banner4">صفحة الصيانة الدورية - العملاء اللي عدى عليهم 6 شهور أو أكثر</div>
         <div class="card"><h3 id="maintCardTitle">تنبيهات الصيانة الدورية</h3>
-          <div style="overflow-x:auto"><table>
-            <thead><tr><th id="mthCode">INQ</th><th id="mthClient">العميل</th><th id="mthPhone">الجوال</th><th id="mthDate">آخر صيانة</th><th id="mthServ">الخدمات والأعداد</th></tr></thead>
-            <tbody id="maintBody"></tbody>
-          </table></div>
+          <div class="table-scroll-wrapper" style="min-height:240px;max-height:560px;">
+            <div class="table-container-scroll" id="maintScrollBox">
+              <table>
+                <thead><tr><th id="mthCode">INQ</th><th id="mthClient">العميل</th><th id="mthPhone">الجوال</th><th id="mthDate">آخر صيانة</th><th id="mthServ">الخدمات والأعداد</th></tr></thead>
+                <tbody id="maintBody"></tbody>
+              </table>
+            </div>
+            <div class="table-mover-rail no-print" data-target="maintScrollBox" title="اسحب عامود التحريك لتحريك بيانات الصيانة الدورية">
+              <div class="table-mover-thumb" title="اسحب للأعلى والأسفل"><i class="fa-solid fa-up-down"></i></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1583,18 +1671,23 @@ display: none;
               </form>
             </div>
 
-            <div style="overflow-x:auto;margin-top:14px;">
-              <table>
-                <thead>
-                  <tr>
-                    <th id="ethName">الاسم</th>
-                    <th id="ethRole">الوظيفة</th>
-                    <th id="ethPhone">الجوال</th>
-                    <th id="ethAction">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody id="empBody"></tbody>
-              </table>
+            <div class="table-scroll-wrapper" style="min-height:170px;max-height:360px;margin-top:14px;">
+              <div class="table-container-scroll" id="empScrollBox">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="ethName">الاسم</th>
+                      <th id="ethRole">الوظيفة</th>
+                      <th id="ethPhone">الجوال</th>
+                      <th id="ethAction">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="empBody"></tbody>
+                </table>
+              </div>
+              <div class="table-mover-rail no-print" data-target="empScrollBox" title="اسحب عامود التحريك لتحريك قائمة الموظفين">
+                <div class="table-mover-thumb" title="اسحب للأعلى والأسفل"><i class="fa-solid fa-up-down"></i></div>
+              </div>
             </div>
           </div>
 
@@ -1733,19 +1826,24 @@ display: none;
 
           <div class="card">
             <h3 id="fuelTableTitle">سجل وقود السيارة (بنزين / ديزل / غسيل سيارة)</h3>
-            <div class="table-container-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th id="fthDate">التاريخ</th>
-                    <th id="fthType">نوع الوقود</th>
-                    <th id="fthDesc">الوصف / ملاحظة</th>
-                    <th id="fthAmount">المبلغ</th>
-                    <th class="no-print" id="fthAction">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody id="fuelBody"></tbody>
-              </table>
+            <div class="table-scroll-wrapper">
+              <div class="table-container-scroll" id="fuelScrollBox">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="fthDate">التاريخ</th>
+                      <th id="fthType">نوع الوقود</th>
+                      <th id="fthDesc">الوصف / ملاحظة</th>
+                      <th id="fthAmount">المبلغ</th>
+                      <th class="no-print" id="fthAction">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fuelBody"></tbody>
+                </table>
+              </div>
+              <div class="table-mover-rail no-print" data-target="fuelScrollBox" title="اسحب عامود التحريك لتحريك سجل الوقود">
+                <div class="table-mover-thumb" title="اسحب للأعلى والأسفل"><i class="fa-solid fa-up-down"></i></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1784,18 +1882,23 @@ display: none;
 
           <div class="card">
             <h3 id="expTableTitle">سجل فواتير مصروفات القسم</h3>
-            <div class="table-container-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th id="ethExpDate">التاريخ</th>
-                    <th id="ethExpDesc">وصف الفاتورة</th>
-                    <th id="ethExpAmount">المبلغ / الإجمالي</th>
-                    <th class="no-print" id="ethExpAction">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody id="expenseBody"></tbody>
-              </table>
+            <div class="table-scroll-wrapper">
+              <div class="table-container-scroll" id="expenseScrollBox">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="ethExpDate">التاريخ</th>
+                      <th id="ethExpDesc">وصف الفاتورة</th>
+                      <th id="ethExpAmount">المبلغ / الإجمالي</th>
+                      <th class="no-print" id="ethExpAction">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expenseBody"></tbody>
+                </table>
+              </div>
+              <div class="table-mover-rail no-print" data-target="expenseScrollBox" title="اسحب عامود التحريك لتحريك سجل الفواتير">
+                <div class="table-mover-thumb" title="اسحب للأعلى والأسفل"><i class="fa-solid fa-up-down"></i></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1881,22 +1984,27 @@ display: none;
               <span id="inspSelectedTypeBadge" class="badge wait" style="font-size:0.92rem; padding:5px 14px;">منزل</span>
             </div>
 
-            <div class="table-container-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th id="inspThLoc">الدور / الغرفة</th>
-                    <th id="inspThNote">ملاحظة</th>
-                    <th id="inspThDuct">عدد الدكت</th>
-                    <th id="inspThSplit">عدد الاسبليت</th>
-                    <th id="inspThOutdoor">عدد غسيل ماكينة خارجية</th>
-                    <th id="inspThVent">فتحة تهوية</th>
-                    <th class="no-print" id="inspThAct">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody id="inspBody"></tbody>
-              </table>
+            <div class="table-scroll-wrapper" style="min-height:220px;max-height:460px;">
+              <div class="table-container-scroll" id="inspScrollBox">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th id="inspThLoc">الدور / الغرفة</th>
+                      <th id="inspThNote">ملاحظة</th>
+                      <th id="inspThDuct">عدد الدكت</th>
+                      <th id="inspThSplit">عدد الاسبليت</th>
+                      <th id="inspThOutdoor">عدد غسيل ماكينة خارجية</th>
+                      <th id="inspThVent">فتحة تهوية</th>
+                      <th class="no-print" id="inspThAct">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inspBody"></tbody>
+                </table>
+              </div>
+              <div class="table-mover-rail no-print" data-target="inspScrollBox" title="اسحب عامود التحريك لتحريك بنود المعاينة">
+                <div class="table-mover-thumb" title="اسحب للأعلى والأسفل"><i class="fa-solid fa-up-down"></i></div>
+              </div>
             </div>
 
             <div class="insp-totals-box">
@@ -2004,6 +2112,110 @@ const $ = id => document.getElementById(id);
 
 function getCurrentLang() {
   return localStorage.getItem('TECHNICAL_24_lang') || 'ar';
+}
+
+/* ==================== عامود التحريك المتحرك للبيانات ==================== */
+function initTableMoverRails() {
+  const rails = document.querySelectorAll('.table-mover-rail');
+  rails.forEach(rail => {
+    if (rail.dataset.bound === '1') return;
+    rail.dataset.bound = '1';
+
+    const targetId = rail.getAttribute('data-target');
+    const scrollBox = $(targetId);
+    const thumb = rail.querySelector('.table-mover-thumb');
+    if (!scrollBox || !thumb) return;
+
+    let isDragging = false;
+    let startY = 0;
+    let startThumbTop = 0;
+
+    function getMetrics() {
+      const railRect = rail.getBoundingClientRect();
+      const pad = 4;
+      const thumbHeight = thumb.offsetHeight || 54;
+      const usableHeight = Math.max(10, railRect.height - (pad * 2) - thumbHeight);
+      const maxScroll = Math.max(0, scrollBox.scrollHeight - scrollBox.clientHeight);
+      return { pad, thumbHeight, usableHeight, maxScroll };
+    }
+
+    function syncThumbFromScroll() {
+      if (isDragging) return;
+      const { pad, usableHeight, maxScroll } = getMetrics();
+      if (maxScroll <= 0) {
+        thumb.style.top = pad + 'px';
+        return;
+      }
+      const ratio = Math.min(1, Math.max(0, scrollBox.scrollTop / maxScroll));
+      thumb.style.top = (pad + ratio * usableHeight) + 'px';
+    }
+
+    function syncScrollFromThumbTop(nextTop) {
+      const { pad, usableHeight, maxScroll } = getMetrics();
+      const clampedTop = Math.min(pad + usableHeight, Math.max(pad, nextTop));
+      thumb.style.top = clampedTop + 'px';
+      if (maxScroll > 0 && usableHeight > 0) {
+        const ratio = (clampedTop - pad) / usableHeight;
+        scrollBox.scrollTop = ratio * maxScroll;
+      }
+    }
+
+    scrollBox.addEventListener('scroll', syncThumbFromScroll, { passive: true });
+
+    rail.addEventListener('pointerdown', function(e) {
+      if (e.target === thumb || thumb.contains(e.target)) return;
+      const railRect = rail.getBoundingClientRect();
+      const { thumbHeight } = getMetrics();
+      const clickY = e.clientY - railRect.top - (thumbHeight / 2);
+      syncScrollFromThumbTop(clickY);
+    });
+
+    thumb.addEventListener('pointerdown', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      isDragging = true;
+      startY = e.clientY;
+      startThumbTop = parseFloat(thumb.style.top) || 4;
+      thumb.classList.add('dragging');
+      thumb.setPointerCapture(e.pointerId);
+    });
+
+    thumb.addEventListener('pointermove', function(e) {
+      if (!isDragging) return;
+      const deltaY = e.clientY - startY;
+      syncScrollFromThumbTop(startThumbTop + deltaY);
+    });
+
+    function stopDragging(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      thumb.classList.remove('dragging');
+      if (e && thumb.hasPointerCapture && thumb.hasPointerCapture(e.pointerId)) {
+        thumb.releasePointerCapture(e.pointerId);
+      }
+    }
+
+    thumb.addEventListener('pointerup', stopDragging);
+    thumb.addEventListener('pointercancel', stopDragging);
+
+    window.addEventListener('resize', syncThumbFromScroll);
+    setTimeout(syncThumbFromScroll, 80);
+  });
+}
+
+function refreshAllMoverRails() {
+  document.querySelectorAll('.table-mover-rail').forEach(rail => {
+    const targetId = rail.getAttribute('data-target');
+    const scrollBox = $(targetId);
+    const thumb = rail.querySelector('.table-mover-thumb');
+    if (!scrollBox || !thumb) return;
+    const pad = 4;
+    const thumbHeight = thumb.offsetHeight || 54;
+    const usableHeight = Math.max(10, rail.clientHeight - (pad * 2) - thumbHeight);
+    const maxScroll = Math.max(0, scrollBox.scrollHeight - scrollBox.clientHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollBox.scrollTop / maxScroll)) : 0;
+    thumb.style.top = (pad + ratio * usableHeight) + 'px';
+  });
 }
 
 /* التحكم في فتح وإغلاق القائمة الجانبية */
@@ -2297,7 +2509,7 @@ const translations = {
     tableTitle: "গ্রাহক ও বিক্রয় তালিকা", thCode: "INQ", thClient: "গ্রাহক", thServ: "সেবা, সংখ্যা, মূল্য ও অবস্থা", thAmount: "পরিমাণ", thAction: "অ্যাকশন",
     banner2: "স্মার্ট অনুসন্ধান পৃষ্ঠা", searchCardTitle: "স্মার্ট অনুসন্ধান ও ফিল্টার", fAllStatus: "সব অবস্থা", fAllPay: "সব পেমেন্ট পদ্ধতি", sthCode: "INQ", sthClient: "গ্রাহক", sthPhone: "মোবাইল", sthServ: "সেবা, সংখ্যা ও মূল্য", sthAmount: "পরিমাণ",
     banner3: "রিপোর্ট পৃষ্ঠা - মাসিক বিক্রয়, চার্ট ও রিপোর্ট", repCardTitle: "মাসিক বা সম্পূর্ণ বিক্রয় রিপোর্ট বের করুন (Excel বা প্রিন্ট)",
-    lblPickMonth: "মাস ও বছর নির্বাচন করুন:", btnPrintMonthText: "মাসের রিপোর্ট প্রিন্ট", btnPrintAllText: "সব প্রিন্ট করুন (মোট সিস্টেম)",
+    lblPickMonth: "মাস ও বছর নির্বাচন করুন:", btnPrintMonthText: "মাসের রিপোর্ট প্রিন্ট", btnPrintAllText: "সব প্রিন্ট করুন (মোট সিস্টম)",
     chartCardTitle: "মাসিক বিক্রয়: কর্মক্ষমতা", btnBarText: "বার ভিউ", btnLineText: "লাইন ভিউ", btnExportChartText: "এক্সপোর্ট", btnPrintChartText: "প্রিন্ট",
     banner4: "নিয়মিত রক্ষণাবেক্ষণ - ৬ মাস বা তার বেশি পুরনো গ্রাহক", maintCardTitle: "নিয়মিত রক্ষণাবেক্ষণ সতর্কতা",
     mthCode: "INQ", mthClient: "গ্রাহক", mthPhone: "মোবাইল", mthDate: "সর্বশেষ রক্ষণাবেক্ষণ", mthServ: "সেবা ও সংখ্যা",
@@ -2571,6 +2783,7 @@ function initAppSession() {
     if($('formCardContainer')) $('formCardContainer').style.display = 'flex';
     if($('adminEmpSection')) $('adminEmpSection').style.display = 'block';
     if($('mediaFormCard')) $('mediaFormCard').style.display = 'flex';
+    initTableMoverRails();
     renderSales();
     renderEmps();
     renderFuel();
@@ -2676,6 +2889,7 @@ function goPage(id, btn){
   if(id==='p7') { renderFuel(); renderExpenses(); updateExpenseStats(); }
   if(id==='p8') { renderInspection(); }
   if(id==='p9') { renderGuideItems(); }
+  setTimeout(refreshAllMoverRails, 60);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -3282,6 +3496,7 @@ function renderInspection() {
   if ($('inspTotalOutdoor')) $('inspTotalOutdoor').innerText = tots.tOutdoor;
   if ($('inspTotalVent')) $('inspTotalVent').innerText = tots.tVent;
   if ($('inspGrandTotal')) $('inspGrandTotal').innerText = tots.grandTotal;
+  refreshAllMoverRails();
 }
 
 if ($('inspInq')) {
@@ -3457,6 +3672,7 @@ function renderSales(){
   if($('sCash')) $('sCash').innerText = cash.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + cur;
   if($('sCard')) $('sCard').innerText = card.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' ' + cur;
   if($('sCount')) $('sCount').innerText = salesData.length;
+  refreshAllMoverRails();
 }
 
 function renderFuel() {
@@ -3480,6 +3696,7 @@ function renderFuel() {
   });
   if($('fuelBody')) $('fuelBody').innerHTML = html || `<tr><td colspan="5" style="text-align:center">${tText('noDataText')}</td></tr>`;
   updateExpenseStats();
+  refreshAllMoverRails();
 }
 
 function handleFuelSubmit(e){
@@ -3585,6 +3802,7 @@ function renderExpenses() {
   });
   if($('expenseBody')) $('expenseBody').innerHTML = html || `<tr><td colspan="4" style="text-align:center">${tText('noDataText')}</td></tr>`;
   updateExpenseStats();
+  refreshAllMoverRails();
 }
 
 function handleExpenseSubmit(e){
@@ -3758,6 +3976,7 @@ function filterData(){
     }
   });
   $('searchBody').innerHTML = html || `<tr><td colspan="5" style="text-align:center">${tText('noResultsText')}</td></tr>`;
+  refreshAllMoverRails();
 }
 
 function renderMaint(){
@@ -3772,6 +3991,7 @@ function renderMaint(){
     }
   });
   $('maintBody').innerHTML = html || `<tr><td colspan="5" style="text-align:center">${tText('noDataText')}</td></tr>`;
+  refreshAllMoverRails();
 }
 
 function renderEmps(){
@@ -3786,6 +4006,7 @@ function renderEmps(){
     });
     $('empBody').innerHTML = html || `<tr><td colspan="4" style="text-align:center">${tText('noDataText')}</td></tr>`;
     localStorage.setItem('tc24_emps', JSON.stringify(empData));
+    refreshAllMoverRails();
   }
 }
 
@@ -4051,54 +4272,55 @@ function generateStyledExcelSheet(rowsList, reportTitle, fileName) {
       </colgroup>
       <tr style="height:42px;mso-height-source:userset;">
         <td colspan="8" style="background:#0f766e;color:#ffffff;font-size:15pt;font-weight:bold;text-align:center;padding:14px 18px;border:1px solid #0f766e;">
-          TECHNICAL_24 _قسم المكيف SP3 — ${escapeExcelCell(reportTitle)}
+          TECHNICAL_24 _قسم المكيف SP3 - ${escapeExcelCell(reportTitle)}
         </td>
       </tr>
-      <tr style="height:34px;mso-height-source:userset;">
-        <td colspan="8" style="background:#e6f4f5;color:#0f766e;font-size:11pt;font-weight:bold;text-align:center;padding:10px 18px;border:1px solid #94a3b8;">
-          إجمالي المدفوع: ${totalPaid.toFixed(2)} ريال   |   عدد العمليات: ${sorted.length}
+      <tr style="height:30px;mso-height-source:userset;">
+        <td colspan="8" style="background:#e6f4f5;color:#0f766e;font-size:10.5pt;font-weight:bold;text-align:center;padding:8px 14px;border:1px solid #94a3b8;">
+          مرتب تصاعدياً حسب التاريخ (من الأقدم إلى الأحدث) | تاريخ التصدير: ${new Date().toLocaleDateString('ar-SA')}
         </td>
       </tr>
-      <tr style="background:#149399;color:#ffffff;font-weight:bold;font-size:11pt;height:38px;mso-height-source:userset;">
-        <th style="border:1px solid #0f766e;padding:12px 16px;text-align:center;white-space:nowrap;">التاريخ</th>
-        <th style="border:1px solid #0f766e;padding:12px 16px;text-align:center;white-space:nowrap;">INQ</th>
-        <th style="border:1px solid #0f766e;padding:12px 18px;text-align:right;white-space:nowrap;">اسم العميل</th>
-        <th style="border:1px solid #0f766e;padding:12px 16px;text-align:center;white-space:nowrap;">رقم جواله</th>
-        <th style="border:1px solid #0f766e;padding:12px 18px;text-align:center;white-space:nowrap;">دفع كام (ريال)</th>
-        <th style="border:1px solid #0f766e;padding:12px 18px;text-align:right;white-space:nowrap;">الخدمات والأعداد والأسعار</th>
-        <th style="border:1px solid #0f766e;padding:12px 16px;text-align:center;white-space:nowrap;">طريقة الدفع</th>
-        <th style="border:1px solid #0f766e;padding:12px 16px;text-align:center;white-space:nowrap;">الحالة</th>
+      <tr style="background:#0c4a6e;color:#ffffff;font-weight:bold;font-size:11pt;height:38px;mso-height-source:userset;">
+        <th style="border:1px solid #082f49;padding:12px 16px;text-align:center;white-space:nowrap;">التاريخ</th>
+        <th style="border:1px solid #082f49;padding:12px 16px;text-align:center;white-space:nowrap;">INQ</th>
+        <th style="border:1px solid #082f49;padding:12px 18px;text-align:right;white-space:nowrap;">اسم العميل</th>
+        <th style="border:1px solid #082f49;padding:12px 16px;text-align:center;white-space:nowrap;">رقم الجوال</th>
+        <th style="border:1px solid #082f49;padding:12px 18px;text-align:center;white-space:nowrap;">المبلغ المدفوع (ريال)</th>
+        <th style="border:1px solid #082f49;padding:12px 18px;text-align:right;white-space:nowrap;">الخدمات</th>
+        <th style="border:1px solid #082f49;padding:12px 16px;text-align:center;white-space:nowrap;">طريقة الدفع</th>
+        <th style="border:1px solid #082f49;padding:12px 16px;text-align:center;white-space:nowrap;">الحالة</th>
       </tr>
-      ${trHtml}
-      <tr style="background:#dcfce7;font-weight:bold;font-size:11.5pt;color:#14532d;height:38px;mso-height-source:userset;">
-        <td colspan="4" style="border:1px solid #64748b;padding:12px 18px;text-align:right;">الإجمالي</td>
-        <td style="border:1px solid #64748b;padding:12px 18px;text-align:center;font-size:12pt;mso-number-format:'#,##0.00';white-space:nowrap;" x:fmla="${sumFormula}">${totalPaid.toFixed(2)}</td>
-        <td colspan="3" style="border:1px solid #64748b;padding:12px 18px;text-align:center;">تم التصدير بواسطة: ESLAM MARZOUK</td>
+      ${trHtml || `<tr style="height:34px;"><td colspan="8" style="border:1px solid #94a3b8;text-align:center;padding:14px;">لا توجد بيانات متاحة</td></tr>`}
+      <tr style="background:#d1fae5;color:#064e3b;font-weight:bold;font-size:11.5pt;height:40px;mso-height-source:userset;">
+        <td colspan="4" style="border:1px solid #0f766e;padding:12px 18px;text-align:center;">إجمالي المبالغ المدفوعة</td>
+        <td style="border:1px solid #0f766e;padding:12px 18px;text-align:center;font-size:12pt;color:#065f46;mso-number-format:'#,##0.00';white-space:nowrap;" ${sorted.length > 0 ? `data-formula="${sumFormula}"` : ''}>${sorted.length > 0 ? `=SUM(E${startRow}:E${endRow})` : totalPaid.toFixed(2)}</td>
+        <td colspan="3" style="border:1px solid #0f766e;padding:12px 18px;text-align:center;">عدد السجلات: ${sorted.length}</td>
       </tr>
     </table>
-  </body></html>`;
+  </body>
+  </html>`;
 
-  const blob = new Blob(['\uFEFF' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-  const link = document.createElement('a');
-  const url = URL.createObjectURL(blob);
-  link.href = url;
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2500);
+  let blob = new Blob(["\ufeff", excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
 function exportDetailedExcelAll() {
   salesData = getSharedSales();
   if (!salesData.length) {
-    alert('لا توجد بيانات للتصدير!');
+    alert('لا توجد بيانات مبيعات لتصديرها!');
     return;
   }
   generateStyledExcelSheet(
     salesData,
-    'تقرير مفصل لكافة المبيعات والعملاء',
-    'TECHNICAL_24_Detailed_All_Sales.xls'
+    'تقرير المبيعات التفصيلي الكامل',
+    'TECHNICAL_24_المبيعات_الكاملة.xls'
   );
 }
 
@@ -4106,18 +4328,18 @@ function exportDetailedExcelByMonth() {
   salesData = getSharedSales();
   let m = $('settingsExcelMonth') ? $('settingsExcelMonth').value : '';
   if (!m) {
-    alert('الرجاء اختيار الشهر أولاً من حقل الشهر!');
+    alert('الرجاء اختيار الشهر والسنة أولاً لتصدير شيت Excel للشهر المحدد!');
     return;
   }
-  let filtered = salesData.filter(s => s.date && s.date.trim().startsWith(m));
+  let filtered = salesData.filter(s => s.date && s.date.startsWith(m));
   if (!filtered.length) {
-    alert('لا توجد بيانات مسجلة في هذا الشهر (' + m + ')');
+    alert('لا توجد بيانات مبيعات مسجلة في الشهر المحدد (' + m + ')!');
     return;
   }
   generateStyledExcelSheet(
     filtered,
-    'تقرير مفصل لمبيعات شهر ' + m,
-    'TECHNICAL_24_Detailed_' + m + '.xls'
+    `تقرير المبيعات التفصيلي لشهر ${m}`,
+    `TECHNICAL_24_مبيعات_${m}.xls`
   );
 }
 
@@ -4125,103 +4347,32 @@ function exportExcel(){
   exportDetailedExcelAll();
 }
 
-function printSingleMonth(){
+function printInvoice(i){
   salesData = getSharedSales();
-  let m = $('reportMonthPicker').value;
-  if(!m){ alert('الرجاء اختيار الشهر أولاً'); return; }
-  let filtered = sortSalesByDateAsc(salesData.filter(s => s.date && s.date.trim().startsWith(m)));
-  if(!filtered.length){ alert('لا توجد بيانات مسجلة في هذا الشهر ('+m+')'); return; }
-
-  let totalMonth = 0, cashMonth = 0, cardMonth = 0, rowsHtml = '';
-  filtered.forEach((s, idx)=>{
-    let cost = Number(s.cost) || 0;
-    totalMonth += cost;
-    if(s.payMethod === 'كاش / نقدي') cashMonth += cost; else cardMonth += cost;
-    let servText = formatServicesText(s);
-    let cleanDate = (s.date || '').trim();
-    rowsHtml += '<tr>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+(idx+1)+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">INQ: '+s.code+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;">'+s.client+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;white-space:nowrap;">'+cleanDate+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;">'+servText+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+s.payMethod+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:left;font-weight:bold;">'+cost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})+' ريال</td>'
-      + '</tr>';
-  });
-
-  let w = window.open('', '_blank', 'width=850,height=750');
+  let s = salesData[i];
+  let w = window.open('','','width=750,height=650');
   if(!w) return;
-  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير شهر ${m}</title></head>  
-    <body style="font-family:Tahoma;padding:24px;color:#1e293b;">  
-      <div style="max-width:780px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:22px;">  
-        <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 - تقرير المبيعات الشهري</h2>  
-        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:16px;">عن شهر: ${m} (عدد العمليات: ${filtered.length} عملية)</p>  
-        <table style="width:100%;border-collapse:collapse;margin-bottom:18px;font-size:0.9rem;">  
-          <thead><tr style="background:#e6f4f5;color:#0f766e;"><th style="padding:8px;border:1px solid #bae6fd;">#</th><th style="padding:8px;border:1px solid #bae6fd;">INQ</th><th style="padding:8px;border:1px solid #bae6fd;">العميل</th><th style="padding:8px;border:1px solid #bae6fd;">التاريخ</th><th style="padding:8px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:8px;border:1px solid #bae6fd;">الدفع</th><th style="padding:8px;border:1px solid #bae6fd;text-align:left;">المبلغ</th></tr></thead>  
-          <tbody>${rowsHtml}</tbody>  
-        </table>  
-        <div style="background:#f4f9fa;border:1px solid #bae6fd;border-radius:8px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:bold;color:#0f766e;">
-          <div>المحصل كاش (للشهر): ${cashMonth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
-          <div>المحصل شبكة / تحويل (للشهر): ${cardMonth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
-        </div>
-        <h3 style="text-align:left;background:#e6f4f5;padding:10px;border-radius:8px;color:#0f766e;">إجمالي مبيعات شهر (${m}): ${totalMonth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
-        <div style="margin-top:32px;text-align:left;font-weight:bold;font-size:1.05rem;border-top:1px dashed #0f766e;padding-top:14px;">تم بواسطة: إسلام أحمد</div>  
-      </div>  
-    </body></html>`);  
-  w.document.close();  
-  w.focus();  
-  setTimeout(function(){ w.print(); w.close(); }, 400);  
+  let servText = formatServicesText(s);
+  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة عميل - ${s.client}</title></head><body style="font-family:Tahoma;padding:30px;color:#1e293b;">  
+    <div style="max-width:650px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:25px;">  
+      <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>  
+      <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:25px;">إيصال استلام خدمة وصيانة مكيفات</p>  
+      <p><b>رقم الفاتورة / INQ:</b> INQ: ${s.code}</p>  
+      <p><b>اسم العميل:</b> ${s.client}</p>  
+      <p><b>رقم الجوال:</b> ${s.phone || '-'}</p>  
+      <p><b>الخدمات المنفذة والأعداد والأسعار:</b> ${servText}</p>  
+      <p><b>الحالة:</b> ${s.status}</p>  
+      <p><b>طريقة الدفع:</b> ${s.payMethod}</p>  
+      <p><b>التاريخ:</b> ${s.date}</p>  
+      <h3 style="text-align:left;background:#e6f4f5;padding:10px;border-radius:8px;color:#0f766e;">الإجمالي: ${s.cost} ريال</h3>  
+      <div style="margin-top:40px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0f766e;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
+    </div>  
+  </body></html>`);  
+  w.document.close(); w.focus(); setTimeout(function(){ w.print(); w.close(); }, 300);  
 }
 
-function printAllSalesReport(){
-  salesData = getSharedSales();
-  if(!salesData.length){ alert('لا توجد بيانات مسجلة للطباعة'); return; }
-  let sortedAll = sortSalesByDateAsc(salesData);
-  let totalAll = 0, cashAll = 0, cardAll = 0, rowsHtml = '';
-  sortedAll.forEach((s, idx)=>{
-    let cost = Number(s.cost) || 0;
-    totalAll += cost;
-    if(s.payMethod === 'كاش / نقدي') cashAll += cost; else cardAll += cost;
-    let servText = formatServicesText(s);
-    let cleanDate = (s.date || '').trim();
-    rowsHtml += '<tr>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+(idx+1)+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;font-weight:bold;">INQ: '+s.code+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;">'+s.client+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;white-space:nowrap;">'+cleanDate+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;">'+servText+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:center;">'+s.payMethod+'</td>'
-      + '<td style="padding:8px;border:1px solid #bae6fd;text-align:left;font-weight:bold;">'+cost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})+' ريال</td>'
-      + '</tr>';
-  });
-
-  let w = window.open('', '_blank', 'width=850,height=750');
-  if(!w) return;
-  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>التقرير العام للمبيعات - TECHNICAL_24</title></head>  
-    <body style="font-family:Tahoma;padding:24px;color:#1e293b;">  
-      <div style="max-width:780px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:22px;">  
-        <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 - التقرير الشامل</h2>  
-        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:16px;">كافة العمليات المسجلة بالنظام (${sortedAll.length} عملية)</p>  
-        <table style="width:100%;border-collapse:collapse;margin-bottom:18px;font-size:0.9rem;">  
-          <thead><tr style="background:#e6f4f5;color:#0f766e;"><th style="padding:8px;border:1px solid #bae6fd;">#</th><th style="padding:8px;border:1px solid #bae6fd;">INQ</th><th style="padding:8px;border:1px solid #bae6fd;">العميل</th><th style="padding:8px;border:1px solid #bae6fd;">التاريخ</th><th style="padding:8px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:8px;border:1px solid #bae6fd;">الدفع</th><th style="padding:8px;border:1px solid #bae6fd;text-align:left;">المبلغ</th></tr></thead>  
-          <tbody>${rowsHtml}</tbody>  
-        </table>  
-        <div style="background:#f4f9fa;border:1px solid #bae6fd;border-radius:8px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-weight:bold;color:#0f766e;">
-          <div>إجمالي المحصل كاش: ${cashAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
-          <div>إجمالي المحصل شبكة / تحويل: ${cardAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>
-        </div>
-        <h3 style="text-align:left;background:#e6f4f5;padding:10px;border-radius:8px;color:#0f766e;">الإجمالي العام لكل المبيعات: ${totalAll.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
-        <div style="margin-top:32px;text-align:left;font-weight:bold;font-size:1.05rem;border-top:1px dashed #0f766e;padding-top:14px;">تم بواسطة: إسلام أحمد</div>  
-      </div>  
-    </body></html>`);  
-  w.document.close();  
-  w.focus();  
-  setTimeout(function(){ w.print(); w.close(); }, 400);  
-}
-
+let monthlyChartObj = null;
 let currentChartType = 'bar';
-let chartInstance = null;
 
 function switchChartType(type) {
   currentChartType = type;
@@ -4230,56 +4381,46 @@ function switchChartType(type) {
   renderChart(type);
 }
 
-function renderChart(type = 'bar') {
+function renderChart(type){
+  if(type) currentChartType = type;
   salesData = getSharedSales();
-  let monthly = {};
-  salesData.forEach(s => {
-    let m = (s.date || '').slice(0, 7);
-    if (m) monthly[m] = (monthly[m] || 0) + (Number(s.cost) || 0);
+  let map = {};
+  salesData.forEach(s=>{
+    if(s.date){
+      let m = s.date.slice(0,7);
+      map[m] = (map[m]||0) + (Number(s.cost)||0);
+    }
   });
-  let labels = Object.keys(monthly).sort();
-  let vals = labels.map(k => monthly[k]);
+  let sortedKeys = Object.keys(map).sort();
+  let labels = sortedKeys;
+  let values = sortedKeys.map(k=>map[k]);
+  let ctx = $('monthlyChart');
+  if(!ctx) return;
+  if(monthlyChartObj) monthlyChartObj.destroy();
 
-  if (!labels.length) {
-    labels = [new Date().toISOString().slice(0, 7)];
-    vals = [0];
-  }
-
-  let canvas = $('monthlyChart');
-  if (!canvas || typeof Chart === 'undefined') return;
-  if (chartInstance) chartInstance.destroy();
-
-  const ctx = canvas.getContext('2d');
   const cur = tText('currencyWord');
+  const isBar = currentChartType === 'bar';
 
-  let datasetConfig = type === 'line' ? {
-    label: `${tText('st1Title')} (${cur})`,
-    data: vals,
-    borderColor: '#0C4A6E',
-    backgroundColor: 'rgba(249, 115, 22, 0.2)',
-    borderWidth: 3.5,
-    pointBackgroundColor: '#F97316',
-    pointBorderColor: '#ffffff',
-    pointBorderWidth: 2,
-    pointRadius: 5,
-    fill: true,
-    tension: 0.35
-  } : {
-    label: `${tText('st1Title')} (${cur})`,
-    data: vals,
-    backgroundColor: 'rgba(12, 74, 110, 0.92)',
-    hoverBackgroundColor: '#F97316',
-    borderColor: '#082F49',
-    borderWidth: 2,
-    borderRadius: 10,
-    maxBarThickness: 54
-  };
-
-  chartInstance = new Chart(ctx, {
-    type: type,
+  monthlyChartObj = new Chart(ctx, {
+    type: currentChartType,
     data: {
-      labels: labels,
-      datasets: [datasetConfig]
+      labels: labels.length ? labels : ['لا توجد بيانات'],
+      datasets: [{
+        label: `${tText('st1Title')} (${cur})`,
+        data: values.length ? values : [0],
+        backgroundColor: isBar ? 'rgba(12, 74, 110, 0.88)' : 'rgba(249, 115, 22, 0.16)',
+        hoverBackgroundColor: isBar ? '#F97316' : 'rgba(249, 115, 22, 0.25)',
+        borderColor: isBar ? '#082F49' : '#F97316',
+        borderWidth: isBar ? 1.5 : 3,
+        borderRadius: isBar ? { topLeft: 10, topRight: 10 } : 0,
+        borderSkipped: false,
+        fill: !isBar,
+        tension: 0.35,
+        pointRadius: 5,
+        pointBackgroundColor: '#F97316',
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 2
+      }]
     },
     options: {
       responsive: true,
@@ -4287,28 +4428,47 @@ function renderChart(type = 'bar') {
       plugins: {
         legend: {
           display: true,
-          labels: { font: { family: 'Cairo', weight: '800', size: 13 }, color: '#0C4A6E' }
+          position: 'top',
+          labels: {
+            font: { family: 'Cairo', weight: 'bold', size: 12 },
+            color: '#0C4A6E'
+          }
         },
         tooltip: {
-          titleFont: { family: 'Cairo', weight: '800' },
-          bodyFont: { family: 'Cairo', weight: '700' },
+          backgroundColor: '#082F49',
+          titleFont: { family: 'Cairo', weight: 'bold', size: 13 },
+          bodyFont: { family: 'Cairo', weight: 'bold', size: 13 },
+          padding: 10,
+          cornerRadius: 8,
           callbacks: {
-            label: (c) => ` ${Number(c.parsed.y || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`
+            label: function(context) {
+              const val = Number(context.parsed.y || 0);
+              return ` ${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`;
+            }
           }
         }
       },
       scales: {
         x: {
           grid: { display: false },
-          ticks: { font: { family: 'Cairo', weight: '800', size: 12 }, color: '#0F172A' }
+          ticks: {
+            font: { family: 'Cairo', weight: 'bold', size: 12 },
+            color: '#334155'
+          }
         },
         y: {
           beginAtZero: true,
-          grid: { color: '#E2E8F0' },
+          border: { display: false },
+          grid: {
+            color: '#E2E8F0',
+            lineWidth: 1
+          },
           ticks: {
-            font: { family: 'Cairo', weight: '700', size: 12 },
+            font: { family: 'Cairo', weight: 'bold', size: 11 },
             color: '#475569',
-            callback: (v) => Number(v).toLocaleString('en-US')
+            callback: function(value) {
+              return Number(value).toLocaleString('en-US');
+            }
           }
         }
       }
@@ -4316,35 +4476,61 @@ function renderChart(type = 'bar') {
   });
 }
 
-function printInvoice(i){
+function printSingleMonth(){
   salesData = getSharedSales();
-  let s = salesData[i];
-  let w = window.open('','','width=650,height=700');
+  let m = $('reportMonthPicker').value;
+  if(!m){ alert('الرجاء اختيار الشهر أولاً'); return; }
+  let filtered = salesData.filter(s => s.date && s.date.startsWith(m));
+  if(!filtered.length){ alert('لا توجد مبيعات مسجلة في هذا الشهر ('+m+')'); return; }
+  let total = 0, rows = '';
+  filtered.forEach((s, i)=>{
+    let amt = Number(s.cost) || 0;
+    total += amt;
+    rows += `<tr><td style="padding:10px;border:1px solid #bae6fd;text-align:center;">${i+1}</td><td style="padding:10px;border:1px solid #bae6fd;">INQ: ${s.code}</td><td style="padding:10px;border:1px solid #bae6fd;">${s.client}</td><td style="padding:10px;border:1px solid #bae6fd;">${s.phone||'-'}</td><td style="padding:10px;border:1px solid #bae6fd;">${formatServicesText(s)}</td><td style="padding:10px;border:1px solid #bae6fd;text-align:left;font-weight:bold;">${amt.toFixed(2)} ريال</td></tr>`;
+  });
+  let w = window.open('','','width=800,height=700');
   if(!w) return;
-  let servText = formatServicesText(s);
-  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة عميل - INQ: ${s.code}</title></head>  
+  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير مبيعات شهر ${m}</title></head>  
     <body style="font-family:Tahoma;padding:30px;color:#1e293b;">  
-      <div style="max-width:550px;margin:auto;border:2px solid #0f766e;border-radius:14px;padding:24px;">  
-        <h2 style="text-align:center;color:#0f766e;margin-bottom:6px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>  
-        <p style="text-align:center;color:#64748b;font-weight:bold;margin-bottom:20px;">فاتورة خدمة صيانة وتكييف</p>  
-        <div style="background:#f4f9fa;padding:12px 15px;border-radius:8px;margin-bottom:14px;border:1px solid #bae6fd;">  
-          <p style="margin:6px 0;"><b>رقم الطلب:</b> INQ: ${s.code}</p>  
-          <p style="margin:6px 0;"><b>اسم العميل:</b> ${s.client}</p>  
-          <p style="margin:6px 0;"><b>رقم الجوال:</b> ${s.phone || '-'}</p>  
-          <p style="margin:6px 0;"><b>تاريخ الخدمة:</b> ${s.date}</p>  
-        </div>  
-        <div style="background:#fff;padding:12px 15px;border-radius:8px;margin-bottom:14px;border:1px solid #cbd5e1;">  
-          <p style="margin:6px 0;"><b>تفاصيل الخدمات:</b><br>${servText}</p>  
-          <p style="margin:6px 0;"><b>حالة الخدمة:</b> ${s.status}</p>  
-          <p style="margin:6px 0;"><b>طريقة الدفع:</b> ${s.payMethod}</p>  
-        </div>  
-        <h3 style="text-align:center;background:#e6f4f5;color:#0f766e;padding:12px;border-radius:8px;">الإجمالي المدفوع: ${(Number(s.cost)||0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</h3>  
-        <div style="margin-top:30px;text-align:center;font-size:0.9rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:12px;">شكراً لتعاملكم مع TECHNICAL_24</div>  
+      <div style="max-width:750px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:25px;">  
+        <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>  
+        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:20px;">تقرير مبيعات وإيرادات شهر: ${m}</p>  
+        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">  
+          <thead><tr style="background:#e6f4f5;color:#0f766e;"><th style="padding:10px;border:1px solid #bae6fd;">#</th><th style="padding:10px;border:1px solid #bae6fd;">INQ</th><th style="padding:10px;border:1px solid #bae6fd;">اسم العميل</th><th style="padding:10px;border:1px solid #bae6fd;">الجوال</th><th style="padding:10px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:10px;border:1px solid #bae6fd;text-align:left;">المبلغ</th></tr></thead>  
+          <tbody>${rows}</tbody>  
+        </table>  
+        <h3 style="text-align:left;background:#e6f4f5;padding:10px;border-radius:8px;color:#0f766e;">إجمالي مبيعات الشهر: ${total.toFixed(2)} ريال</h3>  
+        <div style="margin-top:40px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0f766e;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
       </div>  
     </body></html>`);  
-  w.document.close();  
-  w.focus();  
-  setTimeout(function(){ w.print(); w.close(); }, 350);  
+  w.document.close(); w.focus(); setTimeout(function(){ w.print(); w.close(); }, 300);  
+}
+
+function printAllSalesReport(){
+  salesData = getSharedSales();
+  if(!salesData.length){ alert('لا توجد مبيعات في النظام'); return; }
+  let total = 0, rows = '';
+  salesData.forEach((s, i)=>{
+    let amt = Number(s.cost) || 0;
+    total += amt;
+    rows += `<tr><td style="padding:10px;border:1px solid #bae6fd;text-align:center;">${i+1}</td><td style="padding:10px;border:1px solid #bae6fd;">${s.date}</td><td style="padding:10px;border:1px solid #bae6fd;">INQ: ${s.code}</td><td style="padding:10px;border:1px solid #bae6fd;">${s.client}</td><td style="padding:10px;border:1px solid #bae6fd;">${s.phone||'-'}</td><td style="padding:10px;border:1px solid #bae6fd;">${formatServicesText(s)}</td><td style="padding:10px;border:1px solid #bae6fd;text-align:left;font-weight:bold;">${amt.toFixed(2)} ريال</td></tr>`;
+  });
+  let w = window.open('','','width=850,height=700');
+  if(!w) return;
+  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير كافة المبيعات - إجمالي النظام</title></head>  
+    <body style="font-family:Tahoma;padding:30px;color:#1e293b;">  
+      <div style="max-width:800px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:25px;">  
+        <h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>  
+        <p style="text-align:center;font-weight:bold;color:#64748b;margin-bottom:20px;">تقرير كافة المبيعات والإيرادات (إجمالي النظام الشامل)</p>  
+        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">  
+          <thead><tr style="background:#e6f4f5;color:#0f766e;"><th style="padding:10px;border:1px solid #bae6fd;">#</th><th style="padding:10px;border:1px solid #bae6fd;">التاريخ</th><th style="padding:10px;border:1px solid #bae6fd;">INQ</th><th style="padding:10px;border:1px solid #bae6fd;">اسم العميل</th><th style="padding:10px;border:1px solid #bae6fd;">الجوال</th><th style="padding:10px;border:1px solid #bae6fd;">الخدمات</th><th style="padding:10px;border:1px solid #bae6fd;text-align:left;">المبلغ</th></tr></thead>  
+          <tbody>${rows}</tbody>  
+        </table>  
+        <h3 style="text-align:left;background:#e6f4f5;padding:10px;border-radius:8px;color:#0f766e;">الإجمالي الكلي: ${total.toFixed(2)} ريال</h3>  
+        <div style="margin-top:40px;text-align:left;font-weight:bold;font-size:1.1rem;border-top:1px dashed #0f766e;padding-top:15px;">تم بواسطة: إسلام أحمد</div>  
+      </div>  
+    </body></html>`);  
+  w.document.close(); w.focus(); setTimeout(function(){ w.print(); w.close(); }, 300);  
 }
 </script>
 </body>
