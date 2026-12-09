@@ -217,7 +217,7 @@ html[dir="ltr"] .nav-btn {
   flex-direction: column;
 }
 
-/* الشريط العلوي العصري (مطابق للصورة المختارة) */
+/* الشريط العلوي العصري */
 header.modern-topbar {
   background: var(--topbar-bg);
   border-bottom: 1.5px solid var(--border);
@@ -387,8 +387,8 @@ header.modern-topbar {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 9px 14px 9px 36px;
-  font-size: 0.88rem;
+  padding: 10px 14px 10px 38px;
+  font-size: 0.92rem;
   color: var(--text-main);
   box-shadow: var(--shadow-sm);
 }
@@ -409,13 +409,13 @@ header.modern-topbar {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* شريط القسم العلوي المدمج مع زر إضافة عميل جديد (مطابق للصورة) */
+/* شريط القسم العلوي المدمج مع زر إضافة عميل جديد */
 .section-action-bar {
   background: #ffffff;
   border: 1.5px solid var(--border);
   border-right: 4px solid var(--primary-teal);
   border-radius: 14px;
-  padding: 11px 16px;
+  padding: 12px 18px;
   margin-bottom: 18px;
   display: flex;
   align-items: center;
@@ -430,17 +430,17 @@ html[dir="ltr"] .section-action-bar {
 }
 .section-action-title {
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: #0f172a;
 }
 .btn-new-client-pill {
   background: var(--primary-teal);
   color: #ffffff;
   border: none;
-  padding: 9px 18px;
+  padding: 10px 20px;
   border-radius: 11px;
   font-weight: 800;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -458,7 +458,7 @@ html[dir="ltr"] .section-action-bar {
   border: 1.5px solid var(--border);
   border-right: 4px solid var(--primary-teal);
   color: #0f172a;
-  padding: 12px 18px;
+  padding: 13px 18px;
   border-radius: 14px;
   margin-bottom: 18px;
   font-weight: 800;
@@ -469,7 +469,7 @@ html[dir="ltr"] .banner {
   border-left: 4px solid var(--primary-teal);
 }
 
-/* بطاقات المؤشرات الرئيسية (KPI Cards مطابقة للصورة) */
+/* بطاقات المؤشرات الرئيسية */
 .hero-kpi-card {
   background: #ffffff;
   border: 1.5px solid var(--border);
@@ -490,7 +490,7 @@ html[dir="ltr"] .banner {
   gap: 4px;
 }
 .hero-kpi-label {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--muted);
 }
@@ -550,18 +550,24 @@ html[dir="ltr"] .banner {
 }
 .stat b{font-size:1.35rem;color:#0f172a;font-weight:900;}
 
-.grid{display:grid;grid-template-columns:1fr 1.85fr;gap:20px;align-items:start;}
-@media(max-width:1024px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:minmax(360px, 1fr) minmax(420px, 1.75fr);gap:20px;align-items:start;}
+@media(max-width:1180px){
+  .grid{grid-template-columns:minmax(330px, 1fr) minmax(380px, 1.45fr);gap:16px;}
+}
+@media(max-width:960px){
+  .grid{grid-template-columns:1fr;}
+}
 
 .card{
   background:#ffffff;
-  padding:20px 22px;
+  padding:22px 24px;
   border-radius:18px;
   border:1.5px solid var(--border);
   margin-bottom:20px;
   box-shadow: var(--shadow-sm);
+  min-width:0;
 }
-.card h3{color:#0f172a;margin-bottom:16px;border-bottom:1.5px solid #f1f5f9;padding-bottom:10px;font-weight:800;font-size:1.05rem;}
+.card h3{color:#0f172a;margin-bottom:16px;border-bottom:1.5px solid #f1f5f9;padding-bottom:10px;font-weight:800;font-size:1.06rem;}
 
 /* تنسيقات الرسم البياني الاحترافي لصفحة 3 */
 .pill-chart-card {
@@ -625,54 +631,135 @@ html[dir="ltr"] .banner {
 }
 
 .table-container-scroll {
-max-height: 520px;
-overflow-y: auto;
-border: 1px solid var(--border);
-border-radius: 14px;
-background: #fff;
+  max-height: 560px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
 }
 .table-container-scroll thead th {
-position: sticky;
-top: 0;
-z-index: 5;
-background: #f8fbfc;
-color: var(--muted);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #f8fbfc;
+  color: var(--muted);
 }
 
-label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 5px; color:#334155;}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#f8fafc;font-size:.92rem;transition:border-color 0.18s, box-shadow 0.18s;}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary-teal);background:#ffffff;box-shadow:0 0 0 3px rgba(20, 147, 153, 0.12);}
-.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f4f9fa;padding:12px;border:1px solid var(--border);border-radius:13px}
-.service-item{display:flex;flex-direction:column;gap:4px;background:#fff;padding:8px;border-radius:9px;border:1px solid var(--border)}
-.service-item label{font-size:0.78rem;color:var(--primary-dark);margin:0}
-.service-inputs{display:flex;gap:6px}
-.service-inputs input{padding:7px;text-align:center;font-weight:bold;font-size:0.88rem}
-.btn{width:100%;padding:12px;background:var(--primary-teal);color:#fff;border:none;border-radius:11px;font-weight:800;cursor:pointer;margin-top:14px;transition:background 0.2s, transform 0.15s;box-shadow:0 4px 12px rgba(20, 147, 153, 0.2);}
+/* توسيع وتنسيق الخانات لوضع التسجيل العادي المريح */
+label{display:block;font-weight:700;font-size:.92rem;margin:13px 0 6px;color:#1e293b;}
+input,select,textarea{
+  width:100%;
+  min-height:44px;
+  padding:11px 14px;
+  border:1.25px solid var(--border);
+  border-radius:12px;
+  background:#f8fafc;
+  font-size:.96rem;
+  color:#0f172a;
+  transition:border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--primary-teal);
+  background:#ffffff;
+  box-shadow:0 0 0 3px rgba(20, 147, 153, 0.14);
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:12px;
+  background:#f4f9fa;
+  padding:14px;
+  border:1.25px solid var(--border);
+  border-radius:14px;
+}
+.service-item{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+  background:#fff;
+  padding:11px 12px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  min-width:0;
+}
+.service-item label{
+  font-size:0.86rem;
+  font-weight:800;
+  color:var(--primary-dark);
+  margin:0;
+  line-height:1.4;
+  word-break:break-word;
+}
+.service-inputs{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:8px;
+}
+.service-inputs input{
+  min-height:42px;
+  padding:9px 8px;
+  text-align:center;
+  font-weight:bold;
+  font-size:0.94rem;
+  width:100%;
+  min-width:0;
+}
+
+.btn{
+  width:100%;
+  min-height:46px;
+  padding:12px 16px;
+  background:var(--primary-teal);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-weight:800;
+  font-size:0.96rem;
+  cursor:pointer;
+  margin-top:16px;
+  transition:background 0.2s, transform 0.15s;
+  box-shadow:0 4px 12px rgba(20, 147, 153, 0.22);
+}
 .btn:hover{background:var(--primary-dark);}
-.btn2{width:auto;padding:9px 14px;background:#fff;color:var(--primary-dark);border:1.5px solid var(--border);border-radius:11px;font-weight:800;cursor:pointer;transition:all 0.18s;}
+.btn2{
+  width:auto;
+  min-height:42px;
+  padding:10px 15px;
+  background:#fff;
+  color:var(--primary-dark);
+  border:1.5px solid var(--border);
+  border-radius:11px;
+  font-weight:800;
+  font-size:0.9rem;
+  cursor:pointer;
+  transition:all 0.18s;
+}
 .btn2:hover{background:var(--primary-light);border-color:var(--primary-teal);}
-.quick-tag-btn{padding:6px 12px;background:var(--primary-light);color:var(--primary-dark);border:1px solid var(--border);border-radius:8px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.quick-tag-btn{padding:7px 13px;background:var(--primary-light);color:var(--primary-dark);border:1px solid var(--border);border-radius:9px;font-size:0.84rem;font-weight:700;cursor:pointer;transition:all 0.15s;}
 .quick-tag-btn:hover{background:var(--primary-teal);color:#fff;}
 
 table{width:100%;border-collapse:collapse}
-th,td{padding:11px 12px;border-bottom:1px solid #eef4f6;text-align:right;font-size:.88rem}
+th,td{padding:12px 13px;border-bottom:1px solid #eef4f6;text-align:right;font-size:.9rem;vertical-align:middle;}
 html[dir="ltr"] th, html[dir="ltr"] td {text-align:left;}
-th{background:#f8fbfc;color:var(--muted);font-weight:800;font-size:0.82rem;}
+th{background:#f8fbfc;color:var(--muted);font-weight:800;font-size:0.84rem;white-space:nowrap;}
 tbody tr:hover{background:#f8fbfc;}
-.badge{padding:4px 9px;border-radius:7px;font-size:.78rem;font-weight:800}
+.badge{padding:4px 10px;border-radius:8px;font-size:.8rem;font-weight:800;display:inline-block;}
 .ok{background:#dcfce7;color:#166534}.wait{background:#fef9c3;color:#854d0e}.run{background:#e0f2fe;color:#075985}
-.act{border:none;padding:6px 10px;border-radius:7px;color:#fff;cursor:pointer;font-weight:bold;font-size:0.82rem;white-space:nowrap;transition:opacity 0.15s;}
+.act{border:none;padding:7px 11px;border-radius:8px;color:#fff;cursor:pointer;font-weight:bold;font-size:0.83rem;white-space:nowrap;transition:opacity 0.15s;}
 .act:hover{opacity:0.9;}
 .edit{background:#0284c7}.del{background:#dc2626}.pr{background:#0d9488}.wa{background:#25D366}
 
 .search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .search input,.search select{flex:1;min-width:180px}
-.inq-row{display:flex;gap:8px;align-items:center;margin-top:12px}
-.inq-prefix{background:var(--primary-light);color:var(--primary-dark);padding:10px 16px;border-radius:10px;font-weight:800;border:1px solid var(--border);font-size:0.92rem}
-.grid-3-insp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.inq-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.inq-prefix{background:var(--primary-light);color:var(--primary-dark);padding:11px 16px;min-height:44px;border-radius:11px;font-weight:800;border:1.25px solid var(--border);font-size:0.95rem;display:inline-flex;align-items:center;flex-shrink:0;}
+.grid-3-insp{display:grid;grid-template-columns:repeat(2,minmax(0, 1fr));gap:12px;margin-top:12px}
 @media(max-width:600px){.grid-3-insp{grid-template-columns:1fr}}
-.insp-totals-box{background:var(--primary-light);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;text-align:center;font-weight:800;color:var(--primary-dark)}
-.insp-totals-box b{display:block;font-size:1.25rem;color:#0f172a}
+.insp-totals-box{background:var(--primary-light);border:1.25px solid var(--border);border-radius:14px;padding:15px;margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;text-align:center;font-weight:800;color:var(--primary-dark)}
+.insp-totals-box b{display:block;font-size:1.25rem;color:#0f172a;margin-top:2px;}
 .insp-actions-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .insp-actions-bar button{flex:1;min-width:160px;margin-top:0}
 
@@ -777,6 +864,7 @@ tbody tr:hover{background:#f8fbfc;}
 .guide-checkbox-label input[type="checkbox"] {
   width: 18px;
   height: 18px;
+  min-height: 18px;
   accent-color: var(--primary-teal);
   cursor: pointer;
 }
@@ -805,7 +893,7 @@ tbody tr:hover{background:#f8fbfc;}
   margin-top: auto;
 }
 
-/* خلفية معتمة عند فتح القائمة الجانبية على الجوال */
+/* خلفية معتمة عند فتح القائمة الجانبية على الجوال والتابلت */
 .sidebar-backdrop {
   position: fixed;
   inset: 0;
@@ -821,7 +909,59 @@ tbody tr:hover{background:#f8fbfc;}
   visibility: visible;
 }
 
-/* استجابة الشاشات المتوسطة والصغيرة */
+/* ضبط خاص ومريح لشاشات التابلت (768px - 1180px) */
+@media (min-width: 768px) and (max-width: 1180px) {
+  nav#sideDrawer {
+    width: 245px;
+  }
+  .nav-btn {
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    gap: 9px;
+  }
+  header.modern-topbar {
+    padding: 12px 18px;
+  }
+  .dashboard-subheader,
+  .page {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .card {
+    padding: 18px 18px;
+  }
+  /* توسيع خانات الخدمات لتكون عموداً واحداً واسعاً على التابلت حتى لا تنضغط الأرقام */
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+  .service-item {
+    padding: 10px 12px;
+  }
+  .service-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .service-inputs input {
+    min-height: 44px;
+    font-size: 0.96rem;
+    padding: 9px 10px;
+  }
+  .table-container-scroll table {
+    min-width: 540px;
+  }
+  th, td {
+    padding: 10px 10px;
+    font-size: 0.86rem;
+  }
+  .act {
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}
+
+/* استجابة الشاشات الصغيرة والتابلت العمودي الضيق */
 @media (max-width: 960px) {
   .mobile-menu-btn {
     display: inline-flex;
@@ -847,6 +987,21 @@ tbody tr:hover{background:#f8fbfc;}
   }
   nav#sideDrawer.open {
     transform: translateX(0) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .page {
+    padding: 14px 14px 28px;
+  }
+  .dashboard-subheader {
+    padding: 14px 14px 4px;
+  }
+  header.modern-topbar {
+    padding: 10px 14px;
   }
 }
 
@@ -1088,7 +1243,7 @@ display: none;
         </button>
       </div>
 
-      <!-- بطاقة إجمالي المبيعات البارزة مع خط الأداء (مطابقة للصورة) -->
+      <!-- بطاقة إجمالي المبيعات البارزة مع خط الأداء -->
       <div class="hero-kpi-card">
         <div class="hero-kpi-info">
           <span class="hero-kpi-label" id="st1Title">إجمالي المبيعات (الكل)</span>
@@ -1138,8 +1293,8 @@ display: none;
           <h3 id="formTitle">تسجيل عميل جديد</h3>
           <form id="serviceForm">
             <input type="hidden" id="editIndex" value="-1">
-            <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
-              <span style="background: var(--primary-light); color: var(--primary-dark); padding: 10px 15px; border-radius: 10px; font-weight: 800; border: 1px solid var(--border); font-size: 0.92rem;">INQ</span>
+            <div style="display: flex; gap: 10px; align-items: center; margin-top: 8px;">
+              <span style="background: var(--primary-light); color: var(--primary-dark); padding: 11px 16px; min-height: 44px; border-radius: 11px; font-weight: 800; border: 1.25px solid var(--border); font-size: 0.95rem; display: inline-flex; align-items: center; flex-shrink: 0;">INQ</span>
               <input type="tel" inputmode="numeric" id="clientCode" required placeholder="رقم الطلب" style="direction: ltr; text-align: right; flex: 1;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
             </div>
             <label id="lblName">اسم العميل</label><input id="clientName" required placeholder="">
@@ -1987,7 +2142,7 @@ const translations = {
     currencyWord: "रियाल", noDataText: "अभी कोई डेटा नहीं है", noResultsText: "कोई परिणाम नहीं मिला", editWord: "संपादित करें", deleteWord: "हटाएं", printWord: "प्रिंट", whatsappWord: "व्हाट्सएप", viewOnlyWord: "(केवल देखें)"
   },
   bn: {
-    appTitle: "TECHNICAL_24 | মেইনটেন্যান্স ও সেলস সিস্টেম",
+    appTitle: "TECHNICAL_24 | মেইনটেন্যান্স ও সেলস সিস্টম",
     txtLoginLabel: "লগইন :",
     txtSupervisorRole: "বিভাগীয় সুপারভাইজার",
     headerMainTitle: "TECHNICAL_24 _এসি বিভাগ SP3",
@@ -1996,7 +2151,7 @@ const translations = {
     btnQuickNewClient: "নতুন গ্রাহক",
     currentPagePrefix: "বর্তমান পৃষ্ঠা:",
     drawerDeptSubtitle: "এসি বিভাগ SP3",
-    drawerSystemFooter: "ইউনিফায়েড ম্যানেজমেন্ট সিস্টেম",
+    drawerSystemFooter: "ইউনিফায়েড ম্যানেজমেন্ট সিস্টম",
     nav1: "1. গ্রাহক ও বিক্রয়", nav2: "2. অনুসন্ধান", nav3: "3. মাসিক রিপোর্ট", nav4: "4. নিয়মিত রক্ষণাবেক্ষণ", nav5: "5. বিভাগীয় নির্দেশিকা", nav6: "6. গ্রাহক ফটো আর্কাইভ", nav7: "7. SP3 খরচ", nav8: "8. পরিদর্শন", nav9: "9. সেটিংস ও ব্যাকআপ",
     banner1: "গ্রাহক ও বিক্রয়",
     st1Title: "মোট বিক্রয় (সব)", st2Title: "নগদ সংগৃহীত", st3Title: "কার্ড / ট্রান্সফার সংগৃহীত", st4Title: "গ্রাহক সংখ্যা",
@@ -3940,141 +4095,73 @@ function printInvoice(i){
     let so = s.servicesObj;
     if(so.duct > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">تنظيف دكت</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.duct}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceDuct).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.duct * so.priceDuct).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
     if(so.split > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">تنظيف مكيف اسبلت</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.split}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceSplit).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.split * so.priceSplit).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
-    if(so.filter > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">فلتر</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.filter}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #bae6fd;text-align:left;font-weight:bold;">${(so.filter * so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
+    if(so.filter > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">فلتر</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.filter}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.filter * so.priceFilter).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
     if(so.machine > 0) rowsPrint += `<tr><td style="padding:10px;border-bottom:1px solid #eee;">ماكينة</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${so.machine}</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:center;font-weight:bold;">${Number(so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td><td style="padding:10px;border-bottom:1px solid #eee;text-align:left;font-weight:bold;">${(so.machine * so.priceMachine).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</td></tr>`;
   }
-  let w = window.open('', '_blank', 'width=750,height=700');
+  if(!rowsPrint) rowsPrint = `<tr><td colspan="4" style="padding:10px;text-align:center;">${formatServicesText(s)}</td></tr>`;
+
+  let w = window.open('','','width=800,height=650');
   if(!w) return;
-  w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة صيانة - INQ: ${s.code}</title></head>  
-    <body style="font-family:Tahoma;background:#f4f8f9;padding:30px;color:#1e293b;">  
-      <div style="max-width:650px;margin:auto;background:#fff;border:2px solid #0f766e;border-radius:16px;padding:30px;box-shadow:0 10px 25px rgba(0,0,0,0.08);">  
-        <div style="text-align:center;border-bottom:2px solid #e6f4f5;padding-bottom:15px;margin-bottom:20px;">  
-          <p style="color:#64748b;font-size:1.05rem;font-weight:bold;">فاتوره العميل</p>  
-        </div>  
-        <div style="display:flex;justify-content:space-between;margin-bottom:20px;font-size:0.95rem;background:#e6f4f5;padding:12px;border-radius:10px;color:#0f766e;">  
-          <div><b>INQ:</b> ${s.code}</div><div><b>التاريخ:</b> ${s.date}</div>  
-        </div>  
-        <div style="margin-bottom:20px;font-size:0.95rem;">  
-          <p style="margin-bottom:6px;"><b>اسم العميل:</b> ${s.client}</p>  
-          <p style="margin-bottom:6px;"><b>رقم الجوال:</b> ${s.phone||'-'}</p>  
-          <p style="margin-bottom:6px;"><b>طريقة الدفع:</b> ${s.payMethod}</p>  
-          <p style="margin-bottom:6px;"><b>حالة الخدمة:</b> ${s.status||'مكتمل'}</p>  
-        </div>  
-        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">  
-          <thead><tr style="background:#0f766e;color:#fff;"><th style="padding:10px;text-align:right;">الخدمة المطلوبة</th><th style="padding:10px;text-align:center;">العدد</th><th style="padding:10px;text-align:center;">السعر الفردي</th><th style="padding:10px;text-align:left;">الإجمالي</th></tr></thead>  
-          <tbody>${rowsPrint}</tbody>  
-        </table>  
-        <div style="text-align:left;background:#e6f4f5;padding:14px;border-radius:10px;font-size:1.2rem;font-weight:bold;color:#0f766e;margin-bottom:30px;">إجمالي المبلغ: ${(Number(s.cost)||0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ريال</div>  
-        <div style="text-align:left;font-weight:bold;font-size:1.05rem;border-top:1px dashed #0f766e;padding-top:15px;color:#0f766e;">تم بواسطة: إسلام أحمد</div>  
-      </div>  
-    </body></html>`);  
-  w.document.close();  
-  w.focus();  
-  setTimeout(function(){ w.print(); w.close(); }, 400);  
+  w.document.write('<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة - '+s.client+'</title></head><body style="font-family:Tahoma;padding:30px;color:#1e293b;">'+
+    '<div style="max-width:700px;margin:auto;border:2px solid #0f766e;border-radius:12px;padding:25px;">'+
+    '<h2 style="text-align:center;color:#0f766e;margin-bottom:5px;">TECHNICAL_24 _قسم المكيف SP3 ❄️</h2>'+
+    '<p style="text-align:center;color:#64748b;margin-bottom:20px;">فاتورة خدمة وصيانة وتنظيف مكيفات</p>'+
+    '<div style="display:flex;justify-content:space-between;background:#e6f4f5;padding:12px;border-radius:8px;margin-bottom:20px;">'+
+    '<div><b>العميل:</b> '+s.client+'<br><b>الجوال:</b> '+(s.phone||'-')+'</div>'+
+    '<div style="text-align:left;"><b>INQ:</b> '+s.code+'<br><b>التاريخ:</b> '+s.date+'</div></div>'+
+    '<table style="width:100%;border-collapse:collapse;margin-bottom:20px;"><thead><tr style="background:#f1f5f9;"><th style="padding:10px;border-bottom:2px solid #cbd5e1;text-align:right;">الخدمة</th><th style="padding:10px;border-bottom:2px solid #cbd5e1;text-align:center;">العدد</th><th style="padding:10px;border-bottom:2px solid #cbd5e1;text-align:center;">سعر الوحدة</th><th style="padding:10px;border-bottom:2px solid #cbd5e1;text-align:left;">الإجمالي</th></tr></thead><tbody>'+rowsPrint+'</tbody></table>'+
+    '<h3 style="text-align:left;background:#e6f4f5;padding:12px;border-radius:8px;color:#0f766e;">الإجمالي الكلي المدفوع: '+(Number(s.cost)||0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})+' ريال</h3>'+
+    '<p style="margin-top:15px;"><b>الحالة:</b> '+s.status+' | <b>طريقة الدفع:</b> '+s.payMethod+'</p>'+
+    '</div></body></html>');
+  w.document.close(); w.focus(); setTimeout(function(){ w.print(); w.close(); }, 300);
 }
 
 let chartInstance = null;
 let currentChartType = 'bar';
-
-const pillPalette = [
-  '#f59e0b',
-  '#0d9488',
-  '#2563eb',
-  '#8b5cf6',
-  '#ec4899',
-  '#84cc16',
-  '#f97316',
-  '#06b6d4',
-  '#10b981',
-  '#6366f1',
-  '#e11d48',
-  '#14b8a6'
-];
-
-const barValueLabelsPlugin = {
-  id: 'barValueLabelsPlugin',
-  afterDatasetsDraw(chart) {
-    if (chart.config.type !== 'bar') return;
-    const { ctx } = chart;
-    const meta = chart.getDatasetMeta(0);
-    if (!meta || !meta.data) return;
-    ctx.save();
-    ctx.font = '800 12px "Segoe UI", Tahoma, sans-serif';
-    ctx.fillStyle = '#0f172a';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    meta.data.forEach((bar, index) => {
-      const rawVal = chart.data.datasets[0].data[index];
-      const numVal = Number(rawVal) || 0;
-      if (numVal > 0) {
-        const labelStr = numVal >= 1000
-          ? numVal.toLocaleString('en-US', { maximumFractionDigits: 0 })
-          : numVal.toLocaleString('en-US', { maximumFractionDigits: 2 });
-        ctx.fillText(labelStr, bar.x, bar.y - 6);
-      }
-    });
-    ctx.restore();
-  }
-};
-
-function switchChartType(t) {
-  currentChartType = t;
-  if ($('btnBar')) $('btnBar').classList.toggle('active', t === 'bar');
-  if ($('btnLine')) $('btnLine').classList.toggle('active', t === 'line');
-  renderChart(t);
+function switchChartType(type){
+  currentChartType = type;
+  if($('btnBar')) $('btnBar').classList.toggle('active', type === 'bar');
+  if($('btnLine')) $('btnLine').classList.toggle('active', type === 'line');
+  renderChart(type);
 }
 
 function renderChart(type){
   salesData = getSharedSales();
   let map = {};
-  let totalAllMonths = 0;
   salesData.forEach(s=>{
-    let m = (s.date||'').slice(0,7) || 'غير محدد';
-    let val = Number(s.cost)||0;
-    map[m] = (map[m]||0) + val;
-    totalAllMonths += val;
+    let m = (s.date||'').slice(0,7);
+    if(m) map[m] = (map[m]||0) + (Number(s.cost)||0);
   });
   let labels = Object.keys(map).sort();
-  let vals = labels.map(l=>map[l]);
-  const cur = tText('currencyWord');
-
-  if (!labels.length) {
-    labels = [new Date().toISOString().slice(0,7)];
-    vals = [0];
-  }
-
-  let subEl = $('chartSubtitleText');
-  if (subEl) {
-    subEl.innerText = `${tText('st1Title')}: ${totalAllMonths.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${cur}`;
-  }
-
+  let values = labels.map(k=>map[k]);
   if(chartInstance) chartInstance.destroy();
-  const isBar = type === 'bar';
-  const colors = labels.map((_, idx) => pillPalette[idx % pillPalette.length]);
+  const ctx = $('monthlyChart').getContext('2d');
 
-  chartInstance = new Chart($('monthlyChart'), {
-    type: type,
-    plugins: [barValueLabelsPlugin],
+  const isLine = type === 'line';
+  const cur = tText('currencyWord');
+  const datasetLabel = `${tText('chartCardTitle')} (${cur})`;
+
+  chartInstance = new Chart(ctx, {
+    type: isLine ? 'line' : 'bar',
     data: {
-      labels: labels,
+      labels: labels.length ? labels : [tText('noDataText')],
       datasets: [{
-        label: tText('st1Title'),
-        data: vals,
-        backgroundColor: isBar ? colors : 'rgba(20, 147, 153, 0.14)',
-        borderColor: isBar ? colors : '#149399',
-        borderWidth: isBar ? 0 : 3,
-        borderRadius: isBar ? { topLeft: 999, topRight: 999, bottomLeft: 12, bottomRight: 12 } : 0,
+        label: datasetLabel,
+        data: values.length ? values : [0],
+        backgroundColor: isLine ? 'rgba(20, 147, 153, 0.14)' : '#149399',
+        hoverBackgroundColor: isLine ? 'rgba(20, 147, 153, 0.22)' : '#0f766e',
+        borderColor: '#149399',
+        borderWidth: isLine ? 3 : 0,
+        borderRadius: isLine ? 0 : 10,
         borderSkipped: false,
         maxBarThickness: 54,
-        barPercentage: 0.62,
-        categoryPercentage: 0.72,
-        fill: !isBar,
         tension: 0.35,
-        pointRadius: isBar ? 0 : 6,
-        pointHoverRadius: isBar ? 0 : 8,
-        pointBackgroundColor: colors,
-        pointBorderColor: '#ffffff',
-        pointBorderWidth: 2
+        fill: isLine,
+        pointBackgroundColor: '#ffffff',
+        pointBorderColor: '#149399',
+        pointBorderWidth: 3,
+        pointRadius: 5,
+        pointHoverRadius: 7
       }]
     },
     options: {
@@ -4088,14 +4175,14 @@ function renderChart(type){
         tooltip: {
           backgroundColor: '#0f172a',
           titleColor: '#f8fafc',
-          bodyColor: '#ffffff',
+          bodyColor: '#e2e8f0',
           padding: 12,
           cornerRadius: 10,
-          displayColors: true,
+          displayColors: false,
           callbacks: {
-            label: function(ctx) {
-              let v = Number(ctx.parsed.y) || 0;
-              return ` ${v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${cur}`;
+            label: function(context) {
+              const val = Number(context.parsed.y) || 0;
+              return `${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`;
             }
           }
         }
@@ -4106,20 +4193,21 @@ function renderChart(type){
           border: { display: false },
           ticks: {
             color: '#475569',
-            font: { family: 'Segoe UI, Tahoma, sans-serif', size: 12, weight: '700' },
+            font: { size: 12, weight: '700' },
             padding: 8
           }
         },
         y: {
           beginAtZero: true,
-          border: { display: false, dash: [5, 5] },
+          border: { display: false, dash: [4, 4] },
           grid: {
             color: '#e2e8f0',
+            lineWidth: 1,
             tickLength: 0
           },
           ticks: {
             color: '#64748b',
-            font: { family: 'Segoe UI, Tahoma, sans-serif', size: 12, weight: '600' },
+            font: { size: 12, weight: '600' },
             padding: 10,
             callback: function(value) {
               return Number(value).toLocaleString('en-US');
@@ -4127,7 +4215,28 @@ function renderChart(type){
           }
         }
       }
-    }
+    },
+    plugins: [{
+      id: 'topValueLabels',
+      afterDatasetsDraw(chart) {
+        const { ctx: c } = chart;
+        const meta = chart.getDatasetMeta(0);
+        if (!meta || !meta.data) return;
+        c.save();
+        c.font = '800 12px "Segoe UI", Tahoma, sans-serif';
+        c.fillStyle = '#0f172a';
+        c.textAlign = 'center';
+        c.textBaseline = 'bottom';
+        meta.data.forEach((barElement, index) => {
+          const val = Number(chart.data.datasets[0].data[index]) || 0;
+          const formatted = val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+          const xPos = barElement.x;
+          const yPos = barElement.y - 8;
+          c.fillText(formatted, xPos, yPos);
+        });
+        c.restore();
+      }
+    }]
   });
 }
 
